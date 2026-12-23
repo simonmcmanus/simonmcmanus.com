@@ -11,8 +11,8 @@
                 300,
                 1787
             ],
-            "width": 720,
-            "height": 243
+            "width": 600,
+            "height": 202
         },
         {
             "image": "leads",
@@ -25,8 +25,8 @@
                 296,
                 1176
             ],
-            "width": 720,
-            "height": 405
+            "width": 600,
+            "height": 338
         },
         {
             "image": "software",
@@ -39,8 +39,8 @@
                 304,
                 2609
             ],
-            "width": 419,
-            "height": 218
+            "width": 600,
+            "height": 326
         },
         {
             "image": "speed",
@@ -53,8 +53,8 @@
                 290,
                 382
             ],
-            "width": 900,
-            "height": 517
+            "width": 750,
+            "height": 431
         },
         {
             "image": "ownership",
@@ -67,8 +67,8 @@
                 326,
                 2387
             ],
-            "width": 900,
-            "height": 483
+            "width": 750,
+            "height": 402
         }
     ],
     "ldx3": [
@@ -83,8 +83,8 @@
                 318,
                 440
             ],
-            "width": 720,
-            "height": 358
+            "width": 600,
+            "height": 298
         },
         {
             "image": "amplifies",
@@ -97,8 +97,8 @@
                 292,
                 445
             ],
-            "width": 366,
-            "height": 182
+            "width": 600,
+            "height": 338
         },
         {
             "image": "evolved",
@@ -111,8 +111,8 @@
                 320,
                 1875
             ],
-            "width": 433,
-            "height": 212
+            "width": 600,
+            "height": 328
         },
         {
             "image": "measure",
@@ -125,8 +125,8 @@
                 266,
                 1329
             ],
-            "width": 720,
-            "height": 329
+            "width": 600,
+            "height": 274
         },
         {
             "image": "biggie",
@@ -139,8 +139,8 @@
                 302,
                 1104
             ],
-            "width": 1200,
-            "height": 963,
+            "width": 960,
+            "height": 770,
             "big": true
         },
         {
@@ -154,8 +154,8 @@
                 276,
                 1172
             ],
-            "width": 720,
-            "height": 408
+            "width": 600,
+            "height": 340
         },
         {
             "image": "why",
@@ -168,8 +168,8 @@
                 328,
                 920
             ],
-            "width": 720,
-            "height": 347
+            "width": 600,
+            "height": 289
         },
         {
             "image": "linear",
@@ -182,8 +182,8 @@
                 326,
                 1250
             ],
-            "width": 720,
-            "height": 341
+            "width": 600,
+            "height": 284
         },
         {
             "image": "early",
@@ -196,8 +196,8 @@
                 280,
                 840
             ],
-            "width": 720,
-            "height": 414
+            "width": 600,
+            "height": 345
         }
     ],
     "tech-show-london": [
@@ -212,8 +212,8 @@
                 322,
                 1060
             ],
-            "width": 720,
-            "height": 414
+            "width": 600,
+            "height": 345
         },
         {
             "image": "asset",
@@ -226,8 +226,8 @@
                 324,
                 3056
             ],
-            "width": 720,
-            "height": 336
+            "width": 600,
+            "height": 280
         },
         {
             "image": "crumble",
@@ -240,8 +240,8 @@
                 298,
                 972
             ],
-            "width": 261,
-            "height": 117
+            "width": 600,
+            "height": 271
         }
     ],
     "ffconf": [
@@ -298,8 +298,8 @@
                 318,
                 1002
             ],
-            "width": 720,
-            "height": 590
+            "width": 600,
+            "height": 492
         },
         {
             "image": "product",
@@ -356,8 +356,8 @@
                 322,
                 1102
             ],
-            "width": 1000,
-            "height": 416
+            "width": 800,
+            "height": 333
         },
         {
             "image": "launch",
