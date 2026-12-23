@@ -37,15 +37,17 @@ const extractCard = (extract, note, i) => ({
     },
 })
 
-// Finds the YouTube video in a post, if _data/videos.json has a cover for it.
-const EMBED = /<iframe\b[^>]*youtube(?:-nocookie)?\.com\/embed\/([\w-]+)[^>]*><\/iframe>/
+// Finds the video in a post, from YouTube or this site, if _data/videos.json has a cover for it.
+const EMBED = /<iframe\b[^>]*youtube(?:-nocookie)?\.com\/embed\/([\w-]+)[^>]*><\/iframe>|<video\b[^>]*>[\s\S]*?<\/video>/
 const videoIn = (html) => {
-    const [, id] = EMBED.exec(html) || []
-    return videos[id] && { id, ...videos[id] }
+    const [embed = '', youtube] = EMBED.exec(html) || []
+    const [, file] = /\bsrc="([^"]+)"/.exec(embed) || []
+    const key = youtube || file
+    return videos[key] && { ...videos[key], youtube, file }
 }
-const videoCard = ({ id, title, cover, width, height, ink }) => `<a class="recording video-card" style="--pen: ${ink}" href="https://www.youtube.com/watch?v=${id}" data-youtube="${id}" data-title="${title}">`
+const videoCard = ({ youtube, file, title, cover, width, height, ink, tilt }) => `<a class="recording video-card" style="--pen: ${ink}; --tilt: ${tilt}deg" href="${youtube ? `https://www.youtube.com/watch?v=${youtube}` : file}"${youtube ? ` data-youtube="${youtube}"` : ''} data-title="${title}">`
     + `<span class="cover"><img src="${cover}" alt="Play the video: ${title}" width="${width}" height="${height}" loading="lazy"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span>`
-    + `<svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="${WIDE_FRAMES[0]}"></path><path class="pen-b" d="${WIDE_FRAMES[1]}"></path></svg></a>`
+    + `<svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="${WIDE_FRAMES[tilt > 0 ? 2 : 0]}"></path><path class="pen-b" d="${WIDE_FRAMES[1]}"></path></svg></a>`
 const frameVideos = (html) => html.replace(new RegExp(EMBED, 'g'), (embed) => {
     const video = videoIn(embed)
     return video ? videoCard(video) : embed

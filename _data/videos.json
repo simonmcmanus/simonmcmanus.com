@@ -4,6 +4,15 @@
         "cover": "/pictures/talk-repository-health-880.webp",
         "width": 880,
         "height": 495,
-        "ink": "#5a4bd4"
+        "ink": "#5a4bd4",
+        "tilt": -0.6
+    },
+    "/talks/Simon%20Mcmanus%20-%20KISS%20Keep%20it%20simple.mp4": {
+        "title": "Keep it simple Simon: complexity killed the cat, Simon McManus at Trainline Tech Summit 2024",
+        "cover": "/pictures/talk-keep-it-simple-960.webp",
+        "width": 960,
+        "height": 540,
+        "ink": "#3c7d3e",
+        "tilt": 0.7
     }
 }

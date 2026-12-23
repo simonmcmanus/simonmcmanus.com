@@ -11,6 +11,7 @@ document.querySelectorAll('.recording').forEach((link) => link.addEventListener(
     if (!link.dataset.youtube) player.src = link.href;
     link.querySelector('.cover').replaceChildren(player);
     const holder = make(`<div class="${link.className} is-playing"></div>`);
+    holder.style.cssText = link.style.cssText;
     link.replaceWith(holder);
     holder.append(...link.children);
     player.focus();
