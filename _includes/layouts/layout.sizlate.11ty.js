@@ -23,7 +23,7 @@ class Layout {
         const hasHills = (n) => `${template}${data.content}`.includes(`data-hills="${n}"`)
 
         const layoutSelectors = {
-            '#container': data.content,
+            '#container': { innerHTML: data.content },
             title: { innerText: page.fullTitle || title },
             'meta[name="description"]': { content: page.description },
             'link[rel="canonical"]': { href: url },
@@ -39,8 +39,8 @@ class Layout {
             // site.js starts these, once the page has slid in.
             'link[rel="modulepreload"]': scripts.length ? scripts.map((name) => ({ href: `/js/${name}.js` })) : false,
             body: { className: `page-${page.look || 'plain'}` },
-            '.topbar': nav,
-            ...Object.fromEntries([2, 3, 4].filter(hasHills).map((n) => [`.hills[data-hills="${n}"]`, hills(n)])),
+            '.topbar': { innerHTML: nav },
+            ...Object.fromEntries([2, 3, 4].filter(hasHills).map((n) => [`.hills[data-hills="${n}"]`, { innerHTML: hills(n) }])),
         }
         if (page.section) layoutSelectors[`.topbar nav a[href="${page.section}"]`] = { 'aria-current': 'page' }
 
