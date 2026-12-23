@@ -11,8 +11,8 @@
                 300,
                 1787
             ],
-            "width": 428,
-            "height": 144
+            "width": 720,
+            "height": 243
         },
         {
             "image": "leads",
@@ -45,7 +45,7 @@
         {
             "image": "speed",
             "note": "matt-pocock-why-software-fundamental-still-matter-26-10-2026",
-            "words": "Speed is the promise, AI is the accelerator",
+            "words": "Speed is the premise, AI is the accelerator",
             "ink": "#43307f",
             "box": [
                 28,
@@ -53,13 +53,13 @@
                 290,
                 382
             ],
-            "width": 397,
-            "height": 237
+            "width": 900,
+            "height": 517
         },
         {
             "image": "ownership",
             "note": "gregor-ojstersek-how-to-build-ai-native-engineering-teams-26-10-2026",
-            "words": "Add value and take ownership",
+            "words": "Add value and take ownership (most important)",
             "ink": "#6a4fd0",
             "box": [
                 20,
@@ -67,8 +67,8 @@
                 326,
                 2387
             ],
-            "width": 464,
-            "height": 223
+            "width": 900,
+            "height": 483
         }
     ],
     "ldx3": [
@@ -115,18 +115,18 @@
             "height": 212
         },
         {
-            "image": "trust",
+            "image": "measure",
             "note": "matej-pfajfar-building-for-reliability-05-06-2026",
-            "words": "The anatomy of trust: competence, integrity, reliability",
-            "ink": "#7a5af0",
+            "words": "Measure your investment in reliability",
+            "ink": "#4b4cc4",
             "box": [
-                60,
-                160,
-                276,
-                250
+                62,
+                1236,
+                266,
+                1329
             ],
             "width": 720,
-            "height": 305
+            "height": 329
         },
         {
             "image": "biggie",
@@ -154,8 +154,8 @@
                 276,
                 1172
             ],
-            "width": 378,
-            "height": 211
+            "width": 720,
+            "height": 408
         },
         {
             "image": "why",
