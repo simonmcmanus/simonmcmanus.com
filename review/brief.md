@@ -32,6 +32,9 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Each talk has one still cover, and plays in place.
 - The questions on About read as a chat.
 - Social links are LinkedIn, GitHub, Bluesky and YouTube only.
+- The notes in the header of the Notes page are long enough that their bottoms never show above the hills, even when raised.
+- Choosing an event on Notes is a staged move: the new event rolls over the old one with a curved edge. Never a fade.
+- The main pages have a doodle in the header. On Links it is the chain.
 
 ## How it is built
 
