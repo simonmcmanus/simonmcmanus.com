@@ -87,7 +87,7 @@ function moveHills() {
         const y = calm() ? 0 : Math.max(0, Math.min(scrollY, hero.offsetHeight));
         if (!y && !moved) return;
         moved = y > 0;
-        hills.forEach((hill, i) => { if (i) hill.style.transform = y ? `translate(${(y * DRIFT[i]).toFixed(1)}px, ${(y * LAG[i]).toFixed(1)}px) scaleX(1.12)` : ''; });
+        hills.forEach((hill, i) => { if (i) hill.style.transform = y ? `translate(${(y * DRIFT[i]).toFixed(1)}px, ${(y * LAG[i]).toFixed(1)}px) scaleX(var(--spare))` : ''; });
         if (art) art.style.translate = y ? `0 ${(y * (art.matches('.fan') ? .5 : .35)).toFixed(1)}px` : '';
         dusk.style.opacity = Math.min(.3, y / 1500).toFixed(3);
     };

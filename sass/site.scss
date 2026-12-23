@@ -165,6 +165,8 @@ main:focus { outline: none; }
     path:nth-last-child(2) { fill: var(--hill-2); }
     path:nth-last-child(1) { fill: var(--hill-1); }
 }
+// The hills behind drift sideways as the page scrolls (site.js), so they always reach a little past both edges.
+.hero > .hills { --spare: 1.12; path:not(:last-child) { transform: scaleX(var(--spare)); transform-origin: 720px 0; } }
 
 .portrait {
     display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: #ffe3a1;
