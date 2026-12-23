@@ -13,11 +13,12 @@
 .video-card {
     position: relative; z-index: 4; width: 100%; padding: 5%; background: #fff; border-radius: 10px;
     box-shadow: 0 2px 4px rgba(10, 14, 30, .18), 0 14px 28px -10px rgba(10, 14, 30, .42); transform: rotate(var(--tilt)); transition: transform .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s;
-    .cover { border-radius: 6px; :is(img, iframe, video) { border-radius: 0; } }
+    .cover { border-radius: 6px; background: none; :is(img, iframe, video) { border-radius: 0; } }
     &:is(a):is(:hover, :focus-visible) { box-shadow: 0 4px 8px rgba(10, 14, 30, .16), 0 30px 44px -14px rgba(10, 14, 30, .5); }
     // Straight while it plays, so that the picture stays sharp.
     &.is-playing { transform: none; }
 }
+@media (max-width: 640px) { .video-card .play { right: 1.5%; bottom: 3%; width: 36px; padding: 9px; } }
 .entry-video { max-width: 560px; }
 .is-live .video-card:is(a):hover {
     .pen-a { animation: boil .42s steps(1) infinite; }
