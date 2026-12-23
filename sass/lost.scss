@@ -1,4 +1,5 @@
 .page-lost {
+    --hero: #0d1838; --hero-ink: #fff;
     --hill-3: #1c2c5c; --hill-2: #142148; --hill-1: #0a1430; --end: #0a1430; --button: var(--gold); --button-ink: var(--forest);
     .topbar { max-width: none; padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1144px) / 2)); background: #0d1838; color: #fff; }
     main {

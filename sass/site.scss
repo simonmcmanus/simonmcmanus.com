@@ -306,9 +306,11 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
 $fold: cubic-bezier(.42, .02, .6, 1);
 ::view-transition-group(sky) { z-index: 2; }
 ::view-transition-image-pair(sky) { animation: fold .36s $fold both; }
+// Counted from the furthest. A fourth goes with the third: with more than three stripes passing, a light page behind dark
+// hills would flash more often than is safe for people with photosensitive epilepsy.
 @for $i from 1 through 4 {
-    ::view-transition-group(hill-#{$i}) { z-index: #{7 - $i}; }
-    ::view-transition-image-pair(hill-#{$i}) { animation: fold #{.56s - $i * .04s} $fold both; }
+    ::view-transition-group(hill-#{$i}) { z-index: #{2 + $i}; }
+    ::view-transition-image-pair(hill-#{$i}) { animation: fold #{.36s + math.min($i, 3) * .04s} $fold both; }
 }
 
 ::view-transition-group(menu) { z-index: 8; animation-duration: .4s; }
@@ -316,9 +318,9 @@ $fold: cubic-bezier(.42, .02, .6, 1);
 ::view-transition-old(menu) { inset-block: auto 0; }
 ::view-transition-new(menu) { inset-block: auto 2px; }
 // Quick through the middle, where the words are hard to read.
-::view-transition-old(menu) { z-index: 1; animation: melt .4s cubic-bezier(.8, 0, .2, 1) both; }
+::view-transition-old(menu) { z-index: 1; animation: melt .32s cubic-bezier(.8, 0, .2, 1) .04s both; }
 // Left from further down, where the menu was out of sight: the new page's slides in. Going back to such a place, it slides out.
-::view-transition-new(menu):only-child { animation: tuck .26s cubic-bezier(.8, 0, .7, .1) both reverse; }
+::view-transition-new(menu):only-child { animation: tuck .26s cubic-bezier(.7, 0, .5, .4) .08s both reverse; }
 ::view-transition-old(menu):only-child { animation: tuck .2s ease-in both; }
 
 // A sketch note grows from its card into the full drawing.
