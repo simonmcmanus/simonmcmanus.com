@@ -1,0 +1,80 @@
+---
+permalink: pick-notes/index.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <base href="/post-link/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pick notes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/pick-notes/pick.css">
+    <script type="module" src="/pick-notes/pick.js"></script>
+</head>
+<body class="picker">
+    <header class="hero">
+        <h1 id="heading" tabindex="-1">Pick notes</h1>
+        <img class="sun" src="art/sun.webp" alt="">
+        <svg class="hills" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <path class="back" d="M0 150C260 60 520 40 800 110S1240 170 1440 60V262H0Z"/>
+            <path class="front" d="M0 90C200 20 420 60 700 150S1200 170 1440 110V262H0Z"/>
+        </svg>
+    </header>
+    <main>
+        <p class="loading" id="loading" role="status">Getting your notes.</p>
+        <form class="key" id="key-form" hidden>
+            <h2>Add your key</h2>
+            <p>It is the same key you post links with: the <code>API_KEY</code> value from the site's environment variables in Netlify. It is stored only in this browser.</p>
+            <label><span>Your key</span> <input id="key" type="password" autocomplete="off" required></label>
+            <button class="button" id="key-save">Check and save</button>
+            <p id="key-status" role="status"></p>
+        </form>
+        <div id="picker" hidden>
+            <nav class="jumps" aria-label="On this page"><a href="/pick-notes/#top-title">Top row</a> <a href="/pick-notes/#extracts-title">Home page</a> <a href="/pick-notes/#notes-title">Every note</a></nav>
+            <section aria-labelledby="top-title">
+                <h2 id="top-title" tabindex="-1">Top of the Notes page</h2>
+                <p>Up to five notes, from left to right. The last one sits at the front. Drag them, or use the arrows.</p>
+                <ol class="top-row" id="top"></ol>
+            </section>
+            <section aria-labelledby="extracts-title">
+                <h2 id="extracts-title" tabindex="-1">On the home page</h2>
+                <p>The parts of each note that show in your timeline. Drag one to move it within its event.</p>
+                <div id="extracts"></div>
+            </section>
+            <section aria-labelledby="notes-title">
+                <h2 id="notes-title" tabindex="-1">Every note</h2>
+                <p>Put a note in the top row, or open it and drag a box round a part you like.</p>
+                <ul class="notes" id="notes"></ul>
+            </section>
+        </div>
+    </main>
+    <div class="save-bar" id="save-bar" hidden>
+        <button class="button" id="save" disabled>Save</button>
+        <button class="quiet" id="undo" disabled>Undo</button>
+        <p id="status" role="status"></p>
+    </div>
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+        <div class="sheet-top">
+            <h2 id="sheet-title"></h2>
+            <button class="quiet" id="sheet-undo" type="button">Undo</button>
+            <button class="quiet" id="add-box" type="button">Add a box</button>
+            <button class="button" id="close-sheet" type="button">Done</button>
+        </div>
+        <div class="sheet-scroll" id="sheet-scroll" tabindex="0" role="region" aria-label="The whole note">
+            <div class="sheet-note" id="sheet-note"><img id="sheet-image" alt="" draggable="false"></div>
+        </div>
+        <div class="sheet-foot" id="sheet-foot">
+            <p id="sheet-help" role="status">Drag a box round the part you like.</p>
+            <div class="chosen" id="chosen" hidden>
+                <label><span>Words in the box</span> <input id="words" maxlength="200" autocomplete="off"></label>
+                <button class="quiet" id="remove-box" type="button">Remove</button>
+                <p id="box-hint" role="status"></p>
+            </div>
+        </div>
+    </dialog>
+    <noscript><p class="note">This page needs JavaScript to pick notes.</p></noscript>
+</body>
+</html>

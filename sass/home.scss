@@ -17,7 +17,7 @@
 .has-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .is-big {
     grid-column: span 2; grid-row: span 2;
-    .note-card { flex: 1; aspect-ratio: auto; padding: 0; }
+    .note-card { flex: 1 0 auto; padding: 0; }
     .note-picture { position: absolute; left: 7%; top: 8.5%; width: 86%; height: 83%; }
 }
 .entry-picture { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 10px; }

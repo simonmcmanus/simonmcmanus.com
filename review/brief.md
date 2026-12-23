@@ -24,7 +24,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The home page intro calls him an engineering leader, not his job title, and the site his playground.
 - No phone number anywhere.
 - Recent activity leads the home page. Engineering principles must not be front and centre.
-- Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row.
+- Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row, and the extracts on the home page, at `/pick-notes/`.
 - The site also has blog, blog post, links, talks and about pages, a page for each sketch note with its words typed out, a page for each year of links, and a page for each tag.
 - Link summaries stay on the links page. They need fixing: whole sentences, British spelling, and true to the page they describe.
 - 2025 is the year Simon started drawing notes at talks, so the timeline can say so.
@@ -47,7 +47,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 
 - Sizlate stays as the templating.
 - Pages are complete HTML first, and search engines matter: every page has its own title, description and canonical link.
-- `_data/years.json`, `events.json`, `extracts.json`, `topNotes.json` and `noteDetails.json` hold what Simon chooses: colours, words, home page extracts and the top row of notes.
+- `_data/years.json`, `events.json`, `extracts.json`, `topNotes.json` and `noteDetails.json` hold what Simon chooses: colours, words, home page extracts and the top row of notes. What Simon saves at `/pick-notes/` replaces the last two.
 
 ## Still open
 
