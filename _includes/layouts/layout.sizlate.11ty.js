@@ -16,6 +16,9 @@ class Layout {
         const url = absolute(data.page.url)
         const title = page.title === 'Simon McManus' ? page.title : `${page.title} | Simon McManus`
 
+        // timeline.js needs two files of its own. Naming them here saves waiting for them.
+        const scripts = (page.scripts || []).flatMap((name) => (name === 'timeline' ? [name, 'tricks', 'scenery'] : name))
+
         const layoutSelectors = {
             '#container': data.content,
             title: { innerText: page.fullTitle || title },
@@ -30,7 +33,8 @@ class Layout {
             'meta[name="twitter:card"]': { content: page.image ? 'summary_large_image' : 'summary' },
             'script[type="application/ld+json"]': page.structuredData || false,
             'link[rel="stylesheet"]': ['site', ...(page.styles || [])].map((name) => ({ href: `/css/${name}.css` })),
-            'script[type="module"]': ['site', ...(page.scripts || [])].map((name) => ({ src: `/js/${name}.js` })),
+            // site.js starts these, once the page has slid in.
+            'link[rel="modulepreload"]': scripts.length ? scripts.map((name) => ({ href: `/js/${name}.js` })) : false,
             body: { className: `page-${page.look || 'plain'}` },
             '.topbar': nav,
             ...Object.fromEntries([2, 3, 4].map((n) => [`.hills[data-hills="${n}"]`, hills(n)])),
