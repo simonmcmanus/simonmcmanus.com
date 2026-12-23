@@ -259,7 +259,9 @@ function draw() {
         if (at >= y) current = i;
         if (wanted >= y + 40) places.visible[i].classList.add('is-reached');
     });
-    sun.classList.toggle('is-moon', isNight(places.visible[current]));
+    // At the top of the page it belongs to the header's sky.
+    const inSky = at <= start + 110 && document.documentElement.dataset.sky === 'night';
+    sun.classList.toggle('is-moon', inSky || isNight(places.visible[current]));
 
     // Each curve swells as it rises, pinned where it meets the line. On phones the curves keep still:
     // the swell is tiny there and costs the most to draw.
