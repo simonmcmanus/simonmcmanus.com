@@ -56,7 +56,7 @@ const findImage = (html) => {
 const readPage = async(url, markup) => {
     if (markup && stripHtml(markup).length > 200) return markup;
     try {
-        const page = await request.get(url).timeout(8000);
+        const page = await request.get(url.trim()).timeout(8000);
         return page.text || markup || '';
     } catch (e) {
         console.log('could not fetch the page', e.message);
@@ -71,14 +71,14 @@ const mostUsed = (tags) => {
     return [...counts].sort((a, b) => b[1] - a[1]).slice(0, MAX_KNOWN_TAGS).map(([tag]) => tag);
 };
 
-export const getMeta = async(url, markup, tags) => {
+export const getMeta = async(url, markup, allTags) => {
     const html = await readPage(url, markup);
     const text = stripHtml(html).slice(0, MAX_TEXT_CHARS);
 
     const message = await client.messages.parse({
         model: MODEL,
         max_tokens: 4000,
-        system: `${INSTRUCTIONS}\n\nKnown tags: ${mostUsed(tags).join(', ')}`,
+        system: `${INSTRUCTIONS}\n\nKnown tags: ${mostUsed(allTags).join(', ')}`,
         messages: [{ role: 'user', content: `<address>${url}</address>\n<page>\n${text}\n</page>` }],
         output_config: { effort: 'low', format: FORMAT }
     });
@@ -87,9 +87,12 @@ export const getMeta = async(url, markup, tags) => {
         throw new Error(`Claude gave no usable answer: ${message.stop_reason}`);
     }
     const { summary, tags: found, author } = message.parsed_output;
+    const tags = found.map((tag) => tag.trim().toLowerCase().replace(/\s+/g, '-'));
     return {
         summary,
-        tags: found.map((tag) => tag.trim().toLowerCase().replace(/\s+/g, '-')),
+        tags,
+        // Shortcuts written for the old AI may read "tag", which its prompt asked for.
+        tag: tags,
         author,
         image: findImage(html)
     };
@@ -98,7 +101,7 @@ export const getMeta = async(url, markup, tags) => {
 export default async(req, context) => {
     try {
         const body = await req.json();
-        if (!body.url) return new Response('no-url', { status: 400 });
+        if (body.url === '') return new Response('no-url', { status: 400 });
 
         const tags = await storage.get('tags.json', context) || [];
         return Response.json(await getMeta(body.url, body.markup, tags));
