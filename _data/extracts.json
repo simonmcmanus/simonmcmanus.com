@@ -17,7 +17,7 @@
         {
             "image": "leads",
             "note": "gregor-ojstersek-how-to-build-ai-native-engineering-teams-26-10-2026",
-            "words": "We are all tech leads now",
+            "words": "Software engineers are moving to tech leads. We are all tech leads now!",
             "ink": "#43307f",
             "box": [
                 56,
@@ -25,8 +25,8 @@
                 296,
                 1176
             ],
-            "width": 298,
-            "height": 171
+            "width": 720,
+            "height": 405
         },
         {
             "image": "software",
