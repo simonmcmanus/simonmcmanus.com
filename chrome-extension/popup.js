@@ -174,7 +174,7 @@ const useAi = async () => {
         const answer = await askAi($('url').value.trim(), markup);
         aiTags = splitTags(answer.tags);
         showSuggestions();
-        if (answer.summary) await writeOut(answer.summary);
+        await writeOut(answer.summary);
         beforeAi = before;
         $('ai-label').textContent = 'Put my summary back';
         warn('Check the summary, then pick your tags.');

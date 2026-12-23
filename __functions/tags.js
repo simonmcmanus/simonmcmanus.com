@@ -1,16 +1,16 @@
 import * as storage from './storage.js';
 import { searchTags } from '../lib/get-tags.js';
 
-export const handler = async(req, context) => {
+// Lists the tags in use. A "search" header, such as "java,css", narrows the list.
+export default async(req, context) => {
     try {
-        let searchTerms = '';
-        if (req.headers && req.headers.get('search')) {
-            searchTerms = req.headers.get('search').toLowerCase().split(',');
-        }
         const tags = await storage.get('tags.json', context);
-        const uniqueTags = searchTags(tags, searchTerms);
+        const search = (req.headers.get('search') || '').toLowerCase();
+        const found = search
+            ? searchTags(tags, search.split(','))
+            : [...new Set(tags.map((tag) => tag.trim()))];
 
-        return Response.json(uniqueTags, { status: 200, headers: { 'Content-Type': 'application/json' } });
+        return Response.json(found);
     } catch (e) {
         console.log(e);
         return new Response(e.message, { status: 500 });
