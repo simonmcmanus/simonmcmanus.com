@@ -127,7 +127,7 @@ const start = async () => {
     $('form').hidden = false;
     showProgress();
 
-    $('ai').addEventListener('click', () => (beforeAi === null ? useAi() : undoAi()));
+    $('ai').addEventListener('click', () => (beforeAi === null ? useAi(apiKey) : undoAi()));
     $('form').addEventListener('input', saveDraft);
     $('form').addEventListener('input', showProgress);
     $('tags').addEventListener('input', markChosen);
@@ -176,7 +176,7 @@ const addTags = (tags) => {
     return added;
 };
 
-const useAi = async () => {
+const useAi = async (apiKey) => {
     if (!$('url').reportValidity()) return;
     const before = $('summary').value;
     $('ai').disabled = true;
@@ -187,7 +187,7 @@ const useAi = async () => {
     say('This can take a few seconds.');
     try {
         const markup = page.text ? [page.title, page.summary, page.text].join('\n').replace(/</g, ' ') : undefined;
-        const answer = await askAi($('url').value.trim(), markup);
+        const answer = await askAi(apiKey, $('url').value.trim(), markup);
         const strong = splitTags(answer.strongTags.join(','));
         aiTags = [...strong, ...splitTags(answer.tags.join(','))];
         const added = addTags(strong);
