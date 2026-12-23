@@ -1,0 +1,62 @@
+---
+permalink: post-link/index.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <base href="/post-link/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Post a link</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="web.css">
+    <script type="module" src="popup.js"></script>
+</head>
+<body class="popup web">
+    <header class="hero">
+        <h1 id="heading" tabindex="-1">Post a link</h1>
+        <a class="settings-link" id="settings" href="settings/" target="_blank">Settings</a>
+        <img class="sun" src="art/sun.webp" alt="">
+        <svg class="hills" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <path class="back" d="M0 150C260 60 520 40 800 110S1240 170 1440 60V262H0Z"/>
+            <path class="front" d="M0 90C200 20 420 60 700 150S1200 170 1440 110V262H0Z"/>
+        </svg>
+    </header>
+    <main>
+    <form id="form" hidden>
+        <div class="card" id="card">
+            <div class="from">
+                <span class="site-icon" id="site-icon" aria-hidden="true"></span>
+                <label><span>Address</span> <input id="url" type="url" required></label>
+            </div>
+            <label><span>Title</span> <textarea id="title" rows="1" required></textarea></label>
+            <div class="with-ai">
+                <label><span>Summary</span> <textarea id="summary" rows="2"></textarea></label>
+                <button class="ai" id="ai" type="button"><img src="art/robot.webp" alt=""><span id="ai-label">Ask AI for a summary and tags</span></button>
+            </div>
+            <label><span>Tags, separated by commas</span> <input id="tags" autocomplete="off" spellcheck="false"></label>
+            <div class="suggestions" id="suggestions" role="group" aria-label="Suggested tags"></div>
+        </div>
+        <div class="actions">
+            <button class="button" id="post"><img src="art/link.webp" alt="">Post link</button>
+            <img class="robot" id="robot" src="art/robot.webp" alt="" hidden>
+            <p id="status" role="status">This also posts it to Bluesky.</p>
+        </div>
+    </form>
+    <section class="note" id="no-key" hidden>
+        <p>Before your first link from this browser, add the key that lets you post to your site.</p>
+        <a class="button" href="settings/" target="_blank"><img src="art/link.webp" alt="">Add your key</a>
+    </section>
+    <section class="posted" id="posted" hidden>
+        <div class="card">
+            <p class="posted-host" id="posted-host"></p>
+            <p class="posted-title" id="posted-title"></p>
+        </div>
+        <p>It will be on <a href="https://simonmcmanus.com/links/" target="_blank">your links page</a> and Bluesky once the site has rebuilt. You can close this window, or <a href="/post-link/">post another</a>.</p>
+    </section>
+    </main>
+    <noscript><p class="note">This page needs JavaScript to post a link.</p></noscript>
+</body>
+</html>

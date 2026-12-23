@@ -1,0 +1,53 @@
+/* What the form needs as a page of the site, on top of the extension's own style.css. */
+body.popup { width: auto; min-height: 100vh; min-height: 100dvh; }
+.popup.web main > * { max-width: 560px; margin: 0 auto; }
+.web .hero { padding-inline: max(20px, calc(50vw - 262px)); }
+.popup.web .settings-link { right: max(20px, calc(50vw - 262px)); }
+.popup.web:not(.is-posted) .sun { right: max(88px, calc(50vw - 190px)); }
+.settings.web .sun { bottom: 12px; }
+.web #url { font-size: 16px; }
+
+/* The extension is short of height, and this page isn't */
+.popup.web .card label { margin-top: 13px; }
+.popup.web .card .from label { margin-top: 0; }
+.popup.web .card :is(input, textarea) { margin-top: 7px; }
+
+.steps { max-width: 592px; margin: 0 auto; padding: 12px 36px 60px; }
+.settings.web .actions { padding-inline: 36px; }
+.steps h2 { margin: 0 0 8px; font-size: 32px; font-weight: 400; line-height: 1.1; letter-spacing: -.035em; }
+.steps h3 { margin: 32px 0 8px; font-size: 20px; line-height: 1.2; }
+.steps p { margin-bottom: 14px; }
+.steps ol { margin: 0 0 18px; padding-left: 22px; }
+.steps .card { margin: 0 -20px; }
+.steps textarea { font: 14px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+.steps .copy { display: flex; align-items: center; gap: 12px; margin: 14px 0 20px; }
+.steps .copy p { margin: 0; }
+/* The dashes mark the one button that is dragged, not pressed */
+#bookmark { padding: 6px 22px 6px 14px; outline: 2px dashed var(--ink); outline-offset: 5px; margin: 7px; cursor: grab; }
+#bookmark:focus-visible { outline: 3px solid #0b1512; }
+
+/* Room for a finger */
+@media (pointer: coarse) {
+    .web .suggestions { gap: 10px; }
+    .web .suggestions button { min-height: 44px; padding: 8px 18px; font-size: 16px; }
+    .web .with-ai { margin-top: 14px; }
+    .web .with-ai label span { line-height: 40px; }
+    .web .ai { top: 0; height: 40px; padding-right: 16px; }
+    .web .settings-link { top: 4px; padding: 10px 0; }
+}
+@media (max-width: 420px) {
+    .steps, .settings.web .actions { padding-inline: 20px; }
+    .steps .card { margin-inline: -4px; }
+    .popup.web:not(.is-posted) h1 { font-size: 40px; }
+    .settings.web .hero h1 { font-size: 52px; }
+}
+@media (max-width: 360px) {
+    .popup.web:not(.is-posted) h1 { font-size: 34px; }
+    .popup.web:not(.is-posted) .sun { right: 82px; width: 56px; height: 56px; bottom: -20px; }
+    .popup.web.is-posted h1 { font-size: 60px; }
+    .web .robot { display: none; }
+}
+/* With little height, the fixed Post button would cover the tag in focus */
+@media (max-height: 560px) {
+    .popup.web .actions { position: static; }
+}
