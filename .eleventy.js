@@ -18,6 +18,10 @@ module.exports = function (eleventyConfig) {
     const own = ['bookmark.js', 'browser.js', 'web.css']
     own.forEach((file) => eleventyConfig.addPassthroughCopy({ [`post-link/${file}`]: `post-link/${file}` }))
 
+    // The page for choosing notes borrows the posting page's look and its key
+    const picker = ['pick.js', 'draw.js', 'pick.css']
+    picker.forEach((file) => eleventyConfig.addPassthroughCopy({ [`pick-notes/${file}`]: `pick-notes/${file}` }))
+
     eleventyConfig.addCollection('blog', posts)
     eleventyConfig.addCollection('notes', () => allNotes)
     eleventyConfig.addCollection('linkYears', () => byYear(allLinks))

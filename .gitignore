@@ -14,3 +14,7 @@ netlify-json
 ./_data/notes.json
 
 review/out
+
+# Cut from the notes by scripts/update-picks.js
+static/notes/extracts/cut-*
+_data/picks.json

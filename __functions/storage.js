@@ -23,18 +23,19 @@ export const put = async (filename, contents, context) => {
 
 // Changes a file, starting again if it was changed since it was read. "change" gets the newest contents
 // and returns the new ones, or nothing to leave the file alone. It can be called more than once, so it
-// must not do anything else. Two writes in the same instant can still both be accepted by Netlify, and
-// the last one wins.
+// must not do anything else. A file that doesn't exist yet arrives as undefined. Two writes in the same
+// instant can still both be accepted by Netlify, and the last one wins.
 export const update = async (filename, change, context) => {
     const store = openJson(context);
     for (let attempt = 0; attempt < 5; attempt += 1) {
-        const { data, etag } = await store.getWithMetadata(filename, { type: "json" });
+        const saved = await store.getWithMetadata(filename, { type: "json" });
+        const data = saved?.data;
         const contents = change(data);
         if (!contents) return data;
 
         const { modified } = await store.set(filename, JSON.stringify(contents, null, 4), {
             metadata: { contentType: "application/json" },
-            onlyIfMatch: etag,
+            ...(saved ? { onlyIfMatch: saved.etag } : { onlyIfNew: true }),
         });
         if (modified) return contents;
     }
