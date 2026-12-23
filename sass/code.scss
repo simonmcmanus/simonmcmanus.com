@@ -1,0 +1,9 @@
+// Colours for code in posts, on the dark green panel.
+.token {
+    &:is(.comment, .prolog, .doctype, .cdata) { color: #a9bdb1; }
+    &.punctuation { color: #d5e2d8; }
+    &:is(.tag, .keyword, .selector, .boolean, .number, .constant) { color: #ffb48f; }
+    &:is(.attr-name, .property, .function, .class-name) { color: #ffd98f; }
+    &:is(.string, .attr-value, .char, .regex, .url) { color: #c9e6c0; }
+    &:is(.operator, .entity) { color: #bcd8ff; }
+}

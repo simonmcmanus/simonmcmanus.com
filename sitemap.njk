@@ -1,13 +1,24 @@
----
-permalink: /sitemap.xml
-eleventyExcludeFromCollections: true
+---json
+{
+  "permalink": "sitemap.xml",
+  "eleventyExcludeFromCollections": true
+}
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    {% for page in collections.all %}
-        <url>
-            <loc>https://simonmcmanus.com{{ page.url | url }}</loc>
-            <lastmod>{{ page.date.toISOString() }}</lastmod>
-        </url>
-    {% endfor %}
+{%- for address in ["/", "/notes/", "/posts/", "/links/", "/talks/", "/about/", "/cv"] %}
+    <url><loc>https://simonmcmanus.com{{ address }}</loc></url>
+{%- endfor %}
+{%- for note in collections.notes %}
+    <url><loc>https://simonmcmanus.com{{ note.url }}</loc></url>
+{%- endfor %}
+{%- for post in collections.blog %}
+    <url><loc>https://simonmcmanus.com{{ post.url | urlencode | replace("%2F", "/") }}</loc><lastmod>{{ post.date.toISOString().slice(0, 10) }}</lastmod></url>
+{%- endfor %}
+{%- for year in collections.linkYears %}
+    <url><loc>https://simonmcmanus.com/links/{{ year.year }}/</loc></url>
+{%- endfor %}
+{%- for subject in collections.subjects %}{% if subject.indexed %}
+    <url><loc>https://simonmcmanus.com/tags/{{ subject.tag | urlencode }}/</loc></url>
+{%- endif %}{% endfor %}
 </urlset>

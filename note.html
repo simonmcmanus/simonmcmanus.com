@@ -1,0 +1,44 @@
+---
+layout: layouts/layout.sizlate.11ty.js
+pagination:
+  data: collections.notes
+  size: 1
+  alias: note
+permalink: "/notes/{{ note.slug }}/"
+eleventyExcludeFromCollections: true
+section: /notes/
+look: note
+styles: [note]
+mappers: [note]
+head: noteHead
+---
+<header class="hero">
+    <div class="topbar wrap"></div>
+    <div class="wrap hero-inner">
+        <p class="note-event"></p>
+        <h1></h1>
+        <p class="note-by"></p>
+    </div>
+    <img class="hero-doodle" alt="" src="/icons/doodles/moon.webp" width="258" height="260">
+    <svg class="hills" data-hills="3" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none"></svg>
+</header>
+<main id="main" tabindex="-1">
+    <svg class="hanging-edge" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V44C1180 4 960 26 700 74S220 118 0 62Z"></path></svg>
+    <div class="wrap note-and-words">
+        <figure><a class="paper" href=""><img src="" alt="" sizes="(max-width: 760px) 92vw, 620px" fetchpriority="high"></a></figure>
+        <div class="words">
+            <h2>What it says</h2>
+            <div class="word-groups"><section><h3></h3><p></p></section></div>
+            <p class="word-actions"><a class="button open-original" href="">Open full size</a> <a class="button is-outline" href="/notes/">All the notes</a></p>
+        </div>
+    </div>
+    <section class="more-notes">
+        <svg class="hanging-edge" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V80C1240 120 1010 104 760 58S240 2 0 40Z"></path></svg>
+        <div class="wrap">
+            <h2>More notes</h2>
+            <ul>
+                <li><a href=""><img src="" alt="" width="420" height="560" sizes="(max-width: 760px) 44vw, 260px" loading="lazy"><strong></strong> <span></span></a></li>
+            </ul>
+        </div>
+    </section>
+</main>

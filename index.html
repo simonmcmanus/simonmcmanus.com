@@ -1,0 +1,80 @@
+---
+layout: layouts/layout.sizlate.11ty.js
+permalink: /
+title: Simon McManus
+fullTitle: "Simon McManus: Engineering Manager, sketch notes, links and posts"
+description: Simon McManus is an Engineering Manager who builds for the web, draws sketch notes at tech conferences and gardens in Loughton. Notes, links and posts since 2007.
+section: /
+look: home
+styles: [timeline, home]
+scripts: [timeline, notes]
+mappers: [home]
+head: homeHead
+---
+<header class="hero">
+    <div class="topbar wrap"></div>
+    <div class="wrap hero-inner">
+        <div class="hero-words">
+            <h1>Keep it simple, Simon.</h1>
+            <p>I’m Simon McManus, an Engineering Manager who builds for the web, draws notes at conferences and gardens in Loughton.</p>
+        </div>
+        <div class="portrait"><img src="/pictures/simon-mcmanus-400.webp" alt="Simon McManus in a cap and sunglasses at golden hour" width="400" height="400" fetchpriority="high"></div>
+    </div>
+    <svg class="hills" data-hills="4" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none"></svg>
+</header>
+<main id="main" tabindex="-1">
+    <div class="timeline">
+        {% include parts/ridge.html %}
+        <section class="opening theme-forest">
+            <div class="band-top">
+                <div class="opening-inner">
+                    <h2>What I’ve been up to</h2>
+                    <p>Notes from talks, links worth keeping and the odd post, newest first.</p>
+                </div>
+            </div>
+            {% include parts/wave.html %}
+        </section>
+        <div class="bands">
+            <section class="band">
+                <div class="band-top">
+                    <div class="band-inner">
+                        <div class="band-head">
+                            <h2 class="band-title"><span class="letters" aria-hidden="true"><span><i></i></span></span><span class="visually-hidden year"></span></h2>
+                            <p class="band-note"></p>
+                            <span class="band-art" aria-hidden="true"><img alt="" src="" width="176" height="176" loading="lazy"></span>
+                        </div>
+                        <div class="band-body">
+                            <ol class="entries">
+                                <li class="entry">
+                                    <span class="entry-icon" aria-hidden="true"><img alt="" src="" width="54" height="54" loading="lazy"></span>
+                                    <div class="entry-text">
+                                        <p class="entry-meta"></p>
+                                        <h3><a class="entry-link" href=""></a></h3>
+                                        <p class="entry-note"></p>
+                                    </div>
+                                    <div class="extracts">
+                                        <div class="extract"><a class="note-card" href=""><img class="note-picture" src="" alt="" loading="lazy"><svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d=""></path><path class="pen-b" d=""></path></svg><span class="whole-note" aria-hidden="true">Whole note</span></a></div>
+                                    </div>
+                                    <img class="entry-picture" src="/pictures/enhanceconf-800.webp" srcset="/pictures/enhanceconf-800.webp 800w, /pictures/enhanceconf-1400.webp 1400w" sizes="(max-width: 820px) 88vw, 760px" alt="A packed hall watching a speaker at EnhanceConf, under painted murals" width="1400" height="540" loading="lazy">
+                                </li>
+                            </ol>
+                            <p class="all-posts"><a class="button" href="/posts/">Read every post</a></p>
+                        </div>
+                    </div>
+                </div>
+                {% include parts/wave.html %}
+            </section>
+        </div>
+        <div class="wave over-garden theme-night" aria-hidden="true"><svg class="wave-shade" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 30C130 60 260 112 400 60V-500H0Z"></path></svg><svg class="wave-fill" viewBox="0 0 1080 120" preserveAspectRatio="none"><path d="M0 60C180 8 420 10 620 50S940 108 1080 84V-500H0Z"></path></svg></div>
+    </div>
+    <section class="garden">
+        <div class="garden-picture"><img src="/pictures/garden-800.webp" srcset="/pictures/garden-800.webp 800w, /pictures/garden-1400.webp 1400w" sizes="(max-width: 928px) 100vw, 50vw" alt="Simon’s garden in spring: a striped lawn, borders and climbing roses" width="1400" height="1050" loading="lazy"></div>
+        <div class="garden-words">
+            <img class="garden-can" alt="" src="/icons/doodles/watering-can.webp" width="360" height="317" loading="lazy">
+            <h2>Away from the keyboard</h2>
+            <p>Usually out here. I live in Loughton, and the garden gets its own corner of this site.</p>
+            <p><a class="button" href="/tags/garden/">See the garden links</a></p>
+        </div>
+        <svg class="garden-edge" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 52C190 96 420 108 660 74S1130 6 1440 58V121H0Z"></path></svg>
+    </section>
+</main>

@@ -1,0 +1,54 @@
+[
+    {
+        "key": "techleadconf",
+        "name": "TechLeadConf",
+        "date": "2026-10-23",
+        "when": "October 2026",
+        "full": "23 October 2026",
+        "note": "Three talks on adopting AI.",
+        "people": "Matt Pocock, Gregor Ojstersek and Anna J McDougall on adopting AI",
+        "theme": "indigo",
+        "art": "robot"
+    },
+    {
+        "key": "ldx3",
+        "name": "LDX3",
+        "date": "2026-06-05",
+        "when": "June 2026",
+        "note": "Six talks for people who lead engineers.",
+        "people": "Nicole Forsgren, Michael Lopp, Maria Tarpachova and more",
+        "theme": "orchid",
+        "art": "blocks"
+    },
+    {
+        "key": "tech-show-london",
+        "name": "Tech Show London",
+        "date": "2026-03-05",
+        "when": "March 2026",
+        "note": "Hannah Fry, twice.",
+        "people": "Hannah Fry, and Hannah Fry with Louis Theroux",
+        "theme": "rose",
+        "art": "stage"
+    },
+    {
+        "key": "ffconf",
+        "name": "FFConf",
+        "date": "2025-11-14",
+        "when": "November 2025",
+        "full": "14 November 2025",
+        "note": "Eight talks at the Duke of York’s cinema.",
+        "people": "Asim Hussain, Sacha Judd, Sergès Goma and more",
+        "theme": "orange",
+        "art": "sketchbook"
+    },
+    {
+        "key": "trainline-tech-summit",
+        "name": "Trainline Tech Summit",
+        "date": "2025-07-17",
+        "when": "July 2025",
+        "note": "Eight talks, and the first notes I put on here.",
+        "people": "Homero Domico, Corey Latislaw, Will Barker and more",
+        "theme": "gold",
+        "art": "bookmarks"
+    }
+]

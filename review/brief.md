@@ -10,6 +10,8 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Note extracts sit in hand-drawn ink frames and open the whole note.
 - The hand-drawn icons, scenery for each year, hills that shift as you scroll, and the menu sliding back in on scroll up are all wanted. The menu itself has no icons: a pen stroke marks the current page.
 - The spread of notes at the top of Notes, the pop-up and the event filters stay.
+- The fan of notes slides behind a wavy hill as you scroll, never a straight cut. Drawings never overlap: the sun tucks away as it reaches an icon.
+- Full notes sit in an ink frame with clear white padding, and fade out at the bottom above a full width "Whole note" button.
 - Scroll animation is wanted and is part of the character. Reviewers should make it safe, fast and optional, not argue for removing it.
 
 ## Content
@@ -18,21 +20,19 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - No phone number anywhere.
 - Recent activity leads the home page. Engineering principles must not be front and centre.
 - Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row.
-- The site also has blog, blog post and links pages.
+- The site also has blog, blog post, links, talks and about pages, a page for each sketch note with its words typed out, a page for each year of links, and a page for each tag.
 - Link summaries stay on the links page. They need fixing: whole sentences, British spelling, and true to the page they describe.
 - 2025 is the year Simon started drawing notes at talks, so the timeline can say so.
+- Links are grouped by month. No search or tag row at the top: tags sit on each link. The whole pile, with a stack for each year, goes at the bottom.
+- Each talk has one still cover, and plays in place.
+- The questions on About read as a chat.
 - Social links are LinkedIn, GitHub, Bluesky and YouTube only.
 
-## Fix as part of the redesign
+## How it is built
 
-Faults on the current site that Simon wants fixed in the new design, not patched separately. Delete each one when it's done.
-
-- The canonical link is misspelled `cannonical` in the layout, so almost no page has one.
-- `og:title` is empty on the home and notes pages.
-- The sitemap lists old CV pages, the README, build files and over 1,000 tag pages with one item or none.
-- Sketch notes have no text version, and their links have no name.
-- The LinkedIn link in the footer has no readable name, and other social links are named after the page.
-- Animations ignore the reduced motion setting.
+- Sizlate stays as the templating.
+- Pages are complete HTML first, and search engines matter: every page has its own title, description and canonical link.
+- `_data/years.json`, `events.json`, `extracts.json`, `topNotes.json` and `noteDetails.json` hold what Simon chooses: colours, words, home page extracts and the top row of notes.
 
 ## Still open
 

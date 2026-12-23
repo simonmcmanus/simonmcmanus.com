@@ -1,5 +1,5 @@
 {
-    "pages": ["/", "/notes/", "/links/", "/posts/", "/posts/engineering-principles/", "/tags/web/", "/about/"],
+    "pages": ["/", "/notes/", "/notes/building-for-reliability/", "/links/", "/links/2019/", "/tags/lead/", "/posts/", "/posts/engineering-principles/", "/talks/", "/about/", "/404.html"],
     "budgets": {
         "lcpMs": 2500,
         "cls": 0.1,

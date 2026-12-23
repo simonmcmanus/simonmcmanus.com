@@ -1,0 +1,8 @@
+[
+    { "icon": "compass", "question": "Where does the name McManus come from?", "answer": "It’s an Irish name. There’s more on <a href=\"https://en.wikipedia.org/wiki/McManus\">Wikipedia</a>." },
+    { "icon": "phone", "question": "Are you looking for new work?", "answer": "I’m not looking for new roles at the moment." },
+    { "icon": "blocks", "question": "Can I see the code for this site?", "answer": "Yes, it’s all <a href=\"https://github.com/simonmcmanus/simonmcmanus.com\">on GitHub</a>." },
+    { "icon": "link", "question": "What does it run on?", "answer": "Eleventy, with Sizlate for the templates, hosted on Netlify." },
+    { "icon": "stage", "question": "Have you ever played a part in Emmerdale?", "answer": "No." },
+    { "icon": "bookmarks", "question": "Do you play for Arsenal Football Club?", "answer": "No." }
+]

@@ -1,0 +1,16 @@
+---
+layout: layouts/layout.sizlate.11ty.js
+pagination:
+  data: collections.linkYears
+  size: 1
+  alias: linkYear
+permalink: "/links/{{ linkYear.year }}/"
+eleventyExcludeFromCollections: true
+section: /links/
+look: links
+styles: [timeline, links]
+scripts: [timeline]
+mappers: [linkYear]
+head: linkYearHead
+---
+{% include parts/links.html %}

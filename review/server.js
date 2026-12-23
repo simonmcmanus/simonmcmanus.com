@@ -1,4 +1,5 @@
-// Serves _site the way Netlify does: clean URLs, and brotli for text.
+// Serves _site the way Netlify does: clean URLs, and brotli for text. Sketch note images are not in
+// the repo, so those come from the live site.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -46,9 +47,29 @@ export async function resolvePath(root, urlPath) {
     return null;
 }
 
+const LIVE = 'https://simonmcmanus.com';
+const isNoteImage = (path) => path.startsWith('/note/') || path.startsWith('/.netlify/images');
+
 export async function serve(root) {
     const cache = new Map();
+    const images = new Map();
     const server = createServer(async (req, res) => {
+        if (isNoteImage(req.url)) {
+            if (!images.has(req.url)) {
+                images.set(req.url, fetch(LIVE + req.url).then(async (image) => {
+                    if (!image.ok) throw new Error(image.status);
+                    return [image.headers.get('content-type'), Buffer.from(await image.arrayBuffer())];
+                }));
+            }
+            try {
+                const [type, body] = await images.get(req.url);
+                res.writeHead(200, { 'content-type': type }).end(body);
+            } catch {
+                images.delete(req.url);
+                res.writeHead(502).end();
+            }
+            return;
+        }
         const file = await resolvePath(root, new URL(req.url, 'http://localhost').pathname);
         if (!file) {
             res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');

@@ -1,0 +1,349 @@
+{
+    "techleadconf": [
+        {
+            "image": "locality",
+            "note": "matt-pocock-why-software-fundamental-still-matter-26-10-2026",
+            "words": "Agents love locality",
+            "ink": "#d63bb4",
+            "box": [
+                18,
+                1692,
+                300,
+                1787
+            ],
+            "width": 428,
+            "height": 144
+        },
+        {
+            "image": "leads",
+            "note": "gregor-ojstersek-how-to-build-ai-native-engineering-teams-26-10-2026",
+            "words": "We are all tech leads now",
+            "ink": "#43307f",
+            "box": [
+                56,
+                1038,
+                296,
+                1176
+            ],
+            "width": 298,
+            "height": 171
+        },
+        {
+            "image": "software",
+            "note": "anna-j-mcdougall-new-era-new-structures-same-old-story-26-10-2026",
+            "words": "Agents are just software",
+            "ink": "#d63bb4",
+            "box": [
+                28,
+                2465,
+                304,
+                2609
+            ],
+            "width": 419,
+            "height": 218
+        },
+        {
+            "image": "speed",
+            "note": "matt-pocock-why-software-fundamental-still-matter-26-10-2026",
+            "words": "Speed is the promise, AI is the accelerator",
+            "ink": "#43307f",
+            "box": [
+                28,
+                226,
+                290,
+                382
+            ],
+            "width": 397,
+            "height": 237
+        },
+        {
+            "image": "ownership",
+            "note": "gregor-ojstersek-how-to-build-ai-native-engineering-teams-26-10-2026",
+            "words": "Add value and take ownership",
+            "ink": "#6a4fd0",
+            "box": [
+                20,
+                2240,
+                326,
+                2387
+            ],
+            "width": 464,
+            "height": 223
+        }
+    ],
+    "ldx3": [
+        {
+            "image": "bottleneck",
+            "note": "maria-tarpachova-mechanics-of-scaling-03-06-2026",
+            "words": "Find your bottleneck",
+            "ink": "#d81e58",
+            "box": [
+                28,
+                292,
+                318,
+                440
+            ],
+            "width": 440,
+            "height": 225
+        },
+        {
+            "image": "amplifies",
+            "note": "nicole-forsgren-engineering-at-scale-05-06-2026",
+            "words": "AI amplifies everything",
+            "ink": "#1d1d28",
+            "box": [
+                50,
+                325,
+                292,
+                445
+            ],
+            "width": 366,
+            "height": 182
+        },
+        {
+            "image": "evolved",
+            "note": "nicole-forsgren-engineering-at-scale-05-06-2026",
+            "words": "The job has evolved",
+            "ink": "#7a5af0",
+            "box": [
+                34,
+                1735,
+                320,
+                1875
+            ],
+            "width": 433,
+            "height": 212
+        },
+        {
+            "image": "biggie",
+            "note": "charles-duncan-how-to-grow-engineers-into-great-leaders-05-06-2026",
+            "words": "The more money, the more problems",
+            "ink": "#7d6be0",
+            "box": [
+                28,
+                878,
+                302,
+                1104
+            ],
+            "width": 494,
+            "height": 394,
+            "big": true
+        },
+        {
+            "image": "techdebt",
+            "note": "matej-pfajfar-building-for-reliability-05-06-2026",
+            "words": "Tech debt is a useful tool, accountability makes it safe",
+            "ink": "#4b4cc4",
+            "box": [
+                40,
+                1040,
+                276,
+                1172
+            ],
+            "width": 378,
+            "height": 211
+        },
+        {
+            "image": "linear",
+            "note": "priya-athipalti-escaping-the-feature-factory-03-06-2026",
+            "words": "Progress will not always be linear",
+            "ink": "#b35bd0",
+            "box": [
+                64,
+                1132,
+                326,
+                1250
+            ],
+            "width": 621,
+            "height": 280
+        }
+    ],
+    "tech-show-london": [
+        {
+            "image": "love",
+            "note": "hannah-fry-stories-from-the-edge-of-technology-and-science-05-03-2026",
+            "words": "Love beats everything",
+            "ink": "#d93a4a",
+            "box": [
+                30,
+                906,
+                322,
+                1060
+            ],
+            "width": 517,
+            "height": 273
+        },
+        {
+            "image": "asset",
+            "note": "hannah-fry-and-louis-theroux-where-technology-meets-humanity-05-03-2026",
+            "words": "Being human is our greatest asset",
+            "ink": "#d9822b",
+            "box": [
+                8,
+                2902,
+                324,
+                3056
+            ],
+            "width": 598,
+            "height": 292
+        },
+        {
+            "image": "crumble",
+            "note": "hannah-fry-and-louis-theroux-where-technology-meets-humanity-05-03-2026",
+            "words": "Be nice to nasty people and they crumble",
+            "ink": "#d9822b",
+            "box": [
+                22,
+                848,
+                298,
+                972
+            ],
+            "width": 261,
+            "height": 117
+        }
+    ],
+    "ffconf": [
+        {
+            "image": "slow",
+            "note": "jessica-rose-and-eda-eren-forgetting-machines-1763239517298",
+            "words": "Slow down",
+            "ink": "#c9611c",
+            "box": [
+                20,
+                648,
+                305,
+                838
+            ],
+            "width": 720,
+            "height": 481
+        },
+        {
+            "image": "fragile",
+            "note": "asim-hussain-don-1763239268149",
+            "words": "Democracy is fragile",
+            "ink": "#d9219a",
+            "box": [
+                34,
+                966,
+                276,
+                1110
+            ],
+            "width": 545,
+            "height": 324
+        },
+        {
+            "image": "better",
+            "note": "sergs-goma-you-1763238648572",
+            "words": "How can we do better?",
+            "ink": "#b98508",
+            "box": [
+                14,
+                651,
+                300,
+                806
+            ],
+            "width": 720,
+            "height": 391
+        },
+        {
+            "image": "web2",
+            "note": "sacha-judd-the-good-internet-1763239680809",
+            "words": "Web 2.0",
+            "ink": "#4f4acb",
+            "box": [
+                10,
+                773,
+                318,
+                1002
+            ],
+            "width": 427,
+            "height": 318
+        },
+        {
+            "image": "product",
+            "note": "chetan-padia-powerless-by-design-1763240308886",
+            "words": "You are the product",
+            "ink": "#d99a1c",
+            "box": [
+                18,
+                450,
+                316,
+                580
+            ],
+            "width": 587,
+            "height": 256
+        },
+        {
+            "image": "learn",
+            "note": "surya-rose-a-programmers-journey-1763240187396",
+            "words": "Teaching is a good way to learn",
+            "ink": "#d9822b",
+            "box": [
+                38,
+                102,
+                292,
+                204
+            ],
+            "width": 720,
+            "height": 289
+        }
+    ],
+    "trainline-tech-summit": [
+        {
+            "image": "together",
+            "note": "homero-domico-time-management-in-an-ai-era-1760770846671",
+            "words": "Teams achieve more working together",
+            "ink": "#0c1f55",
+            "box": [
+                22,
+                640,
+                308,
+                769
+            ],
+            "width": 606,
+            "height": 273
+        },
+        {
+            "image": "artists",
+            "note": "corey-latislaw-the-creative-technologist-1760771044830",
+            "words": "Creativity is not just for artists",
+            "ink": "#c9707a",
+            "box": [
+                8,
+                978,
+                322,
+                1102
+            ],
+            "width": 720,
+            "height": 284
+        },
+        {
+            "image": "launch",
+            "note": "will-barker-unlocking-creativity-in-your-role-1760770700833",
+            "words": "Launch, learn and refine",
+            "ink": "#0c1f55",
+            "box": [
+                22,
+                1080,
+                320,
+                1207
+            ],
+            "width": 632,
+            "height": 269
+        },
+        {
+            "image": "equal",
+            "note": "team-relops-how-do-you-know-your-customers-are-happy-1758652793935",
+            "words": "All customers are not equal",
+            "ink": "#0c1f55",
+            "box": [
+                34,
+                210,
+                304,
+                288
+            ],
+            "width": 720,
+            "height": 208
+        }
+    ]
+}
