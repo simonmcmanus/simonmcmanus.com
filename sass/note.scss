@@ -26,8 +26,9 @@
     position: relative; background: #17123d; color: #fff; --muted: #cfc8f5;
     > svg { fill: #f1effb; height: clamp(44px, 7vw, 104px); }
     .wrap { position: relative; padding-top: clamp(92px, 12vw, 170px); padding-bottom: clamp(56px, 7vw, 96px); }
-    ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 44%), 1fr)); gap: 32px 24px; margin-top: 28px; }
+    ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 28px; }
 }
+@media (max-width: 900px) { .more-notes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
     .note-and-words { grid-template-columns: minmax(0, 1fr); }
     .words { padding-top: 12px; }
