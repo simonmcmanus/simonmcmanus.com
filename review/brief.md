@@ -8,7 +8,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The home page is a timeline with one dotted line. Each year has its own colours, running from gold in 2026 to a night sky in 2007. A sun travels down the line and becomes a moon.
 - Left of the line is a darker shade of that year's colour. Each year's edge has a different curve, and curves bend exactly at the line. Square edges must not meet curves.
 - Note extracts sit in hand-drawn ink frames and open the whole note.
-- The hand-drawn icons, icons in the menu, scenery for each year, hills that shift as you scroll, and the menu sliding back in on scroll up are all wanted.
+- The hand-drawn icons, scenery for each year, hills that shift as you scroll, and the menu sliding back in on scroll up are all wanted. The menu itself has no icons: a pen stroke marks the current page.
 - The spread of notes at the top of Notes, the pop-up and the event filters stay.
 - Scroll animation is wanted and is part of the character. Reviewers should make it safe, fast and optional, not argue for removing it.
 
