@@ -21,9 +21,10 @@ export const put = async (filename, contents, context) => {
     };
 };
 
-// Changes a file without losing a change that someone else makes at the same time. "change" gets the
-// newest contents and returns the new ones, or nothing to leave the file alone. If the file changed
-// in the meantime it is called again, so it must not do anything else.
+// Changes a file, starting again if it was changed since it was read. "change" gets the newest contents
+// and returns the new ones, or nothing to leave the file alone. It can be called more than once, so it
+// must not do anything else. Two writes in the same instant can still both be accepted by Netlify, and
+// the last one wins.
 export const update = async (filename, change, context) => {
     const store = openJson(context);
     for (let attempt = 0; attempt < 5; attempt += 1) {
