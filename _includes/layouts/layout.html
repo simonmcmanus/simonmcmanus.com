@@ -30,11 +30,15 @@
         } catch (error) { /* storage is blocked: open without it */ }
         // Moving here from another page of the site: see "The move between pages" in site.scss.
         addEventListener('pagereveal', ({ viewTransition }) => {
-            const [hero, main] = ['.hero', 'main'].map((name) => document.querySelector(name)?.getBoundingClientRect());
-            if (!viewTransition || !hero || !main || hero.bottom < innerHeight / 3 || main.bottom < innerHeight) return;
+            if (!viewTransition) return;
             const { classList } = document.documentElement;
             const done = () => classList.remove('is-arriving');
             classList.add('is-arriving', 'has-arrived');
+            classList.toggle('is-at-top', scrollY < innerHeight / 2);
+            try {
+                classList.toggle('has-card', Boolean(sessionStorage.getItem('sm-card')));
+                sessionStorage.removeItem('sm-card');
+            } catch (error) { /* it opens like any other page */ }
             // Never wait long: the scripts start after this.
             const enough = new Promise((resolve) => setTimeout(resolve, 2000));
             window.arrival = Promise.race([viewTransition.finished, enough]).then(done, done);
