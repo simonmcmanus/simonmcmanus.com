@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <title>Post a link</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+    <h1>Post a link</h1>
+    <form id="form">
+        <label>Address <input id="url" type="url" required></label>
+        <label>Title <input id="title" required></label>
+        <label>Summary <textarea id="summary" rows="3"></textarea></label>
+        <label>Tags, separated by commas <input id="tags" autocomplete="off" spellcheck="false"></label>
+        <div class="suggestions" id="suggestions" role="group" aria-label="Suggested tags"></div>
+        <div class="actions">
+            <button id="post">Post link</button>
+            <a href="options.html" target="_blank">Settings</a>
+        </div>
+        <p class="hint">This also posts the link to Bluesky.</p>
+    </form>
+    <p id="status" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <title>Link poster settings</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="options.js"></script>
+</head>
+<body class="settings">
+    <h1>Link poster settings</h1>
+    <form id="form">
+        <label>Your key <input id="key" type="password" autocomplete="off" required></label>
+        <p class="hint">This is the <code>API_KEY</code> value from the site's environment variables in Netlify. It is stored only in this copy of Chrome.</p>
+        <div class="actions"><button id="save">Check and save</button></div>
+    </form>
+    <p id="status" role="status"></p>
+</body>
+</html>
