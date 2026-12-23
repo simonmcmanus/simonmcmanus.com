@@ -5,9 +5,12 @@
     h1 { font-size: clamp(54px, 7vw, 96px); line-height: .98; overflow-wrap: anywhere; }
     .hero .hills { height: clamp(70px, 10vw, 150px); }
     // On top of the words' box, so that pointing at it sets it jangling.
-    .hero-doodle { z-index: 2; right: 12%; top: clamp(84px, 7.4vw, 104px); width: clamp(84px, 11vw, 150px); height: auto; }
+    .hero-doodle { z-index: 2; right: max(12%, 50% - 548px); top: clamp(84px, 8.6vw, 124px); width: clamp(84px, 11vw, 150px); height: auto; }
     // The menu has a row of its own on phones, so the chain starts lower.
-    @media (max-width: 640px) { .hero-doodle { right: 9%; top: 108px; width: 72px; } }
+    @media (max-width: 640px) {
+        .hero-doodle { right: 9%; top: 108px; width: 72px; }
+        .hero:has(.hero-doodle) .hero-count { padding-right: 96px; }
+    }
     .hero .button { --button: #2b0d1c; --button-ink: #fff; }
     .entries { gap: 44px; }
     .entry { gap: 18px; }

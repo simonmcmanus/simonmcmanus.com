@@ -35,6 +35,7 @@ if (filters) {
     const wrapper = document.querySelector('.bands');
     const waveOf = (band) => (band ? band.querySelector('.wave') : opening);
     let settle = () => {};
+    let current;
 
     // Moves the page from the bands it was showing to the ones it shows now. The event that was picked rolls up over the
     // others with a curved edge, or slides down to let them back in. Only whole bands move, which Safari can keep up with.
@@ -56,6 +57,14 @@ if (filters) {
             }
             item.move = move;
         });
+        const edges = items.map(({ leads }, i) => leads && topOf(waveOf(shown[i - 1])));
+        const arriving = shown.filter((band) => !before.bands.has(band))
+            .flatMap((band) => [band, ...band.querySelectorAll('.entry')])
+            .filter((node) => topOf(node) < innerHeight);
+
+        // Everything is measured by now. From here on it only changes.
+        // What arrives is already drawn. Drawing it on the way in as well is too much for Safari to do smoothly.
+        arriving.forEach((node) => node.classList.add('is-seen'));
         const undo = [];
         const moves = [];
         const glide = (node, [from, to]) => moves.push(node.animate(
@@ -67,9 +76,9 @@ if (filters) {
             const wave = waveOf(shown[i - 1]);
             // One that ends up off the screen keeps the shape it had, so that it doesn't change shape as it sets off.
             const old = before.edges.get(shown[i]);
-            const edge = (way[1] || topOf(wave) > innerHeight ? old || wave : wave).cloneNode(true);
+            const edge = (way[1] || edges[i] > innerHeight ? old || wave : wave).cloneNode(true);
             edge.className = `${wave.className} is-edge`;
-            edge.style.top = `${topOf(wave) - start}px`;
+            edge.style.top = `${edges[i] - start}px`;
             const colours = wave.className;
             if (way[0] > 0) wave.className = before.waves.get(wave);
             undo.push(() => { edge.remove(); wave.className = colours; });
@@ -85,10 +94,6 @@ if (filters) {
         });
         wrapped.forEach(([edge, way]) => { wrapper.append(edge); glide(edge, way); });
         items.forEach(({ node, move: way }) => { if (way) glide(node, way); });
-        // What arrives is already drawn. Drawing it on the way in as well is too much for Safari to do smoothly.
-        shown.filter((band) => !before.bands.has(band)).forEach((band) => [band, ...band.querySelectorAll('.entry')].forEach((node) => {
-            if (topOf(node) < innerHeight) node.classList.add('is-seen');
-        }));
         document.documentElement.classList.add('is-filtering');
         settle = () => {
             settle = () => {};
@@ -101,7 +106,8 @@ if (filters) {
     };
 
     const show = (key, animated) => {
-        if (animated && kept.event === key) return;
+        if (animated && current === key) return;
+        current = key;
         const old = bands.filter((band) => !band.hidden && !band.inert);
         const before = animated && !calm() && {
             // Where things are on screen now, even part way through a move.

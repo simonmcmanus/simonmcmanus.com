@@ -264,11 +264,11 @@ function start() {
     kick();
 }
 
-const refit = () => { if (!calm()) { before = null; measure(); clearWords(...places.visible); kick(); } };
+let height = timeline.offsetHeight;
+const refit = () => { if (!calm()) { before = null; height = timeline.offsetHeight; measure(); clearWords(...places.visible); kick(); } };
 addEventListener('scroll', kick, { passive: true });
 document.addEventListener('movement', start);
 document.addEventListener('timeline', refit); // another script changed what the timeline holds
 start();
-let height = timeline.offsetHeight;
-new ResizeObserver(() => { if (timeline.offsetHeight !== height) { height = timeline.offsetHeight; refit(); } }).observe(timeline);
+new ResizeObserver(() => { if (timeline.offsetHeight !== height) refit(); }).observe(timeline);
 addEventListener('resize', refit);

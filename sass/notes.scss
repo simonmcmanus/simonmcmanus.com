@@ -38,7 +38,7 @@
 .page-notes .bands { position: relative; }
 .wave.is-edge { position: absolute; z-index: 1; left: 0; right: 0; margin: 0; background: none; }
 .is-filtering {
-    .band { z-index: 1; will-change: transform; }
+    .band { z-index: 1; }
     .band[inert] { position: absolute; z-index: 0; left: 0; right: 0; }
     .footer { z-index: 2; }
     .band, .band * { transition: none !important; }
