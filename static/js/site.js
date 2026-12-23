@@ -1,19 +1,14 @@
 // Extras for every page. The pages are complete without this file: it adds the menu that slides
-// back in, the pause button, moving hills and the hand-over between pages.
+// back in, moving hills and the hand-over between pages.
 const root = document.documentElement;
 const wantsLess = matchMedia('(prefers-reduced-motion: reduce)');
-const KEY = 'sm-still';
 
-const remembered = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const remember = (value) => { try { localStorage.setItem(KEY, value); } catch { /* private browsing */ } };
-
-// True when nothing should move: the device asks for that, or the pause button was pressed.
-export const calm = () => wantsLess.matches || root.classList.contains('is-still');
+// True when the device asks for less movement.
+export const calm = () => wantsLess.matches;
 
 // Tells the other scripts to start or stop.
 const changed = () => document.dispatchEvent(new Event('movement'));
 wantsLess.addEventListener('change', changed);
-root.classList.toggle('is-still', Boolean(remembered()));
 
 // Remembers where the reader was in this page's history entry, so going back returns to the same view.
 export const keep = (changes) => history.replaceState({ ...history.state, ...changes }, '');
@@ -28,25 +23,6 @@ export function make(markup) {
 }
 
 const hero = document.querySelector('.hero, .page-lost .topbar');
-
-function addPauseButton() {
-    const button = make(`<button type="button" class="pause-button" aria-label="Pause movement">
-        <svg class="icon-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M5.5 2.5V15.5M12.5 2.5V15.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"></path></svg>
-        <svg class="icon-play" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3L15 9L5 15Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
-        <span aria-hidden="true"></span></button>`);
-    const show = () => {
-        const still = root.classList.contains('is-still');
-        button.setAttribute('aria-pressed', String(still));
-        button.querySelector('span').textContent = still ? 'Movement paused' : 'Pause movement';
-    };
-    button.addEventListener('click', () => {
-        remember(root.classList.toggle('is-still') ? '1' : '');
-        show();
-        changed();
-    });
-    show();
-    document.querySelector('.skip-link').after(button);
-}
 
 // The menu that slides in when scrolling back up. Built on the first scroll, as many visits never need it.
 function addQuickMenu() {
@@ -118,9 +94,10 @@ function handOver() {
     addEventListener('pagereveal', (event) => {
         if (!event.viewTransition || hero.getBoundingClientRect().bottom >= 0) return;
         root.classList.add('hero-gone');
-        event.viewTransition.finished.finally(() => root.classList.remove('hero-gone'));
+        event.viewTransition.finished.catch(() => {}).then(() => root.classList.remove('hero-gone'));
     });
-    addEventListener('pageshow', () => {
+    addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
         root.classList.remove('hero-gone');
         document.querySelectorAll('[style*="view-transition-name"]').forEach((node) => { node.style.viewTransitionName = ''; });
     });
@@ -142,7 +119,6 @@ addEventListener('beforeprint', () => { wasLive = root.classList.contains('is-li
 addEventListener('afterprint', () => root.classList.toggle('is-live', wasLive));
 
 new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
-addPauseButton();
 addEventListener('scroll', addQuickMenu, { once: true, passive: true });
 moveHills();
 handOver();

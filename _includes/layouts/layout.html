@@ -18,10 +18,14 @@
     <link rel="icon" href="/favicon.ico">
     <link rel="alternate" type="application/atom+xml" title="Posts by Simon McManus" href="/feed.xml">
     <link rel="preload" href="/fonts/HankenGrotesk/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        /* Here and not in site.css, or the browser sometimes decides before it has read it and skips the move between pages. */
+        @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+    </style>
     <script>
         // The first page of a visit opens with a sunrise: see "The first page of a visit" in site.scss.
         try {
-            if (!sessionStorage.getItem('sm-seen') && !localStorage.getItem('sm-still')) document.documentElement.classList.add('is-opening');
+            if (!sessionStorage.getItem('sm-seen')) document.documentElement.classList.add('is-opening');
             sessionStorage.setItem('sm-seen', '1');
         } catch (error) { /* storage is blocked: open without it */ }
     </script>

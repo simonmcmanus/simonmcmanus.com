@@ -18,7 +18,7 @@ Automated checks find only some problems. Group what axe found by cause in one f
 - Does the heading order describe the page, and is there a `main` landmark and a way to skip to it?
 - Does focus follow the visual order, stay visible on every background colour, and never land on something off screen? Does an opened note take focus, close with Escape, and give focus back?
 - Text over photos, gradients and the year colours: check `needsAHuman` for contrast that axe could not work out, and look at the screenshots.
-- Movement: with reduced motion set, nothing should travel, scale or loop. Anything that moves for more than five seconds needs a way to stop it.
+- Movement: with reduced motion set, nothing should travel, scale or loop. The site has no pause button by Simon's choice (see the brief).
 - Touch targets of at least 24 by 24 CSS pixels, and no sideways scrolling at 320 pixels wide.
 - Decorative drawings hidden from screen readers.
 
