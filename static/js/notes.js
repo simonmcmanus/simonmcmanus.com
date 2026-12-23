@@ -31,7 +31,87 @@ if (filters) {
     group.append(...filters.childNodes);
     filters.replaceWith(group);
 
-    const show = (key) => {
+    const footer = document.querySelector('.footer');
+    const wrapper = document.querySelector('.bands');
+    const waveOf = (band) => (band ? band.querySelector('.wave') : opening);
+    let settle = () => {};
+
+    // Moves the page from the bands it was showing to the ones it shows now. The event that was picked rolls up over the
+    // others with a curved edge, or slides down to let them back in. Only whole bands move, which Safari can keep up with.
+    const roll = (before, shown) => {
+        const screen = innerHeight + opening.offsetHeight;
+        const topOf = (node) => node.getBoundingClientRect().top;
+        const start = topOf(wrapper);
+        const stays = shown.find((band) => before.bands.has(band));
+        const items = [...shown, footer].map((node) => ({ node, now: topOf(node) }));
+        let move = null; // each band moves with the one above it
+        items.forEach((item, i) => {
+            const was = item.node === footer ? before.footer : before.bands.get(item.node) ?? (stays || i ? null : screen);
+            if (!move && was !== null) {
+                const from = Math.min(was, screen) - item.now;
+                if (Math.abs(from) > 1 && Math.min(was, item.now) < screen) {
+                    move = [from, Math.min(0, screen - item.now)];
+                    item.leads = true;
+                }
+            }
+            item.move = move;
+        });
+        const undo = [];
+        const moves = [];
+        const glide = (node, [from, to]) => moves.push(node.animate(
+            [{ transform: `translateY(${from}px)` }, { transform: `translateY(${to}px)` }], { duration: 560, easing: 'cubic-bezier(.3, .1, .15, 1)', fill: 'both' },
+        ));
+        const wrapped = items.map(({ leads, move: way }, i) => {
+            if (!leads) return null;
+            // The curved edge is a copy of the curve above it, which keeps its old colours until this one gets there.
+            const wave = waveOf(shown[i - 1]);
+            // One that ends up off the screen keeps the shape it had, so that it doesn't change shape as it sets off.
+            const old = before.edges.get(shown[i]);
+            const edge = (way[1] || topOf(wave) > innerHeight ? old || wave : wave).cloneNode(true);
+            edge.className = `${wave.className} is-edge`;
+            edge.style.top = `${topOf(wave) - start}px`;
+            const colours = wave.className;
+            if (way[0] > 0) wave.className = before.waves.get(wave);
+            undo.push(() => { edge.remove(); wave.className = colours; });
+            return [edge, way];
+        }).filter(Boolean);
+        // The bands that are leaving stay where they were, underneath, until they are covered.
+        before.bands.forEach((was, band) => {
+            if (shown.includes(band) || was > innerHeight || was + before.heights.get(band) < 0) return;
+            band.hidden = false;
+            band.inert = true;
+            band.style.top = `${was - start}px`;
+            undo.push(() => { band.hidden = true; band.inert = false; band.style.top = ''; });
+        });
+        wrapped.forEach(([edge, way]) => { wrapper.append(edge); glide(edge, way); });
+        items.forEach(({ node, move: way }) => { if (way) glide(node, way); });
+        // What arrives is already drawn. Drawing it on the way in as well is too much for Safari to do smoothly.
+        shown.filter((band) => !before.bands.has(band)).forEach((band) => [band, ...band.querySelectorAll('.entry')].forEach((node) => {
+            if (topOf(node) < innerHeight) node.classList.add('is-seen');
+        }));
+        document.documentElement.classList.add('is-filtering');
+        settle = () => {
+            settle = () => {};
+            moves.forEach((one) => one.cancel());
+            undo.forEach((one) => one());
+            document.documentElement.classList.remove('is-filtering');
+        };
+        const mine = settle;
+        Promise.all(moves.map((one) => one.finished)).then(() => { if (settle === mine) settle(); }, () => {});
+    };
+
+    const show = (key, animated) => {
+        if (animated && kept.event === key) return;
+        const old = bands.filter((band) => !band.hidden && !band.inert);
+        const before = animated && !calm() && {
+            // Where things are on screen now, even part way through a move.
+            bands: new Map(old.map((band) => [band, band.getBoundingClientRect().top])),
+            heights: new Map(old.map((band) => [band, band.offsetHeight])),
+            edges: new Map(old.map((band, i) => [band, waveOf(old[i - 1])])),
+            footer: footer.getBoundingClientRect().top,
+        };
+        settle();
+        if (before) before.waves = new Map([opening, ...bands.map(waveOf)].map((wave) => [wave, wave.className]));
         keep({ event: key });
         list.querySelectorAll('button').forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.event === key)));
         const shown = bands.filter((band) => { band.hidden = Boolean(key) && band.id !== key; return !band.hidden; });
@@ -39,8 +119,9 @@ if (filters) {
         paint(opening, themeOf(shown[0]));
         shown.forEach((band, i) => paint(band.querySelector('.wave'), themeOf(shown[i + 1])));
         document.dispatchEvent(new Event('timeline'));
+        if (before) roll(before, shown);
     };
-    list.addEventListener('click', (event) => { const pressed = event.target.closest('button'); if (pressed) show(pressed.dataset.event); });
+    list.addEventListener('click', (event) => { const pressed = event.target.closest('button'); if (pressed) show(pressed.dataset.event, true); });
     show(kept.event || '');
     if (kept.event) returnToPlace();
     else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

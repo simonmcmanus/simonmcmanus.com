@@ -103,10 +103,10 @@ const nearby = new IntersectionObserver((changes) => changes.forEach(({ target, 
 
 // All the reading happens before any writing, so the browser only lays the page out once.
 function measure() {
-    entries = all('.entry').filter((entry) => entry.offsetHeight && entry.querySelector('.entry-icon'));
+    entries = all('.entry').filter((entry) => entry.offsetHeight && !entry.closest('[inert]') && entry.querySelector('.entry-icon'));
     const top = timeline.getBoundingClientRect().top;
     const from = (node) => node.getBoundingClientRect().top - top;
-    const visible = bands.filter((band) => band.offsetHeight);
+    const visible = bands.filter((band) => band.offsetHeight && !band.inert);
     const icons = entries.map((entry) => {
         const box = entry.querySelector('.entry-icon');
         // offsetHeight, because an icon that is still small has a small bounding box

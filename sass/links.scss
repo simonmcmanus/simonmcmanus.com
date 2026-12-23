@@ -4,6 +4,10 @@
     .hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: clamp(10px, 1.6vw, 22px); padding-bottom: clamp(76px, 10vw, 140px); }
     h1 { font-size: clamp(54px, 7vw, 96px); line-height: .98; overflow-wrap: anywhere; }
     .hero .hills { height: clamp(70px, 10vw, 150px); }
+    // On top of the words' box, so that pointing at it sets it jangling.
+    .hero-doodle { z-index: 2; right: 12%; top: clamp(84px, 7.4vw, 104px); width: clamp(84px, 11vw, 150px); height: auto; }
+    // The menu has a row of its own on phones, so the chain starts lower.
+    @media (max-width: 640px) { .hero-doodle { right: 9%; top: 108px; width: 72px; } }
     .hero .button { --button: #2b0d1c; --button-ink: #fff; }
     .entries { gap: 44px; }
     .entry { gap: 18px; }

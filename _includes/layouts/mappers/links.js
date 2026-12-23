@@ -79,6 +79,7 @@ function linkYear(data) {
     return {
         h1: { innerText: `Links from ${data.linkYear.year}` },
         ...openingColour(data, data.linkYear.year),
+        '.hero-doodle': false,
         '.hero-about': false,
         '.hero-count': { innerText: `${count(data.linkYear.items.length, 'link')}, newest first.` },
         '.bands .band': bandsFor([data.linkYear], data, { after: 'pile' }),
@@ -98,6 +99,7 @@ function subject(data) {
     return {
         h1: { innerText: nameOf(tag) },
         ...openingColour(data, items[0].date.slice(0, 4)),
+        '.hero-doodle': false,
         '.hero-about': aboutOf(tag) ? { innerText: aboutOf(tag) } : false,
         '.hero-count': { innerText: `${tally(items)}.` },
         '.bands .band': bandsFor(byYear(items), data, { after: 'pile', subject: tag }),
