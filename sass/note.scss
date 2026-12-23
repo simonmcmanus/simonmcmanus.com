@@ -36,6 +36,7 @@
     .note-and-words { grid-template-columns: minmax(0, 1fr); }
     .words { padding-top: 12px; }
     .page-note .hero-doodle { top: auto; bottom: 64px; right: 8%; }
+    .page-note .hero-inner p:last-child { padding-right: 96px; }
 }
 // Short word lists stay beside the drawing: once their last line is in view, they stop there.
 @media (min-width: 761px) { .words.is-short { position: sticky; top: min(24px, calc(100vh - 1120px)); } }

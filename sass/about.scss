@@ -68,11 +68,18 @@
     .contact { p { padding-right: 104px; } p:has(.email) { padding-right: 0; } .band-art { top: 0; } }
     .question dt .bubble { font-size: 19px; }
 }
-// On a phone the picture is small and sits beside the title.
-@media (max-width: 640px) {
+// On a tablet or phone the picture is small and sits beside the title.
+@media (max-width: 820px) {
     .page-about {
         .hero-inner { display: block; }
-        .portrait-with-rays { position: absolute; right: 34px; top: 24px; width: 100px; }
+        .portrait-with-rays { position: absolute; right: 56px; top: 28px; width: 150px; }
+        .hero-words { padding-right: 220px; }
+    }
+}
+@media (max-width: 640px) {
+    .page-about {
+        .hero-words { padding-right: 0; }
+        .portrait-with-rays { right: 34px; top: 24px; width: 100px; }
         h1 { min-height: 126px; padding-right: 140px; }
     }
 }

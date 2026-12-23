@@ -22,5 +22,5 @@
     .recorded, .talk { grid-template-columns: minmax(0, 1fr); }
 }
 // The words sit in one column here, so the doodle moves out from under them.
-@media (max-width: 886px) { .page-talks .hero-doodle { left: auto; right: 9%; } }
+@media (max-width: 886px) { .page-talks .hero-doodle { left: auto; right: 7%; bottom: 12px; } }
 @media (max-width: 640px) { .talk li > span { flex-basis: 100%; } }

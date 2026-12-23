@@ -35,11 +35,19 @@
 .page-home .line { bottom: calc(var(--wave) / -2); }
 
 // On a narrow screen the picture is small and sits beside the title.
-@media (max-width: 640px) {
+// On a tablet or phone the picture is small and sits beside the title.
+@media (max-width: 920px) {
     .page-home {
         .hero-inner { display: block; }
-        .portrait { position: absolute; right: 20px; top: 14px; width: 128px; }
-        h1 { padding-right: 130px; }
+        .portrait { position: absolute; right: 40px; top: 14px; width: 190px; }
+        .hero-words { min-height: 190px; padding-right: 210px; }
+    }
+}
+@media (max-width: 640px) {
+    .page-home {
+        .portrait { right: 20px; width: 128px; }
+        .hero-words { min-height: 0; padding-right: 0; }
+        h1 { min-height: 138px; padding-right: 130px; }
     }
 }
 @media (max-width: 820px) {
