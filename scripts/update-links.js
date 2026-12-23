@@ -11,21 +11,15 @@ var urlFormat = "YYYY-MM-DD";
 superagent
     .get("https://simonmcmanus.netlify.app/.netlify/functions/list-links")
     .set('Accept', 'application/json')
+    .timeout(20000)
+    .retry(3)
     .end(function(error, data) {
 
-        if (error) {
-            console.error("Error fetching links:", error.message);
-            return;
-        }
-
-        if (!data || !data.body) {
-            console.error("No data received from API");
-            return;
-        }
-
-        if (!Array.isArray(data.body)) {
-            console.error("Expected array but got:", typeof data.body, data.body);
-            return;
+        // The copy in the repo is old, so building without the live links would take newer ones off the site.
+        // Stopping the build leaves the published site as it is.
+        if (error || !Array.isArray(data.body) || !data.body.length) {
+            console.error("Could not fetch the links:", error ? error.message : typeof data.body);
+            process.exit(1);
         }
 
         var links = data.body

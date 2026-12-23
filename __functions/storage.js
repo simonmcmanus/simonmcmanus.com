@@ -5,17 +5,14 @@ import { getStore } from "@netlify/blobs";
 import mime from "mime-types";
 
 
-export const get = async (filename, context) => {
-    const jsonStore = getStore({ name: "netlify-json", context });
-    const blob = await jsonStore.get(filename, { type: "json" });
-    console.log(blob)
-    return blob; // already parsed JSON
-};
+// Netlify serves a cached copy for up to a minute after a change unless a read asks for strong consistency.
+// The site is rebuilt straight after a save, so an old copy would leave the new link or note out.
+const openJson = (context) => getStore({ name: "netlify-json", context, consistency: "strong" });
 
+export const get = async (filename, context) => openJson(context).get(filename, { type: "json" });
 
 export const put = async (filename, contents, context) => {
-    const jsonStore = getStore({ name: "netlify-json", context });
-    await jsonStore.set(filename, JSON.stringify(contents, null, 4), {
+    await openJson(context).set(filename, JSON.stringify(contents, null, 4), {
         metadata: { contentType: "application/json" },
     });
     return {
@@ -24,9 +21,24 @@ export const put = async (filename, contents, context) => {
     };
 };
 
+// Changes a file without losing a change that someone else makes at the same time. "change" gets the
+// newest contents and returns the new ones, or nothing to leave the file alone. If the file changed
+// in the meantime it is called again, so it must not do anything else.
+export const update = async (filename, change, context) => {
+    const store = openJson(context);
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+        const { data, etag } = await store.getWithMetadata(filename, { type: "json" });
+        const contents = change(data);
+        if (!contents) return data;
 
-
-
+        const { modified } = await store.set(filename, JSON.stringify(contents, null, 4), {
+            metadata: { contentType: "application/json" },
+            onlyIfMatch: etag,
+        });
+        if (modified) return contents;
+    }
+    throw new Error(`${filename} kept changing, so nothing was saved`);
+};
 
 export const upload = async (body, filename, contentType, context) => {
     const imageStore = getStore({ name: "netlify-images", context });

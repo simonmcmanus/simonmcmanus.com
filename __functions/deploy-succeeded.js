@@ -1,27 +1,41 @@
 import bluesky from './bluesky';
 import * as storage from './storage.js';
 
-export default async (req, context) => {
-    const links = await storage.get('links.json', context);
-    const updates = [];
-    const updatedLinks = links.map((link) => {
-        // todo: this could only update links which were added before the build was triggered to ensure they are published when tweeted
-        if (link && link.notify && link.notify.bluesky === 'pending') {
-            updates.push(link);
-            link.notify.bluesky = 'done';
-        }
-        return link;
-    });
+const isBluesky = (status) => (link) => link?.notify?.bluesky === status;
 
-    for (const update of updates) {
-        console.log(update.title);
+// Marks a set of links, matched by the time they were created.
+const mark = (links, chosen, status) => {
+    const created = new Set(chosen.map((link) => link.created));
+    return links.map((link) => (created.has(link?.created) ? { ...link, notify: { ...link.notify, bluesky: status } } : link));
+};
+
+// Announces new links on Bluesky once the site has been published.
+export default async (req, context) => {
+    // Previews share the live list of links, so they must leave it alone.
+    if (context.deploy.context !== 'production') return new Response('not the live site');
+
+    // Marking the links first means two deploys that finish together can't both announce one.
+    let waiting;
+    await storage.update('links.json', (links) => {
+        waiting = links.filter(isBluesky('pending'));
+        return waiting.length ? mark(links, waiting, 'posting') : undefined;
+    }, context);
+
+    const posted = [];
+    const failed = [];
+    for (const link of waiting) {
         try {
-            
-        await bluesky(update);
+            await bluesky(link);
+            posted.push(link);
         } catch (error) {
-            
+            console.log('could not post to Bluesky', link.url, error);
+            failed.push(link);
         }
     }
-    await storage.put('links.json', updatedLinks, context);
-    return Response.json(updatedLinks);
+
+    // A link that failed waits for the next deploy.
+    if (waiting.length) {
+        await storage.update('links.json', (links) => mark(mark(links, posted, 'done'), failed, 'pending'), context);
+    }
+    return Response.json({ posted: posted.length, failed: failed.length });
 };
