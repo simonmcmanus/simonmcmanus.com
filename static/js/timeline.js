@@ -14,7 +14,7 @@ const NARROW = 820;
 
 const line = document.querySelector('.line');
 const dots = line.querySelector('.line-dots');
-const done = make('<div class="line-done"></div>');
+const done = make('<div class="line-done"><i></i></div>');
 const front = make(`<div class="line is-front" style="top: 0" aria-hidden="true"><div class="sun"><b class="sun-glow"></b><span class="sun-face">
     <img class="sun-picture" alt="" src="/icons/doodles/sun.webp" width="76" height="76"><img class="moon-picture" alt="" src="/icons/doodles/moon.webp" width="76" height="76"></span></div></div>`);
 const sun = front.querySelector('.sun');
@@ -162,6 +162,13 @@ function set(node, name, value) {
     node.style[name] = value;
 }
 
+// Shows part of a long line by sliding it one way and its contents the other. Browsers can do that without drawing
+// the line again, which clipping it would need.
+function reveal(node, y) {
+    set(node, 'transform', `translateY(${y.toFixed(1)}px)`);
+    set(node.firstElementChild, 'transform', `translateY(${(-y).toFixed(1)}px)`);
+}
+
 function draw() {
     frame = 0;
     if (!places || !root.classList.contains('is-live')) return;
@@ -177,8 +184,8 @@ function draw() {
     at += (target - at) * .15;
     if (Math.abs(target - at) < .6) at = target;
 
-    set(done, 'clipPath', `inset(0 -2px ${(end - at).toFixed(1)}px -2px)`);
-    set(dots, 'clipPath', `inset(${(at - start).toFixed(1)}px 0 0 0)`);
+    reveal(done, at - end);
+    reveal(dots, at - start);
     set(sun, 'transform', `translateY(${at.toFixed(1)}px)`);
 
     const touching = sunRadius + iconRadius;
@@ -246,7 +253,7 @@ function start() {
         root.classList.remove('is-live');
         front.remove();
         done.remove();
-        [...waves.flatMap((wave) => [...wave.children]), dots].forEach((node) => { set(node, 'transform', ''); set(node, 'clipPath', ''); });
+        [...waves.flatMap((wave) => [...wave.children]), dots, dots.firstElementChild].forEach((node) => set(node, 'transform', ''));
         return;
     }
     if (!front.isConnected) { line.append(done); line.after(front); }

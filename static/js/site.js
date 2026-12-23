@@ -52,7 +52,7 @@ function addQuickMenu() {
 
 // Depth: the further a hill is, the more it lags behind the scroll, and each drifts sideways at its own pace.
 function moveHills() {
-    const hills = [...document.querySelectorAll('.hero > .hills path')].reverse();
+    const hills = [...document.querySelectorAll('.hero > .hills svg')].reverse();
     if (!hills.length || !hero.matches('.hero')) return;
     const art = hero.querySelector('.portrait, .portrait-with-rays, .fan, :scope > .hero-doodle');
     const dusk = make('<div class="hero-dusk" aria-hidden="true"></div>');
@@ -66,7 +66,7 @@ function moveHills() {
         const y = calm() ? 0 : Math.max(0, Math.min(scrollY, hero.offsetHeight));
         if (!y && !moved) return;
         moved = y > 0;
-        hills.forEach((hill, i) => { if (i) hill.style.transform = y ? `translate(${(y * DRIFT[i]).toFixed(1)}px, ${(y * LAG[i]).toFixed(1)}px) scaleX(var(--spare))` : ''; });
+        hills.forEach((hill, i) => { if (i) hill.style.transform = y ? `translate(${(y * DRIFT[i] * innerWidth / 1440).toFixed(1)}px, ${(y * LAG[i]).toFixed(1)}px) scaleX(var(--spare))` : ''; });
         if (art) art.style.translate = y ? `0 ${(y * (art.matches('.fan') ? .5 : .35)).toFixed(1)}px` : '';
         dusk.style.opacity = Math.min(.3, y / 1500).toFixed(3);
     };

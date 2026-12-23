@@ -39,6 +39,7 @@ const HILLS = [
     'M0 200c260 20 420-46 700-20s520 30 740-24V420H0Z',
     'M0 236c300-40 600 22 860 6s400-26 580-8V420H0Z',
 ]
-const hills = (count) => HILLS.slice(-count).map((line) => `<path d="${line}"></path>`).join('')
+// Each hill is a drawing of its own, so a browser can slide one without drawing it again.
+const hills = (count) => HILLS.slice(-count).map((line) => `<svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="${line}"></path></svg>`).join('')
 
 module.exports = { LEFT, RIGHT, WIDE_FRAMES, TALL_FRAMES, hills }
