@@ -38,6 +38,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Choosing an event on Notes is a staged move: the new event rolls over the old one with a curved edge. Never a fade.
 - In blog posts, each item of a list reacts once as the sun draws level with it: its bullet hops, fills in and throws sparks.
 - A video never sits bare on the page. It shows one still cover in the hand-drawn paper frame, and the player only loads when someone presses play. A talk with a video shows it on the home timeline too.
+- On a phone the menu spreads across the full width of the page.
 - When the words in a header name another part of the site, they link to it.
 - A title that runs over two lines has room for its underline: the line sits close under its own words, clear of the next ones.
 - The main pages have a doodle in the header. On Links it is the chain.

@@ -134,6 +134,9 @@ main:focus { outline: none; }
 }
 @media (max-width: 350px) { .topbar ul { gap: 0 8px; } .topbar a { font-size: 16px; } }
 @media (max-width: 640px) {
+    // The menu has a row to itself here, so it fills it from margin to margin.
+    .topbar nav { flex: 1 0 100%; }
+    .topbar ul { justify-content: space-between; }
     .quick-menu .brand { display: none; }
     .quick-menu .topbar { padding-bottom: 12px; }
 }
