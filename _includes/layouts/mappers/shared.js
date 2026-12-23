@@ -54,7 +54,7 @@ const frameVideos = (html) => html.replace(new RegExp(EMBED, 'g'), (embed) => {
 })
 
 const TILE_TILT = [-1.1, 0.8, -0.5, 1.2, -0.7, 0.6]
-const PENS = ['#43307f', '#d81e58', '#3c7d3e', '#c9611c', '#4b4cc4', '#d63bb4']
+const PENS = ['#43307f', '#d81e58', '#3c7d3e', '#b95716', '#4b4cc4', '#c52fa4']
 
 const noteTile = (note, i) => ({
     style: `--i: ${i % 3}; --tilt: ${turn(TILE_TILT, i)}deg; --pen: ${turn(PENS, i)}`,
