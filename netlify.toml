@@ -19,7 +19,7 @@
   status = 301
 
 [[redirects]]
-  from = "/links/*"
+  from = "/links/:page"
   to = "/links/"
   status = 301
 
