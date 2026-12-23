@@ -35,6 +35,7 @@
             const done = () => classList.remove('is-arriving');
             classList.add('is-arriving', 'has-arrived');
             classList.toggle('is-at-top', scrollY < innerHeight / 2);
+            classList.toggle('has-menu', scrollY < 50);
             try {
                 classList.toggle('has-card', Boolean(sessionStorage.getItem('sm-card')));
                 sessionStorage.removeItem('sm-card');
