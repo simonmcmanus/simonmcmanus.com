@@ -66,7 +66,7 @@ a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
 .card .from label, .settings .card label { margin-top: 0; }
 
 /* A pen stroke marks the field you are in, as it marks the page in the site's menu */
-.card label span { position: relative; }
+.card label span { position: relative; z-index: 1; }
 .card label span::after {
     content: '';
     position: absolute;
@@ -102,6 +102,7 @@ input, textarea {
 }
 
 textarea { resize: none; }
+.card :is(input, textarea):focus-visible { outline: 2.5px solid var(--ink); outline-offset: -1px; box-shadow: none; }
 #url { color: #9a3324; font-size: 15px; font-weight: 600; }
 #title { font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.012em; }
 
