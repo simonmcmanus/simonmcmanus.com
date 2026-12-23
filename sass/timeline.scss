@@ -81,7 +81,9 @@
 
 .line { position: absolute; z-index: 2; left: var(--line-x); top: calc(var(--wave) / -2); bottom: calc(var(--wave) / 2); width: 0; pointer-events: none; }
 .line-dots {
+    // This one stays put. The one inside it slides down as the page scrolls, and would make the page longer if it stuck out.
     position: absolute; inset: 0 auto 0 -2.5px; width: 5px; overflow: clip;
+    div { height: 100%; overflow: clip; }
     i { display: block; height: 100%; background: var(--line-colours, var(--dots)); opacity: .62;
     -webkit-mask: radial-gradient(circle, #000 2.1px, transparent 2.6px) 0 0/5px 15px; mask: radial-gradient(circle, #000 2.1px, transparent 2.6px) 0 0/5px 15px; }
 }
@@ -124,7 +126,7 @@
 // ---- Movement. Everything below only applies while site.js is running and movement is wanted.
 // These move on every frame of a scroll. Safari redraws them each time unless it is told to keep them as layers.
 .is-live {
-    .line-dots, .line-done, :is(.line-dots, .line-done) i, .sun { will-change: transform; }
+    .line-dots div, .line-done, :is(.line-dots, .line-done) i, .sun { will-change: transform; }
     @media (min-width: 821px) { .wave svg { will-change: transform; } }
 }
 .line-done { position: absolute; top: 0; left: -1.5px; width: 3px; overflow: clip; i { display: block; height: 100%; background: var(--line-colours, var(--line)); } }
