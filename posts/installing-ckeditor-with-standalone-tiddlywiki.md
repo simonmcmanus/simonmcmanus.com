@@ -7,7 +7,7 @@ I was recently asked how to use [CKEditor](http://ckeditor.com/) with a standalo
   
 First off we need to get all the tiddlers required for [CKEditor](https://ckeditor.com), the easiest way to do that is to cook the [ckeditor vertical recipe](http://svn.tiddlywiki.org/Trunk/verticals/ckeditor/index.html.recipe).  
   
-For your convenience I've uploaded the [TiddlyWiki](tiddlywiki.com) file it produces [here](https://simonmcmanus.com/stuff/ckeditor/index.html).  
+For your convenience I've uploaded the [TiddlyWiki](http://tiddlywiki.com) file it produces [here](https://simonmcmanus.com/stuff/ckeditor/index.html).  
   
 Now we need to download the [CKEditor](https://ckeditor.com) files, You can download them [here](http://download.cksource.com/CKEditor/CKEditor/CKEditor%203.3.1/ckeditor_3.3.1.zip).  
   

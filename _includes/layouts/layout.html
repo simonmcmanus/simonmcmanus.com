@@ -1,191 +1,70 @@
 <!DOCTYPE html>
-<html lang="en" class>
+<html lang="en">
 
 <head>
-    <title>Simon McManus</title>
-
-    <link id="cannonical" />
-    <meta property="og:url" content="" />
-    <meta property="og:title" content="" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://simonmcmanus.com/simon-mcmanus.jpg" />
-    <meta property="og:description" content="" />
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simon McManus</title>
     <meta name="description" content="">
-    <meta name="keywords" content="">
-
-    <link rel="stylesheet" type="text/css" href="/css/style.css">
-    <script src="/io.js" type="text/javascript"></script>
-
+    <link rel="canonical" href="">
+    <meta name="robots" content="noindex">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="">
+    <meta property="og:site_name" content="Simon McManus">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="alternate" type="application/atom+xml" title="Posts by Simon McManus" href="/feed.xml">
+    <link rel="preload" href="/fonts/HankenGrotesk/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        /* Here and not in site.css, or the browser sometimes decides before it has read it and skips the move between pages. */
+        @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+    </style>
+    <script>
+        // The first page of a visit opens with a sunrise: see "The first page of a visit" in site.scss.
+        try {
+            if (!sessionStorage.getItem('sm-seen')) document.documentElement.classList.add('is-opening');
+            sessionStorage.setItem('sm-seen', '1');
+        } catch (error) { /* storage is blocked: open without it */ }
+        // Moving here from another page of the site: see "The move between pages" in site.scss.
+        addEventListener('pagereveal', ({ viewTransition }) => {
+            const [hero, main] = ['.hero', 'main'].map((name) => document.querySelector(name)?.getBoundingClientRect());
+            if (!viewTransition || !hero || !main || hero.bottom < innerHeight / 3 || main.bottom < innerHeight) return;
+            const { classList } = document.documentElement;
+            const done = () => classList.remove('is-arriving');
+            classList.add('is-arriving', 'has-arrived');
+            window.arrival = viewTransition.finished.then(done, done);
+        });
+    </script>
+    <link rel="stylesheet" href="/css/site.css">
+    <script type="module" src="/js/site.js"></script>
+    <script type="application/ld+json"></script>
 </head>
 
-
 <body>
-
-    <div class="honey">
-        <a href="/" rel="author">
-            <picture>
-                <source srcset="/simon-mcmanus.webp" type="image/webp">
-                <source srcset="/simon-mcmanus.jpg" type="image/jpeg">
-                <img class="simonmcmanus-container" id="_simon-mcmanus" itemprop="image" alt="Simon McManus round icon" src="/simon-mcmanus.jpg">
-
-            </picture>
-
-        </a>
-        <!-- <div class="hire-notice">
-            I am available for remote roles.
-
-            <a href="/hire.html">Learn more</a>
-        </div> -->
-
-        <div id="content">
-
-            <header itemscope itemtype="http://schema.org/Article" itemref="_simon-mcmanus" id="shared" class="contained">
-                <h1 class="title" itemprop="name">Simon McManus</h1>
-            </header>
-
-
-            <div class="loading"></div>
-
-            <ul class="nav internal ">
-
-
-                <li class="links ">
-                    <a href="/links/">
-                        <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " viewbox="0 0 24 24 ">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 " fill="none " stroke="#fff " stroke-linecap="round " stroke-miterlimit="10 " stroke-width="2 "/>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71 " fill="none " stroke="#fff " stroke-linecap="round " stroke-miterlimit="10 " stroke-width="2 "/>
-                        </svg>
-                        <h3>Links</h3>
-                        <div class="spinner ">
-
-                        </div>
-                    </a>
-                </li>
-
-
-                <li class="posts ">
-                    <a href="/posts/">
-                        <svg xmlns="http://www.w3.org/2000/svg " width="35" height="35" viewbox="0 0 24 24 " fill="none " stroke="#fff " stroke-width="2 " stroke-linecap="round " stroke-linejoin="round ">
-                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z "/>
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2 "/>
-                            <line x1="12" y1="19" x2="12" y2="23"/>
-                            <line x1="8" y1="23" x2="16" y2="23"/>
-                        </svg>
-                        <h3>Posts</h3>
-                        <div class="spinner ">
-
-
-                        </div>
-                    </a>
-                </li>
-
-                <li class="about ">
-                    <a href="/about/">
-
-                        <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " viewbox="0 0 24 24 " fill="none " stroke="#fff " stroke-width="2 " stroke-linecap="round " stroke-linejoin="round ">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z "/>
-                            <polyline points="22,6 12,13 2,6 "/>
-                        </svg>
-                        <h3>About</h3>
-                        <div class="spinner ">
-
-                        </div>
-                    </a>
-                </li>
-
-            </ul>
-
-            <div id="container"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="container"></div>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <div class="footer-words">
+                <h2>Say hello</h2>
+                <p>Pick a direction, or <a href="mailto:mcmanus.simon@gmail.com">email me</a>.</p>
+            </div>
+            <div class="signpost">
+                <svg class="signpost-post" aria-hidden="true" viewBox="0 0 30 480" preserveAspectRatio="none"><path fill="#c98f55" stroke="#0e2a22" stroke-width="3" stroke-linejoin="round" d="M5 4C12 2 20 3 26 4C24 120 28 240 25 478H5C7 330 3 160 5 4Z"></path><path fill="none" stroke="#0e2a22" stroke-width="1.6" opacity=".35" d="M13 20C11 140 16 260 13 460"></path></svg>
+                <svg class="signpost-bird" aria-hidden="true" viewBox="0 0 70 62"><g class="bird-body" stroke="#0e2a22" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#8a5a3c" d="M8 34L22 30C24 14 38 8 48 13C58 17 60 28 55 38C50 50 34 54 24 46C20 43 19 38 19 35Z"></path><path fill="#ff7a3d" d="M57 24C60 34 54 46 43 49C38 44 38 32 45 26C49 22 54 21 57 24Z"></path><path fill="#ffc24b" d="M57 20L66 23L57 27Z"></path><path fill="none" d="M24 34C29 41 36 41 40 37M34 51V58M42 50V58"></path><circle cx="48" cy="20" r="1.6" fill="#0e2a22"></circle></g></svg>
+                <ul>
+                    <li><a class="sign sign-right" rel="me" href="https://www.linkedin.com/in/simonmmcmanus/"><svg class="sign-board" aria-hidden="true" viewBox="0 0 320 80" preserveAspectRatio="none"><path d="M10 9C80 5 190 11 268 7L314 39L270 72C180 69 90 75 9 71C5 50 12 30 10 9Z"></path><path class="sign-grain" d="M34 24C90 20 150 27 210 23M120 59C170 56 220 61 262 57"></path></svg><span class="sign-name"><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</span></a></li>
+                    <li><a class="sign sign-left" rel="me" href="https://github.com/simonmcmanus"><svg class="sign-board" aria-hidden="true" viewBox="0 0 320 80" preserveAspectRatio="none"><path d="M11 8C90 11 180 5 270 9L313 41L267 71C190 75 80 68 10 73C13 52 6 28 11 8Z"></path><path class="sign-grain" d="M34 24C90 20 150 27 210 23M120 59C170 56 220 61 262 57"></path></svg><span class="sign-name"><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>GitHub</span></a></li>
+                    <li><a class="sign sign-right" rel="me" href="https://bsky.app/profile/simonmcmanus.com"><svg class="sign-board" aria-hidden="true" viewBox="0 0 320 80" preserveAspectRatio="none"><path d="M10 9C80 5 190 11 268 7L314 39L270 72C180 69 90 75 9 71C5 50 12 30 10 9Z"></path><path class="sign-grain" d="M34 24C90 20 150 27 210 23M120 59C170 56 220 61 262 57"></path></svg><span class="sign-name"><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"></path></svg>Bluesky</span></a></li>
+                    <li><a class="sign sign-left" rel="me" href="https://www.youtube.com/user/simonmcmanus"><svg class="sign-board" aria-hidden="true" viewBox="0 0 320 80" preserveAspectRatio="none"><path d="M11 8C90 11 180 5 270 9L313 41L267 71C190 75 80 68 10 73C13 52 6 28 11 8Z"></path><path class="sign-grain" d="M34 24C90 20 150 27 210 23M120 59C170 56 220 61 262 57"></path></svg><span class="sign-name"><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>YouTube</span></a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-
-    <footer>
-        <ul class="contained ">
-
-            <li class="linkedin">
-                <a href="https://www.linkedin.com/in/simonmmcmanus/" rel="me" target="smm_linkedin">
-                    <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="32" height="32" viewBox="0 0 50 50"
-                    style="fill:#FFFFFF;">
-                    <path d="M 8 3.0117188 C 6.3126093 3.0117188 4.8354789 3.4916328 3.7539062 4.3652344 C 2.6723337 5.238836 2.0117188 6.533218 2.0117188 7.9472656 C 2.0117188 10.690836 4.4687078 12.814467 7.7167969 12.941406 A 0.98809878 0.98809878 0 0 0 8 12.988281 C 9.753566 12.988281 11.246191 12.474267 12.3125 11.564453 C 13.378809 10.654639 13.988281 9.3429353 13.988281 7.9472656 A 0.98809878 0.98809878 0 0 0 13.986328 7.8925781 C 13.832307 5.1316834 11.374781 3.0117187 8 3.0117188 z M 8 4.9882812 C 10.60907 4.9882812 11.895883 6.2693448 12.005859 7.9726562 C 11.998759 8.8049335 11.676559 9.5118991 11.03125 10.0625 C 10.378809 10.619186 9.371434 11.011719 8 11.011719 C 5.3980542 11.011719 3.9882813 9.5991704 3.9882812 7.9472656 C 3.9882812 7.1213132 4.3276663 6.4422421 4.9960938 5.9023438 C 5.6645211 5.3624454 6.6873907 4.9882813 8 4.9882812 z M 3 15 A 1.0001 1.0001 0 0 0 2 16 L 2 45 A 1.0001 1.0001 0 0 0 3 46 L 13 46 A 1.0001 1.0001 0 0 0 14 45 L 14 35.664062 L 14 16 A 1.0001 1.0001 0 0 0 13 15 L 3 15 z M 18 15 A 1.0001 1.0001 0 0 0 17 16 L 17 45 A 1.0001 1.0001 0 0 0 18 46 L 28 46 A 1.0001 1.0001 0 0 0 29 45 L 29 29 L 29 28.75 L 29 28.5 C 29 26.555577 30.555577 25 32.5 25 C 34.444423 25 36 26.555577 36 28.5 L 36 45 A 1.0001 1.0001 0 0 0 37 46 L 47 46 A 1.0001 1.0001 0 0 0 48 45 L 48 28 C 48 23.873476 46.787888 20.604454 44.744141 18.375 C 42.700394 16.145546 39.849212 15 36.787109 15 C 32.882872 15 30.521631 16.426076 29 17.601562 L 29 16 A 1.0001 1.0001 0 0 0 28 15 L 18 15 z M 4 17 L 12 17 L 12 35.664062 L 12 44 L 4 44 L 4 17 z M 19 17 L 27 17 L 27 19.638672 A 1.0001 1.0001 0 0 0 28.744141 20.306641 C 28.744141 20.306641 31.709841 17 36.787109 17 C 39.360007 17 41.615528 17.922268 43.269531 19.726562 C 44.923534 21.530858 46 24.261524 46 28 L 46 44 L 38 44 L 38 28.5 A 1.0001 1.0001 0 0 0 37.916016 28.089844 C 37.694061 25.26411 35.38033 23 32.5 23 C 29.474423 23 27 25.474423 27 28.5 L 27 28.75 L 27 29 L 27 44 L 19 44 L 19 17 z"></path>
-                    </svg>
-                    <h3>LinkedIn</h3>
-                </a>
-            </li>
-            <li class="codesandbox">
-                <a href="https://codesandbox.io/u/simonmcmanus" rel="me" target="smm_codesandbox ">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32">
-                        <path d="M2.667 8l13.938-8 13.943 8 0.12 15.932-14.063 8.068-13.938-8zM5.453 11.307v6.344l4.458 2.479v4.688l5.297 3.063v-11.031zM27.771 11.307l-9.755 5.542v11.031l5.292-3.063v-4.682l4.464-2.484zM6.844 8.802l9.74 5.526 9.76-5.573-5.161-2.932-4.547 2.594-4.573-2.625z"/>
-                      </svg>
-                    <h3>CodeSandBox</h3>
-                </a>
-            </li>
-            <li class="twitter ">
-                <a href="http://twitter.com/simonmcmanus" rel="me" target="smm_twitter ">
-                    <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " stroke="#fff " viewbox="0 0 24 24 ">
-                        <title>Simon McManus</title>
-                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z " fill="none " stroke="#fff " stroke-linecap="round " stroke-linejoin="round " stroke-width="2 "/>
-                    </svg>
-                    <h3>Twitter</h3>
-                </a>
-            </li>
-            <li class="github ">
-                <a href="http://github.com/simonmcmanus" rel="me" target="smm_github ">
-                    <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " viewbox="0 0 24 24 ">
-                        <title>Simon McManus</title>
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44
-                        5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22 " fill="none " stroke="#fff " stroke-linecap="round " stroke-linejoin="round " stroke-width="2 "/>
-                    </svg>
-
-                    <h3>Github</h3>
-                </a>
-            </li>
-            <li class="flickr ">
-                <a href="http://flickr.com/simonmcmanus " rel="me" target="smm_flickr ">
-                    <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " viewbox="0 0 24 24 " fill="none " stroke="#fff " stroke-width="2 " stroke-linecap="round " stroke-linejoin="round ">
-                        <title>Simon McManus</title>
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z "/>
-                        <circle cx="12 " cy="13 " r="4 "/>
-                    </svg>
-                    <h3>Flickr</h3>
-                </a>
-            </li>
-            <li class="facebook slideOutUp ">
-                <a href="http://www.facebook.com/simonmcmanus " rel="me" target="smm_facebook ">
-                    <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " viewbox="0 0 24 24 " fill="none " stroke="#000 " stroke-width="2 " stroke-linecap="round " stroke-linejoin="round ">
-                        <title>Simon McManus</title>
-                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z "/>
-                    </svg>
-
-                    <h3>Facebook</h3>
-                </a>
-            </li>
-            <li class="youtube ">
-                <a href="https://www.youtube.com/user/simonmcmanus " rel="me" target="smm_youtube ">
-                    <svg xmlns="http://www.w3.org/2000/svg " width="35 " height="35 " viewbox="0 0 24 24 " fill="none " stroke="#000 " stroke-width="2 " stroke-linecap="round " stroke-linejoin="round ">
-                        <title>Simon McManus</title>
-                        <polygon points="23 7 16 12 23 17 23 7 "/>
-                        <rect x="1 " y="5 " width="15 " height="14 " rx="2 " ry="2 "/>
-                    </svg>
-                    <h3>YouTube</h3>
-                </a>
-            </li>
-
-            <li class="codepen">
-                <a href="https://codepen.io/simonmcmanus" rel="me" target="smm_codepen ">
-
-                    <svg id="regular" width="35 " height="35" enable-background="new 0 0 24 24" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m24 7.598c-.044-.264-.08-.47-.36-.641-11.449-6.791-11.287-7.297-12.03-6.848-8.677 5.394-11.092 6.597-11.439 7.017-.315.323-.171.818-.171 8.298-.021.851 7.743 5.462 11.519 8.404.333.237.752.199 1.003-.029 11.224-7.956 11.497-7.636 11.478-8.375 0 0-.012-7.927 0-7.826zm-1.5 6.491-3.876-2.359 3.876-2.697zm-5.277-3.212-4.473-2.722v-6.07l9.126 5.555zm-5.223 3.633-3.876-2.697 3.876-2.359 3.876 2.359zm-.75-12.426v6.074c-1.739 1.079-3.209 1.98-4.451 2.734l-4.675-3.252zm-5.857 9.658c-1.874 1.127-3.098 1.843-3.893 2.32v-5.029zm1.33.924 4.527 3.149v5.999l-9.126-6.349zm6.027 9.149v-5.999l4.527-3.149 4.599 2.799z"/></svg>
-                    <h3>CodePen</h3>
-                </a>
-            </li>
-
-
-
-
-        </ul>
+        <div class="hills" data-hills="3" aria-hidden="true"></div>
     </footer>
-
-
 </body>
 
 </html>

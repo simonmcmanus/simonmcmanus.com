@@ -1,0 +1,64 @@
+---
+layout: layouts/layout.sizlate.11ty.js
+permalink: /about/
+title: About
+fullTitle: "About Simon McManus, Engineering Manager"
+description: Simon McManus is an Engineering Manager in Loughton, Essex, who has spent a long time building for the web. How to get in touch, and the questions people ask.
+section: /about/
+look: about
+styles: [timeline, about]
+scripts: [timeline, about]
+mappers: [about]
+head: aboutHead
+---
+<header class="hero">
+    <div class="topbar wrap"></div>
+    <div class="wrap hero-inner">
+        <div class="hero-words">
+            <h1>Hello, I’m Simon.</h1>
+            <p>I’m an Engineering Manager who has spent a long time building for the web. This site is where I keep the posts I’ve written, the talks I’ve drawn and the links I’ve saved along the way.</p>
+        </div>
+        <div class="portrait-with-rays"><svg class="rays" aria-hidden="true" viewBox="0 0 400 400"></svg><div class="portrait"><img src="/pictures/simon-mcmanus-400.webp" alt="Simon McManus in a cap and sunglasses at golden hour" width="400" height="400" fetchpriority="high"></div></div>
+    </div>
+    <div class="hills" data-hills="3" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+    <div class="timeline is-light">
+        {% include parts/ridge.html %}
+        <div class="band theme-cream">
+            <div class="band-top">
+                <div class="band-inner">
+                    <section class="band-head contact">
+                        <h2>Email me</h2>
+                        <p>It’s the best way to get hold of me.</p>
+                        <p><a class="email" href="mailto:mcmanus.simon@gmail.com">mcmanus.simon@gmail.com</a></p>
+                        <p><a class="button" href="/cv">See my CV</a></p>
+                        <span class="band-art" data-icon="robot" data-motion="wave" aria-hidden="true"><img alt="" src="/icons/doodles/robot.webp" width="176" height="176" loading="lazy"></span>
+                    </section>
+                    <div class="band-body entries">
+                        <section class="entry">
+                            <span class="entry-icon" data-icon="sketchbook" aria-hidden="true"><img alt="" src="/icons/doodles/sketchbook.webp" width="54" height="54" loading="lazy"></span>
+                            <h2 class="about-heading">What’s here</h2>
+                            <ul class="tiles">
+                                <li><a class="tile tile-notes" href="/notes/" data-icon="sketchbook"><img alt="" src="/icons/doodles/sketchbook.webp" width="74" height="74" loading="lazy"><strong></strong> <span>sketch notes</span></a></li>
+                                <li><a class="tile tile-posts" href="/posts/" data-icon="post"><img alt="" src="/icons/doodles/post.webp" width="74" height="74" loading="lazy"><strong></strong> <span>posts</span></a></li>
+                                <li><a class="tile tile-links" href="/links/" data-icon="link"><img alt="" src="/icons/doodles/link.webp" width="74" height="74" loading="lazy"><strong></strong> <span>links</span></a></li>
+                                <li><a class="tile tile-talks" href="/talks/" data-icon="talk"><img alt="" src="/icons/doodles/talk.webp" width="74" height="74" loading="lazy"><strong></strong> <span>talks</span></a></li>
+                            </ul>
+                        </section>
+                        <section class="questions">
+                            <h2 class="about-heading">Questions people ask</h2>
+                            <dl>
+                                <div class="entry question">
+                                    <dt><span class="entry-icon" aria-hidden="true"><img alt="" src="" width="54" height="54" loading="lazy"></span><span class="bubble"></span></dt>
+                                    <dd><img class="me" alt="" src="/pictures/simon-mcmanus-400.webp" width="44" height="44" loading="lazy"><span class="bubble"><span class="answer"></span></span></dd>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            {% include parts/wave.html %}
+        </div>
+    </div>
+</main>

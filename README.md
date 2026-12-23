@@ -1,4 +1,21 @@
-# eleventy-sizlate
+# simonmcmanus.com
 
+The code behind https://simonmcmanus.com, built with [Eleventy](https://www.11ty.dev) and [Sizlate](https://github.com/simonmcmanus/sizlate).
 
-This repo contains the code that runs https://simonmcmanus.com
+```
+npm install
+npm run sass && npm run html   # builds to _site
+npm run eleventy               # the same, with the latest links and notes from the live site
+```
+
+| To change | Edit |
+| --- | --- |
+| The words, colours and pictures for a year | `_data/years.json` |
+| The note extracts on the home page | `_data/extracts.json` |
+| The five notes at the top of Notes | `_data/topNotes.json` |
+| A note's title, speaker, event or typed-out words | `_data/noteDetails.json` |
+| The questions on About | `_data/questions.json` |
+| Talks | `talks.html` |
+| Posts | `posts/` |
+
+`review/` measures the built site against Simon's design brief. See `review/README.md`.

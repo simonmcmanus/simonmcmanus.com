@@ -1,0 +1,25 @@
+// Each band of the timeline has a theme. "shade" is the darker strip left of the line.
+// "line" is the ink the travelled part of the line uses where a pale one would not show.
+$themes: (
+    'leaf': (bg: #a9cf6f, shade: #99c05e, ink: #16280f, muted: #2f4a22, glow: #fffbe0, line: #34541a),
+    'gold': (bg: #ffc24b, shade: #f0ae33, ink: #2b1a00, muted: #5a3a00, glow: #fff6df, line: #7a4a00),
+    'orange': (bg: #f58d55, shade: #ea7a40, ink: #33110a, muted: #4d1d10, glow: #fff1c9),
+    'brick': (bg: #b94842, shade: #a33a35, ink: #fff, muted: #fff3ee, glow: #ffd9a0),
+    'crimson': (bg: #b2465a, shade: #9d384b, ink: #fff, muted: #fff2f4, glow: #ffd9a0),
+    'rose': (bg: #a83f5f, shade: #93314f, ink: #fff, muted: #ffe3e6, glow: #ffd9a0),
+    'plum': (bg: #813766, shade: #6c2954, ink: #fff, muted: #f6dcea, glow: #ffc9a8),
+    'mauve': (bg: #6d336b, shade: #5b275a, ink: #fff, muted: #f3dcf2, glow: #f3c1e0),
+    'violet': (bg: #5b2f6d, shade: #4a2259, ink: #fff, muted: #eedcf5, glow: #f3c1e0),
+    'dusk': (bg: #3b2a63, shade: #302152, ink: #fff, muted: #ddd8f5, glow: #d9d3ff),
+    'midnight': (bg: #26265a, shade: #1b1b47, ink: #fff, muted: #d5d8f2, glow: #cfd6ff),
+    'night': (bg: #0d1530, shade: #070c1f, ink: #fff, muted: #c9d2ee, glow: #eef1ff),
+    'indigo': (bg: #33268a, shade: #291d73, ink: #fff, muted: #d9d3ff, glow: #d9d3ff),
+    'orchid': (bg: #6a2f7d, shade: #57246a, ink: #fff, muted: #f0d9f5, glow: #f3c1e0),
+    'navy': (bg: #17123d, shade: #0e0a2a, ink: #fff, muted: #d9d3ff, glow: #d9d3ff),
+    'forest': (bg: #0e2a22, shade: #071b15, ink: #f3f6ec, muted: #d5e2d8, glow: #ffc24b),
+    'page': (bg: #fff, shade: #e4eedd, ink: #0e2a22, muted: #48635a, glow: #e39a2d),
+    'pale': (bg: #f3f6ec, shade: #e6eddc, ink: #0e2a22, muted: #48635a, glow: #e39a2d),
+    'cream': (bg: #fff8ec, shade: #fbe9cf, ink: #3a1d10, muted: #6b4632, glow: #d9674f),
+    'pile': (bg: #3a1230, shade: #3a1230, ink: #fff, muted: #f6dcec, glow: #ffc24b),
+    'sky': (bg: #bfe3ea, shade: #bfe3ea, ink: #0e2a22, muted: #0e2a22, glow: #ffc24b),
+);

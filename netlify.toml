@@ -1,21 +1,113 @@
-[[redirects]]
-  from = "/tags/"
-  to = "/tag-list/"
-  status = 200
-  force = true 
+[functions]
+  included_files = ["static/cv.html"]
 
+# Browsers may reuse a file for five minutes without asking. That lets site.js fetch the next page ahead of the click,
+# and means nobody sees an old page for longer than that after a deploy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
 
+# Sketch note images
 [[redirects]]
   from = "/note/*"
   to = "/.netlify/functions/note"
   status = 200
 
+# Addresses from before the redesign. Real pages win over these unless force is set.
+[[redirects]]
+  from = "/tags/"
+  to = "/links/"
+  status = 301
+
 [[redirects]]
   from = "/tag-list/"
-  to = "/tags/"
+  to = "/links/"
   status = 301
-  force = true 
-  
 
-[functions]
-  included_files = ["static/cv.html"]
+[[redirects]]
+  from = "/links/:page"
+  to = "/links/"
+  status = 301
+
+[[redirects]]
+  from = "/talks.html"
+  to = "/talks/"
+  status = 301
+
+[[redirects]]
+  from = "/cv-own.html"
+  to = "/cv"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cv0.html"
+  to = "/cv"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/posts/2/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/3/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/4/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/5/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/6/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/7/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/8/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/9/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/10/"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/notes/2/"
+  to = "/notes/"
+  status = 301
+
+[[redirects]]
+  from = "/notes/3/"
+  to = "/notes/"
+  status = 301
+
+[[redirects]]
+  from = "/notes/4/"
+  to = "/notes/"
+  status = 301
+
+[[redirects]]
+  from = "/notes/5/"
+  to = "/notes/"
+  status = 301

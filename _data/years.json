@@ -1,0 +1,118 @@
+[
+    {
+        "year": "2027",
+        "theme": "leaf",
+        "art": "watering-can",
+        "motion": "sway",
+        "note": "A new year, just getting going.",
+        "links": 5
+    },
+    {
+        "year": "2026",
+        "theme": "gold",
+        "art": "robot",
+        "motion": "wave",
+        "note": "Three conferences, eleven sketch notes and a growing pile of links about AI and teams.",
+        "links": 5
+    },
+    {
+        "year": "2025",
+        "theme": "orange",
+        "art": "sketchbook",
+        "motion": "bob",
+        "note": "The year I started drawing what I heard at talks.",
+        "posts": {
+            "KISS-Complexity-killed-the-cat": "A talk I gave at the Trainline Tech Summit the year before"
+        }
+    },
+    {
+        "year": "2024",
+        "theme": "brick",
+        "art": "stage",
+        "motion": "bob"
+    },
+    {
+        "year": "2023",
+        "theme": "crimson",
+        "art": "compass",
+        "motion": "swing",
+        "linksNote": "A lot about running experiments."
+    },
+    {
+        "year": "2022",
+        "theme": "rose",
+        "art": "blocks",
+        "motion": "wobble",
+        "note": "Rebuilding this site, again.",
+        "linksNote": "A lot of SEO.",
+        "posts": {
+            "eleventy-layouts-with-sizlate": "Moving this blog over to Eleventy",
+            "nested-selectors-in-sizlate": "No limit on nesting depths"
+        }
+    },
+    {
+        "year": "2021",
+        "theme": "plum",
+        "art": "compass",
+        "linksArt": "watering-can",
+        "motion": "swing",
+        "note": "Writing down what I kept saying.",
+        "linksNote": "React, and plenty about the garden.",
+        "posts": {
+            "engineering-principles": "Ten principles I keep coming back to"
+        }
+    },
+    {
+        "year": "2020",
+        "theme": "mauve",
+        "art": "talk",
+        "motion": "wobble",
+        "linksNote": "CSS, React and a pond."
+    },
+    {
+        "year": "2019",
+        "theme": "violet",
+        "art": "bookmarks",
+        "motion": "wobble",
+        "note": "My busiest year for links: 296 saved.",
+        "linksNote": "My busiest year, with a lot of Vue and CSS.",
+        "posts": {
+            "wicked-elements": "Custom elements without the custom tags",
+            "speclate-19": "Leaner internals, same API"
+        }
+    },
+    {
+        "year": "2018",
+        "theme": "dusk",
+        "art": "post",
+        "motion": "bob"
+    },
+    {
+        "year": "2017",
+        "theme": "midnight",
+        "art": "link",
+        "motion": "wobble",
+        "linksNote": "Where the pile starts."
+    },
+    {
+        "year": "2016",
+        "theme": "midnight",
+        "art": "stage",
+        "motion": "bob",
+        "note": "I put on a conference.",
+        "posts": {
+            "enhanceconf-line-up": "A whole day about progressive enhancement, in The Great Room"
+        },
+        "picture": "enhanceconf"
+    },
+    {
+        "year": "2007",
+        "theme": "night",
+        "art": "phone",
+        "motion": "fly",
+        "note": "Where it starts: TiddlyWiki, Facebook apps and a Nokia N95.",
+        "posts": {
+            "ip-in-action-security-event": "The first post"
+        }
+    }
+]

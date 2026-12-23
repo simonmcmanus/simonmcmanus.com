@@ -1,0 +1,301 @@
+// What every page shares: type, the menu, the hero with its hills, buttons, the signpost footer.
+@use 'sass:map';
+@use 'themes' as *;
+
+@font-face {
+    font-family: 'Hanken Grotesk';
+    src: url('/fonts/HankenGrotesk/hanken-grotesk-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+// Sized to match the web font, so that nothing jumps when it arrives.
+@font-face {
+    font-family: 'Hanken Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+    size-adjust: 99%;
+    ascent-override: 101%;
+    descent-override: 30.6%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --forest: #0e2a22;
+    --gold: #ffc24b;
+    --pale: #f3f6ec;
+    --sky: #bfe3ea;
+    --spring: cubic-bezier(.2, 1.8, .4, 1);
+    --settle: cubic-bezier(.2, .8, .2, 1);
+    --pen-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6C18 2 30 9 46 5S76 2 90 6 110 4 118 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+@each $name, $theme in $themes {
+    .theme-#{$name} {
+        --bg: #{map.get($theme, bg)};
+        --shade: #{map.get($theme, shade)};
+        --ink: #{map.get($theme, ink)};
+        --muted: #{map.get($theme, muted)};
+        --glow: #{map.get($theme, glow)};
+        @if map.get($theme, line) { --line-ink: #{map.get($theme, line)}; }
+    }
+    .first-#{$name} { --first-bg: #{map.get($theme, bg)}; --first-shade: #{map.get($theme, shade)}; }
+    .next-#{$name} {
+        --next-bg: #{map.get($theme, bg)};
+        --next-shade: #{map.get($theme, shade)};
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--sky); scroll-padding-top: 110px; }
+body { margin: 0; font: 18px/1.5 'Hanken Grotesk', 'Hanken Fallback', system-ui, sans-serif; color: var(--forest); overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 4px; }
+button, input { font: inherit; }
+h1, h2, h3, h4 { font-weight: 300; text-wrap: balance; }
+h1 { font-size: clamp(54px, 9vw, 122px); line-height: .93; letter-spacing: -.055em; }
+h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -.035em; }
+main { position: relative; }
+main:focus { outline: none; }
+
+:is(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid #0b1512; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+:is(main, .band):focus-visible { outline: none; box-shadow: none; }
+
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+
+// Set by timeline.js while it puts things in their starting places, so that they jump there.
+.is-starting :is(*, ::before, ::after) { transition: none !important; }
+@media print { * { transition: none !important; } }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip-link {
+    position: absolute; left: 16px; top: 10px; z-index: 80; padding: 12px 20px;
+    background: #fff; color: var(--forest); font-size: 17px; font-weight: 600; border-radius: 999px; text-decoration: none;
+    &:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+
+.button {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border: 2px solid transparent; border-radius: 999px;
+    background: var(--button, var(--forest)); color: var(--button-ink, #fff); font-size: 18px; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: transform .3s var(--spring);
+    &:hover { transform: translateY(-3px) rotate(-1.2deg); }
+    &.is-outline { background: none; border-color: currentColor; color: inherit; }
+}
+
+.tags {
+    // A subject with one thing in it has nothing more to show, so its name is not a link.
+    a:not([href]) { background: none; box-shadow: inset 0 0 0 1.5px #d9b98a; pointer-events: none; }
+    display: flex; flex-wrap: wrap; gap: 6px 8px;
+    a {
+        position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 32px; padding: 6px 13px; border-radius: 999px;
+        background: #ffe9c4; color: #2b0d1c; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none;
+        transition: transform .3s var(--spring), background .2s;
+        &::before { content: ''; position: absolute; inset: -4px -2px; }
+        &:hover { background: var(--gold); transform: translateY(-2px) rotate(-2deg); }
+        &[aria-current] { background: #2b0d1c; color: #fff; }
+    }
+    &.is-large {
+        gap: 12px 10px;
+        a { min-height: 46px; padding: 10px 18px; font-size: 19px; }
+    }
+}
+
+// The menu. A pen stroke marks the page you are on.
+.topbar {
+    position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding-top: 18px;
+    ul { display: flex; flex-wrap: wrap; gap: 0 clamp(11px, 2vw, 28px); }
+    a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600; text-decoration: none; }
+    .brand { font-size: 20px; font-weight: 700; }
+    li span {
+        position: relative; padding: 6px 0;
+        &::after {
+            content: ''; position: absolute; left: -3px; right: -3px; bottom: -3px; height: 9px; background: currentColor;
+            -webkit-mask: var(--pen-line) 0 0/100% 100% no-repeat; mask: var(--pen-line) 0 0/100% 100% no-repeat;
+            clip-path: inset(-2px 100% -2px 0); transition: clip-path .35s cubic-bezier(.3, .7, .2, 1);
+        }
+    }
+    :is([aria-current], a:hover) span::after { clip-path: inset(-2px 0); }
+}
+
+// The same menu, slid in when you scroll back up. Added by site.js.
+.quick-menu {
+    position: fixed; inset: 0 0 auto; z-index: 50; background: var(--hero, var(--gold)); color: var(--hero-ink, var(--forest));
+    border-radius: 0 0 50% 50%/0 0 14px 14px; box-shadow: 0 10px 24px -14px rgba(10, 14, 30, .6);
+    transform: translateY(-120%); visibility: hidden; transition: transform .4s cubic-bezier(.2, .9, .3, 1.1), visibility 0s .4s;
+    .topbar { padding-block: 4px; }
+    &.is-on { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2, .9, .3, 1.1); }
+}
+@media (max-width: 350px) { .topbar ul { gap: 0 8px; } .topbar a { font-size: 16px; } }
+@media (max-width: 640px) {
+    .quick-menu .brand { display: none; }
+    .quick-menu .topbar { padding-bottom: 12px; }
+}
+
+// Isolated so the page's first curve always passes in front of the picture and the hills.
+.hero { isolation: isolate; }
+.hero {
+    position: relative; overflow: hidden; margin-bottom: -2px; background: var(--hero); color: var(--hero-ink);
+    p { font-size: 21px; line-height: 1.45; font-weight: 500; max-width: 26em; }
+}
+.hero-inner { position: relative; z-index: 2; }
+.hero-doodle { position: absolute; z-index: 1; }
+
+// A darker sky that site.js fades in as the page scrolls away.
+.hero-dusk { background: var(--dusk, none); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+.hills {
+    position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(90px, 18vw, 250px); pointer-events: none;
+    svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    svg:nth-last-child(4) { fill: var(--hill-4); }
+    svg:nth-last-child(3) { fill: var(--hill-3); }
+    svg:nth-last-child(2) { fill: var(--hill-2); }
+    svg:nth-last-child(1) { fill: var(--hill-1); }
+}
+// The hills behind drift sideways as the page scrolls (site.js), so they always reach a little past both edges.
+.hero > .hills { --spare: 1.12; svg:not(:last-child) { transform: scaleX(var(--spare)); will-change: transform; } }
+
+.portrait {
+    display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: #ffe3a1;
+    img { width: 86%; border-radius: 50%; }
+}
+
+// The last section of a page laps over the footer in a curve.
+main:has(> .end-curve) { position: relative; z-index: 1; }
+.end-curve { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: clamp(28px, 5vw, 72px); path { fill: var(--end); } }
+
+// Say hello: a signpost with an arm for each place to find me.
+.footer {
+    --hill-3: #9ccbc4; --hill-2: #79a866; --hill-1: #4b7f4a;
+    position: relative; overflow: hidden; background: var(--sky); color: var(--forest);
+    .hills { height: clamp(110px, 17vw, 230px); }
+    h2 { font-size: clamp(58px, 9vw, 122px); line-height: .92; letter-spacing: -.055em; }
+    p { font-size: 21px; font-weight: 500; }
+}
+.footer-inner { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 72px 40px; padding-top: clamp(56px, 7vw, 96px); }
+.footer-words { display: flex; flex-direction: column; gap: 18px; }
+.signpost { position: relative; width: min(100%, 430px); height: 500px; margin: 0 auto; }
+.signpost-post { position: absolute; left: 50%; top: 26px; width: 30px; height: 480px; margin-left: -15px; }
+.signpost-bird { position: absolute; left: 50%; top: -31px; width: 70px; height: 62px; margin-left: -40px; }
+.bird-body { transform-box: fill-box; transform-origin: 50% 100%; }
+.sign {
+    position: absolute; left: 50%; display: block; width: min(320px, 72%); height: 80px; text-decoration: none; border-radius: 12px;
+    transform: rotate(var(--lean)); transition: transform .5s cubic-bezier(.2, 2.2, .4, 1);
+    &:is(:hover, :focus-visible) { z-index: 3; transform: rotate(calc(var(--lean) * -1.6)) scale(1.05); }
+    &:is(:hover, :focus-visible) .sign-board path:first-child { fill: #fff; }
+}
+.sign-right { margin-left: -92px; transform-origin: 92px 50%; }
+.sign-left { margin-left: calc(92px - min(320px, 72%)); transform-origin: calc(100% - 92px) 50%; }
+.signpost li:nth-child(1) .sign { --lean: -3deg; --board: #ffc24b; top: 34px; }
+.signpost li:nth-child(2) .sign { --lean: 2.5deg; --board: #ff9f7a; top: 122px; }
+.signpost li:nth-child(3) .sign { --lean: 3deg; --board: #bcd8ff; top: 210px; }
+.signpost li:nth-child(4) .sign { --lean: -2.5deg; --board: #f7b3d6; top: 298px; }
+.sign-board {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+    path { fill: var(--board); stroke: var(--forest); stroke-width: 3; stroke-linejoin: round; transition: fill .2s; }
+    .sign-grain { fill: none; stroke-width: 1.6; opacity: .28; }
+    .sign-left & { transform: scaleX(-1); }
+}
+.sign-name {
+    position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 54px 0 28px; font-size: 27px; font-weight: 600; letter-spacing: -.02em;
+    .sign-left & { padding: 0 28px 0 54px; }
+    svg { flex: none; fill: currentColor; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .signpost:has(.sign:hover) .bird-body { animation: hop .5s cubic-bezier(.3, .6, .4, 1) 1; }
+    .is-live .hero-doodle { transform-origin: 50% 90%; animation: rock 6s ease-in-out infinite; }
+    .is-away * { animation-play-state: paused !important; }
+
+}
+// The first page of a visit: a starry sky gives way to day, the hills roll in and the sun comes up behind them.
+// Only the sky fades and things slide, so the words can be read from the start.
+@media (prefers-reduced-motion: no-preference) {
+    .is-opening .hero {
+        animation: first-light 1.5s ease-in-out;
+        &::before {
+            content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; animation: daybreak 1.5s ease-in-out;
+            background:
+                radial-gradient(circle at 20% 30%, #fff 1.5px, transparent 2.5px) 0 0/210px 170px,
+                radial-gradient(circle at 70% 60%, #ffe3a1 2px, transparent 3px) 0 0/330px 260px,
+                radial-gradient(circle at 45% 80%, #fff 1px, transparent 2px) 0 0/150px 190px,
+                #17123d;
+        }
+        > .hills svg { animation: roll-in 1.5s cubic-bezier(.2, .9, .3, 1.08) both; }
+        > .hills svg:nth-last-child(1) { --from: 26%; }
+        > .hills svg:nth-last-child(2) { --from: 60%; animation-delay: .08s; }
+        > .hills svg:nth-last-child(3) { --from: 85%; animation-delay: .16s; }
+        > .hills svg:nth-last-child(4) { --from: 110%; animation-delay: .24s; }
+        h1, h1 ~ p { animation: settle 1.1s cubic-bezier(.2, .9, .3, 1.1) both; }
+        h1 ~ p { --from: 60px; }
+        .portrait:not(.portrait-with-rays *), .portrait-with-rays { animation: sun-up 1.9s cubic-bezier(.2, .8, .3, 1.12) both; }
+        .fan-note { animation: deal 1s cubic-bezier(.2, .9, .3, 1.15) both; }
+        @for $i from 2 through 5 { li:nth-child(#{$i}) .fan-note { animation-delay: #{($i - 1) * .11}s; } }
+    }
+    .is-opening .hero > .hero-doodle { animation: sun-up 1.9s cubic-bezier(.2, .8, .3, 1.12) both; }
+    .is-opening.is-live .hero > .hero-doodle { animation: sun-up 1.9s cubic-bezier(.2, .8, .3, 1.12) both, rock 6s ease-in-out infinite; }
+}
+@keyframes daybreak { 0%, 12% { opacity: 1; } }
+@keyframes first-light { 0%, 25% { color: #fff8ec; } 65% { color: var(--hero-ink); } }
+@keyframes roll-in { from { translate: 0 var(--from); } }
+@keyframes settle { from { translate: 0 var(--from, 36px); } }
+@keyframes sun-up { from { translate: 0 min(70vh, 480px); } }
+@keyframes deal { from { translate: 0 120%; rotate: 24deg; } }
+
+@keyframes hop { 35% { transform: translateY(-15px) rotate(-7deg); } 70% { transform: translateY(0) rotate(3deg); } }
+@keyframes rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+// The move between pages. The old page is one flat picture that lifts away like a curtain with a curved hem. Behind it
+// the new hills and page roll up and the new sun rises.
+// This has to stay smooth in Safari, which only does so when there are few layers and nothing but transform changes.
+// So: no fades, no moving clip-path, no changing sizes, and only the new page is split into layers. layout.html adds
+// "is-arriving" when the new page opens at its top. Otherwise the new page is one flat picture too.
+.is-arriving {
+    .hero { view-transition-name: sky; }
+    .hero > .hills { view-transition-name: hills; }
+    .hero > .hero-doodle, .hero .portrait, .hero .fan { view-transition-name: sun; }
+    main { view-transition-name: page; }
+    .paper { view-transition-name: paper; }
+    .bands > .band:nth-child(n+4) { visibility: hidden; } // too far down to be seen, so not worth drawing
+    *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
+}
+// The move brings these in, so they skip their own entrance.
+:root.has-arrived :is(.fan-note, .portrait) { animation: none; }
+$roll: cubic-bezier(.15, .75, .25, 1);
+$rise: cubic-bezier(.2, .9, .3, 1.12);
+::view-transition-group(root) { animation: none; }
+::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+@each $layer, $depth in (sky: 1, hills: 3, sun: 4, page: 5, root: 6) { ::view-transition-group(#{$layer}) { z-index: $depth; } }
+// The fan of notes stands behind the hills.
+:root:has(.page-notes)::view-transition-group(sun) { z-index: 2; }
+
+::view-transition-old(root) { animation: lift .46s cubic-bezier(.55, .05, .35, 1) both; clip-path: ellipse(200% 100% at 50% 0); z-index: 1; }
+::view-transition-new(root) { animation: roll-up .5s $roll both; --by: 30vh; }
+.is-arriving::view-transition-new(root) { display: none; }
+::view-transition-new(hills) { animation: roll-up .46s $roll .02s both; --by: 60vh; }
+::view-transition-new(page) { animation: roll-up .5s $roll .06s both; --by: 60vh; }
+::view-transition-new(sun) { animation: roll-up .5s $rise .1s both; --by: 80vh; }
+
+// A sketch note grows from its card into the full drawing.
+::view-transition-group(paper) { z-index: 7; animation-duration: .5s; animation-timing-function: $roll; }
+::view-transition-group(paper) { border-radius: 14px; box-shadow: 0 24px 60px rgba(23, 10, 90, .28); }
+// The frame clips both drawings: the piece slides up and off, and the whole note is already underneath.
+::view-transition-image-pair(paper) { overflow: clip; border-radius: 14px; background: #fff; }
+::view-transition-old(paper), ::view-transition-new(paper) { width: 100%; height: auto; }
+::view-transition-old(paper) { animation: slide-off .3s cubic-bezier(.5, .05, .4, 1) both; z-index: 1; }
+
+@keyframes lift { to { transform: translateY(-101vh); } }
+@keyframes slide-off { to { transform: translateY(-115%); } }
+@keyframes roll-up { from { transform: translateY(var(--by)); } }
+
+// The signs swing into place the first time they are seen.
+.is-live .footer .sign { transform: rotate(calc(var(--lean) + 70deg)); opacity: 0; transition: transform 1.1s cubic-bezier(.2, 1.8, .4, 1), opacity .3s; }
+.is-live .footer .sign-left { transform: rotate(calc(var(--lean) - 70deg)); }
+.is-live .footer.is-seen .sign, .is-live .footer:focus-within .sign { transform: rotate(var(--lean)); opacity: 1; }
+.is-live .footer.is-seen .sign:is(:hover, :focus-visible) { transform: rotate(calc(var(--lean) * -1.6)) scale(1.05); transition: transform .5s cubic-bezier(.2, 2.2, .4, 1); }
+@for $i from 2 through 4 { .is-live .footer:not(.has-swung) li:nth-child(#{$i}) .sign { transition-delay: #{($i - 1) * .12}s; } }
+
+// Asking the device for less movement leaves the finished page.
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

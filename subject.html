@@ -1,0 +1,16 @@
+---
+layout: layouts/layout.sizlate.11ty.js
+pagination:
+  data: collections.subjects
+  size: 1
+  alias: subject
+permalink: "/tags/{{ subject.tag }}/"
+eleventyExcludeFromCollections: true
+section: /links/
+look: links
+styles: [timeline, links]
+scripts: [timeline]
+mappers: [subject]
+head: subjectHead
+---
+{% include parts/links.html %}

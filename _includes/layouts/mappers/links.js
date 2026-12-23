@@ -1,26 +1,124 @@
-const { formatDistance, format, parse, parseISO } = require('date-fns')
-var urlSafe = require("../../../lib/url-safe");
+const { aboutOf, allLinks, byYear, count, labelOf, nameOf } = require('../../../lib/catalogue')
+const { doodle, letters, savedMonths, wave } = require('./shared')
 
-const dateLink = (date) => {
-    if (!date) {
-        return false
-    }
+const SHOWN = 4
+const TALLEST = 16
+const PAPER = ['', '', 'is-year', '', '', 'is-yellow', '', 'is-green']
+
+const themeOf = (years, year) => {
+    const style = years.find((other) => other.year === year)
+    // Posts go back further than links do.
+    return style && Number(year) >= 2017 ? { ...style, art: style.linksArt || style.art } : { theme: 'night', art: 'phone', motion: 'wobble' }
+}
+
+const tally = (items) => {
+    const posts = items.filter((item) => item.type === 'post').length
+    const links = items.length - posts
+    return [posts && count(posts, 'post'), links && count(links, 'link')].filter(Boolean).join(' and ')
+}
+
+const SCENERY = { 2027: 2027, 2026: 2026, 2019: 2019, 2018: 2016, 2017: 2007 }
+
+function bandsFor(groups, data, { after, subject, shown = Infinity }) {
+    const styles = groups.map((group) => themeOf(data.years, group.year))
+    return groups.map((group, i) => {
+        const { theme, art, motion, linksNote } = styles[i]
+        const rest = group.items.length - shown
+        return {
+            id: `y${group.year}`,
+            className: `theme-${theme}`,
+            'data-scenery': SCENERY[group.year] || null,
+            selectors: {
+                '.letters span': letters(group.year),
+                '.year': group.year,
+                '.band-note': { innerText: `${tally(group.items)}.${linksNote && !subject ? ` ${linksNote}` : ''}` },
+                '.band-art': { 'data-icon': art, 'data-motion': motion, selectors: { img: { src: doodle(art) } } },
+                '.entry': savedMonths(group.items.slice(0, shown), subject),
+                '.more-links': rest > 0 ? { selectors: { a: { href: `/links/${group.year}/`, innerText: `All ${count(group.items.length, 'link')} from ${group.year}` } } } : false,
+                '.wave': wave(i, styles[i + 1] ? styles[i + 1].theme : after),
+            },
+        }
+    })
+}
+
+// The last hill of the hero is the first year's colour.
+const openingColour = (data, year) => ({ '.hero, .timeline': { className: `first-${themeOf(data.years, year).theme}` } })
+
+const pile = (years, data, here) => {
+    const tallest = Math.max(...years.map((year) => year.items.length))
     return {
-        // href: '/' + format(date, 'dd-MM-yyyy') + '/index.html',
-        //innerHTML: formatDistance(date, new Date(), { addSuffix: true }),
-        innerHTML: format(date, 'dd-MM-yyyy'),
+        '.stacks li': years.map(({ year, items }, i) => ({
+            style: `--i: ${i}`,
+            className: `theme-${themeOf(data.years, year).theme}`,
+            selectors: {
+                a: { href: here ? `#y${year}` : `/links/${year}/` },
+                b: { innerText: String(items.length) },
+                '.stack-year': year,
+                '.stack i': Array.from({ length: Math.max(1, Math.round((items.length / tallest) * TALLEST)) }, (_, j) => ({
+                    className: PAPER[j % PAPER.length] || null, style: `--j: ${j}`,
+                })),
+            },
+        })),
     }
 }
 
-const tagLink = (tag) => {
+function links(data) {
+    const years = byYear(allLinks)
     return {
-        innerHTML: tag,
-        href: `/tags/${urlSafe(tag)}/`
+        ...openingColour(data, years[0].year),
+        '.hero-about': false,
+        '.hero-count': { innerText: `${count(allLinks.length, 'link')} since 2017, newest first.` },
+        '.hero-back': false,
+        '.bands .band': bandsFor(years, data, { after: 'pile', shown: SHOWN }),
+        '.near': false,
+        ...pile(years, data, true),
     }
 }
 
-const tagList = (tags) => {
-    return tags.filter(tag => tag != 'post').map(tagLink)
+function linkYear(data) {
+    return {
+        h1: { innerText: `Links from ${data.linkYear.year}` },
+        ...openingColour(data, data.linkYear.year),
+        '.hero-about': false,
+        '.hero-count': { innerText: `${count(data.linkYear.items.length, 'link')}, newest first.` },
+        '.bands .band': bandsFor([data.linkYear], data, { after: 'pile' }),
+        '.near': false,
+        '.pile p': { innerText: 'A stack for each year. Pick one to open it.' },
+        ...pile(data.collections.linkYears, data, false),
+    }
 }
 
-module.exports = { dateLink, tagLink, tagList }
+const linkYearHead = ({ linkYear: { year, items } }) => ({
+    title: `Links from ${year}`,
+    description: `The ${count(items.length, 'link')} Simon McManus saved in ${year}, grouped by month, many with a short summary.`,
+})
+
+function subject(data) {
+    const { tag, items, near } = data.subject
+    return {
+        h1: { innerText: nameOf(tag) },
+        ...openingColour(data, items[0].date.slice(0, 4)),
+        '.hero-about': aboutOf(tag) ? { innerText: aboutOf(tag) } : false,
+        '.hero-count': { innerText: `${tally(items)}.` },
+        '.bands .band': bandsFor(byYear(items), data, { after: 'pile', subject: tag }),
+        '.pile': false,
+        '.near': near.length ? {
+            selectors: {
+                li: near.map((other) => ({ selectors: { a: { href: `/tags/${other.tag}/` }, '.near-name': { innerText: labelOf(other.tag) }, '.near-total': String(other.total) } })),
+            },
+        } : false,
+    }
+}
+
+const bySimon = (items) => {
+    const kinds = new Set(items.map((item) => item.type))
+    return kinds.size > 1 ? 'written and saved by' : kinds.has('post') ? 'written by' : 'saved by'
+}
+
+const subjectHead = ({ subject: { tag, items, indexed } }) => ({
+    title: `${nameOf(tag)}: ${tally(items)}`,
+    description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus${items.length > 1 ? ', newest first' : ''}.`,
+    hidden: !indexed,
+})
+
+module.exports = { links, linkYear, linkYearHead, subject, subjectHead }

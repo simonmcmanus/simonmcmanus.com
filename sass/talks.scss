@@ -1,0 +1,36 @@
+.page-talks {
+    --hero: #2a1a55; --hero-ink: #fff; --hill-3: #5a2d72; --hill-2: #401f5e; --hill-1: #1b1035;
+    --button: #ffd9c2; --button-ink: #1b1035;
+    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 56px; align-items: end; padding-top: clamp(28px, 4vw, 60px); padding-bottom: clamp(130px, 15vw, 200px); }
+    .hero-doodle { left: 33%; bottom: clamp(30px, 3.6vw, 60px); width: clamp(96px, 12.5vw, 160px); }
+    main { --end: #1b1035; position: relative; z-index: 1; background: #1b1035; color: #fff; .wrap { padding-top: 24px; padding-bottom: clamp(56px, 7vw, 96px); } }
+    .button { min-height: 44px; padding: 6px 20px; }
+}
+.beams { position: absolute; inset: 0; width: 100%; height: 100%; path { fill: #3a2470; } path + path { fill: #4b2f86; opacity: .7; } }
+.recorded {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px;
+    h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.06; font-weight: 400; letter-spacing: -.03em; }
+    p { margin-top: 12px; color: #d9cdf2; }
+}
+.recording { display: flex; flex-direction: column; gap: 18px; text-decoration: none; &:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
+.cover {
+    position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; border-radius: 16px; background: #2a1a55;
+    :is(img, iframe, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; transition: scale .6s cubic-bezier(.2, .9, .3, 1); }
+    .recording:is(:hover, :focus-visible) & img { scale: 1.04; }
+}
+.play {
+    position: absolute; right: 2.5%; bottom: 5%; width: clamp(44px, 4.4vw, 56px); aspect-ratio: 1; padding: 13px; border-radius: 50%; background: var(--gold); box-shadow: 0 8px 24px rgba(20, 8, 40, .4); transition: scale .35s var(--spring);
+    path { fill: #1b1035; stroke: #1b1035; stroke-width: 4; stroke-linejoin: round; }
+    .recording:hover & { scale: 1.14; }
+}
+.talk {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; padding: 40px 0; border-top: 1px solid #8a76c4;
+    .recorded + & { margin-top: clamp(48px, 6vw, 80px); }
+    h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.04; }
+    li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; padding: 14px 0; & + li { border-top: 1px solid #55438a; } > span { flex: 1 1 240px; font-size: 20px; font-weight: 500; } }
+}
+@media (max-width: 760px) {
+    .recorded, .talk { grid-template-columns: minmax(0, 1fr); }
+    .page-talks .hero-doodle { left: auto; right: 9%; }
+}
+@media (max-width: 640px) { .talk li > span { flex-basis: 100%; } }

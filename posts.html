@@ -1,0 +1,53 @@
+---
+layout: layouts/layout.sizlate.11ty.js
+permalink: /posts/
+title: Blog
+fullTitle: "Blog: every post since 2007 | Simon McManus"
+description: Posts by Simon McManus since 2007, on front-end engineering, leading teams, Sizlate, TiddlyWiki and keeping things simple.
+section: /posts/
+look: blog
+styles: [timeline, blog]
+scripts: [timeline, blog]
+mappers: [blog]
+---
+<header class="hero">
+    <div class="topbar wrap"></div>
+    <div class="wrap hero-inner">
+        <h1>Blog</h1>
+        <p class="hero-count"></p>
+    </div>
+    <img class="hero-doodle" alt="" src="/icons/doodles/sun.webp" width="259" height="260">
+    <div class="hills" data-hills="4" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+    <div class="wrap latest-wrap">
+        <article class="latest">
+            <p class="latest-when"><img data-icon="talk" alt="" src="/icons/doodles/talk.webp" width="159" height="180"><span></span></p>
+            <h2><a href=""></a></h2>
+            <p class="latest-summary"></p>
+        </article>
+    </div>
+    <div class="timeline is-light">
+        {% include parts/ridge.html %}
+        <div class="bands">
+            <section class="band theme-page">
+                <div class="band-top">
+                    <div class="opening-inner"><h2>Every post</h2><div class="post-search"></div></div>
+                    <div class="band-inner">
+                        <div class="band-body">
+                            <div class="entries">
+                                <section class="entry">
+                                    <span class="entry-icon" aria-hidden="true"><img alt="" src="" width="54" height="54" loading="lazy"></span>
+                                    <h3 class="post-year"></h3>
+                                    <ul class="post-list"><li><a class="post-link" href=""></a><span></span></li></ul>
+                                    <details class="more-posts"><summary></summary><ul class="post-list"><li><a class="post-link" href=""></a><span></span></li></ul></details>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% include parts/wave.html %}
+            </section>
+        </div>
+    </div>
+</main>

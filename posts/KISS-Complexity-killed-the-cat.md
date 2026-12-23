@@ -1,6 +1,7 @@
 ---
 date: 2025-01-18
-title: KISS Keep it simple Simon - Complexity killed the cat.
+title: "Keep it simple Simon: complexity killed the cat"
+summary: A talk I presented at the Trainline Tech Summit. It explores complexity, where it comes from, and some emergent behaviours we see in complex systems.
 tags: ["trainline", "complexity"," simonmcmanus","talks", "post"]
 ---
 

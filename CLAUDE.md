@@ -11,7 +11,9 @@ Simon McManus's personal site. Eleventy 1 with Sizlate layouts, Sass, and Netlif
 ## Things that catch people out
 
 - Eleventy's input is the repo root, so any new `.md`, `.html` or `.njk` file becomes a public page unless `.eleventyignore` lists it.
+- `_data/linkText.json` holds corrected titles and summaries for saved links, keyed by address. `_data/noteDetails.json` holds the typed-out words, title and event of each sketch note. A new link or note shows without either.
 - `_data/links.json` and `_data/notes.json` are older than the live site.
+- Pictures of a site's icon live in `static/icons/sites/`. A site without one gets its first letter.
 - Sketch note images are served from the live site by a Netlify function, even in a local build. Changes to that function only show on a deploy preview.
 
 ## How to build here

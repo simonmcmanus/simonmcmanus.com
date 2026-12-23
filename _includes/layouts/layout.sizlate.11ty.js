@@ -1,46 +1,44 @@
-const sizlate = require('sizlate')
-const CleanCSS = require("clean-css");
 const fs = require('fs')
-const path = require('path')
 const { render } = require('eleventy-sizlate')
+const { hills } = require('./mappers/drawings')
+const mappers = require('./mappers')
 
 const template = fs.readFileSync('./_includes/layouts/layout.html', 'utf8')
-const cssFile = path.join(__dirname, '../../static/css/style.css')
-const css = fs.readFileSync(cssFile, 'utf8')
-const style = new CleanCSS({}).minify(css).styles;
-const meta = require('../../meta.json')
+const nav = fs.readFileSync('./_includes/parts/nav.html', 'utf8')
 
-const mappers = require('./mappers/sizlate.mappers')
+const SITE = 'https://simonmcmanus.com'
+const absolute = (address) => new URL(address, SITE).href
 
-class Sizlate {
-    data = {
-        template,
-    };
-
+class Layout {
     render(data) {
+        // A page can work these out from its data: see the mappers.
+        const page = { ...data, ...(data.head ? mappers[data.head](data) : {}) }
+        const url = absolute(data.page.url)
+        const title = page.title === 'Simon McManus' ? page.title : `${page.title} | Simon McManus`
+
         const layoutSelectors = {
-            html: {
-                'data-speclate-url': data.page.url,
-                'data-speclate-page': data.page.fileSlug,
-            },
-
-            "meta[name='description']": { content: meta.summary },
-            "meta[property='og:description']": { content: meta.summary },
-            "meta[property='og:title']": { content: data.title },
-            "meta[property = 'og:url']": { content: `https://simonmcmanus.com${data.page.url}` },
-            "meta[name='keywords']": { content: meta.keywords },
-            'link#cannonical': {
-                rel: 'cannonical',
-                href: `https://simonmcmanus.com${data.page.url}`
-            },
-
-            'h1.title': data.title,
-            'title': data.title,
             '#container': data.content,
-            style,
+            title: { innerText: page.fullTitle || title },
+            'meta[name="description"]': { content: page.description },
+            'link[rel="canonical"]': { href: url },
+            'meta[name="robots"]': page.hidden ? { content: 'noindex' } : false,
+            'meta[property="og:title"]': { content: page.fullTitle || page.title },
+            'meta[property="og:description"]': { content: page.description },
+            'meta[property="og:url"]': { content: url },
+            'meta[property="og:type"]': { content: page.ogType || 'website' },
+            'meta[property="og:image"]': { content: absolute(page.image || '/simon-mcmanus.jpg') },
+            'meta[name="twitter:card"]': { content: page.image ? 'summary_large_image' : 'summary' },
+            'script[type="application/ld+json"]': page.structuredData || false,
+            'link[rel="stylesheet"]': ['site', ...(page.styles || [])].map((name) => ({ href: `/css/${name}.css` })),
+            'script[type="module"]': ['site', ...(page.scripts || [])].map((name) => ({ src: `/js/${name}.js` })),
+            body: { className: `page-${page.look || 'plain'}` },
+            '.topbar': nav,
+            ...Object.fromEntries([2, 3, 4].map((n) => [`.hills[data-hills="${n}"]`, hills(n)])),
         }
-        return render(data, layoutSelectors, mappers)
+        if (page.section) layoutSelectors[`.topbar nav a[href="${page.section}"]`] = { 'aria-current': 'page' }
+
+        return render({ ...data, template }, layoutSelectors, mappers)
     }
 }
 
-module.exports = Sizlate;
+module.exports = Layout

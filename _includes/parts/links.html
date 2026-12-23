@@ -1,0 +1,64 @@
+<header class="hero">
+    <div class="topbar wrap"></div>
+    <div class="wrap hero-inner">
+        <h1>Links</h1>
+        <p class="hero-about"></p>
+        <p class="hero-count"></p>
+        <p class="hero-back"><a class="button" href="/links/">All links</a></p>
+    </div>
+    <div class="hills" data-hills="2" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+    <div class="timeline">
+        {% include parts/ridge.html %}
+        <div class="bands">
+            <section class="band" tabindex="-1">
+                <div class="band-top">
+                    <div class="band-inner">
+                        <div class="band-head">
+                            <h2 class="band-title"><span class="letters" aria-hidden="true"><span><i></i></span></span><span class="visually-hidden year"></span></h2>
+                            <p class="band-note"></p>
+                            <span class="band-art" aria-hidden="true"><img alt="" src="" width="176" height="176" loading="lazy"></span>
+                        </div>
+                        <div class="band-body">
+                            <ol class="entries">
+                                <li class="entry">
+                                    <span class="entry-icon" data-icon="link" aria-hidden="true"><img alt="" src="/icons/doodles/link.webp" width="54" height="54" loading="lazy"></span>
+                                    <h3 class="month"></h3>
+                                    <div class="saved-list">
+                                        <article class="saved">
+                                            <p class="saved-from"><span class="site-icon" aria-hidden="true"><img src="" alt="" width="28" height="28" loading="lazy"><span></span></span><span class="saved-host"></span></p>
+                                            <h4><a class="saved-link" href=""></a></h4>
+                                            <p class="saved-summary"></p>
+                                            <ul class="tags saved-tags" aria-label="Subjects"><li><a href=""></a></li></ul>
+                                        </article>
+                                    </div>
+                                </li>
+                            </ol>
+                            <p class="more-links"><a class="button is-outline" href=""></a></p>
+                        </div>
+                    </div>
+                </div>
+                {% include parts/wave.html %}
+            </section>
+        </div>
+    </div>
+    <section class="links-end near">
+        <div class="wrap">
+            <h2>Often saved with it</h2>
+            <ul class="tags is-large"><li><a href=""><span class="near-name"></span> <span class="near-total"></span></a></li></ul>
+        </div>
+        <svg class="end-curve" viewBox="0 0 1080 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 8 420 10 620 50S940 108 1080 84V0H0Z"></path></svg>
+    </section>
+    <section class="links-end pile">
+        <div class="wrap">
+            <div>
+                <h2>The whole pile</h2>
+                <p>A stack for each year. Pick one to jump to it.</p>
+                <ul class="stacks"><li><a href=""><b></b><span class="stack" aria-hidden="true"><i></i></span><span class="stack-year"></span></a></li></ul>
+            </div>
+            <div class="pulled"></div>
+        </div>
+        <svg class="end-curve" viewBox="0 0 1080 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 8 420 10 620 50S940 108 1080 84V0H0Z"></path></svg>
+    </section>
+</main>

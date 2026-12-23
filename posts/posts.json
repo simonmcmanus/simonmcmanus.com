@@ -1,10 +1,8 @@
 {
     "layout": "layouts/post.sizlate.11ty.js",
-    "mappers": ["post"],
-    "sizlate": {
-        "html": {
-            "data-speclate-page": "posts"
-        }
-
-    }
+    "section": "/posts/",
+    "look": "post",
+    "styles": ["timeline", "post"],
+    "scripts": ["timeline"],
+    "head": "postHead"
 }

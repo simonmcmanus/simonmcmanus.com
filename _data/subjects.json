@@ -1,0 +1,88 @@
+{
+    "ai": {
+        "label": "AI"
+    },
+    "api": {
+        "label": "API"
+    },
+    "aws": {
+        "label": "AWS"
+    },
+    "css": {
+        "label": "CSS"
+    },
+    "dora": {
+        "label": "DORA"
+    },
+    "e2e": {
+        "label": "E2E"
+    },
+    "enhanceconf": {
+        "name": "EnhanceConf",
+        "about": "A 2016 conference dedicated to progressive enhancement."
+    },
+    "gan": {
+        "name": "Generative adversarial networks"
+    },
+    "garden": {
+        "about": "Gardening links."
+    },
+    "html": {
+        "label": "HTML"
+    },
+    "js": {
+        "label": "JS",
+        "name": "JavaScript",
+        "about": "Ideas, thoughts and links about JavaScript."
+    },
+    "lead": {
+        "about": "Tech leadership."
+    },
+    "lnug": {
+        "name": "London Node User Group",
+        "about": "London Node User Group, a friendly monthly meetup for people using Node.js for fun or profit."
+    },
+    "loughton": {
+        "about": "I’m a Loughton local. Essex is where I call home."
+    },
+    "nct": {
+        "label": "NCT"
+    },
+    "node": {
+        "name": "Node.js",
+        "about": "Ideas, thoughts and links about Node.js."
+    },
+    "npm": {
+        "label": "npm"
+    },
+    "pond": {
+        "about": "My little pond, a work in progress."
+    },
+    "pwa": {
+        "label": "PWA"
+    },
+    "seo": {
+        "label": "SEO"
+    },
+    "ssr": {
+        "label": "SSR"
+    },
+    "svg": {
+        "label": "SVG"
+    },
+    "tech-lead": {
+        "about": "Tech leadership."
+    },
+    "ui": {
+        "label": "UI"
+    },
+    "ux": {
+        "label": "UX"
+    },
+    "wcag": {
+        "label": "WCAG"
+    },
+    "web": {
+        "about": "Ideas, thoughts and links about web development."
+    }
+}

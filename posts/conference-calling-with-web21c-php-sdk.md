@@ -26,9 +26,9 @@ try
   
  $confId = $conf\_back->conferenceId; 
   
- $talker1 = $conf->inviteParticipant($confId, 'tel:+447918880749'); 
+ $talker1 = $conf->inviteParticipant($confId, 'tel:+447000000000'); 
   
- $talker2 = $conf->inviteParticipant($confId, 'tel:+442087261159'); 
+ $talker2 = $conf->inviteParticipant($confId, 'tel:+447000000000'); 
   
  $confInfo = $conf->getConferenceInfo($confId); 
   

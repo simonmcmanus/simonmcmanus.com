@@ -1,0 +1,236 @@
+// Coloured bands joined by curves, with a dotted line down them. Used by Home, Notes, Blog, posts, Links and About.
+.timeline {
+    --pad: clamp(20px, 4vw, 48px);
+    --head: 290px;
+    --nudge: 0px;
+    --gap: 56px;
+    --line-x: calc(max(0px, (100% - 1240px) / 2) + var(--pad) + var(--head) + var(--nudge));
+    --wave: clamp(64px, 10.5vw, 150px);
+    --line: #fff1c9;
+    --dots: #fff1c9;
+    position: relative;
+}
+.timeline.is-light { --dots: #48635a; --line: #e39a2d; }
+
+.band { position: relative; overflow: clip; margin-top: -1px; background: var(--bg); color: var(--ink); scroll-margin-top: -100px; }
+.opening { background: var(--bg); color: var(--ink); }
+[hidden] { display: none !important; }
+.band-top {
+    position: relative;
+    // The darker strip left of the line.
+    &::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--line-x); background: var(--shade); }
+}
+.band-inner { position: relative; display: flex; max-width: 1240px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) var(--pad) clamp(36px, 5vw, 64px); }
+.band-head { flex: 0 0 var(--head); width: var(--head); padding-right: 44px; align-self: flex-start; position: sticky; top: 32px; }
+.band-body { flex: 1 1 0; min-width: 0; padding: 10px 0 0 calc(var(--nudge) + var(--gap)); }
+.band-title {
+    font-size: 104px; line-height: 1; letter-spacing: -.06em; margin-left: -5px;
+    &.is-words { font-size: 39px; line-height: 1.02; letter-spacing: -.045em; margin-left: 0; }
+}
+.letters {
+    display: flex;
+    span { display: block; overflow: clip; overflow-clip-margin: 4px; padding: 0 .03em; margin: 0 -.03em; }
+    i { display: block; font-style: normal; }
+}
+.band-note { margin-top: 12px; line-height: 1.45; color: var(--muted); font-weight: 500; }
+.band-art {
+    display: block; width: 176px; height: 176px; margin: 26px 0 0 -6px; transform-origin: 50% 100%;
+    img { width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; transform-origin: 50% 90%; &[src*='compass'] { transform-origin: 50% 50%; } }
+}
+.opening-inner {
+    position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(16px, 2.5vw, 36px) var(--pad) clamp(12px, 2vw, 28px);
+    > * { margin-left: calc(var(--head) + var(--nudge) + var(--gap)); }
+    > * + * { margin-top: 14px; }
+    p { max-width: 32em; font-size: 19px; color: var(--muted); }
+}
+
+.entries { display: flex; flex-direction: column; gap: 52px; }
+.entry { position: relative; display: flex; flex-direction: column; gap: 20px; }
+.entry-icon {
+    --size: 54px;
+    position: absolute; z-index: 3; left: calc(var(--gap) * -1); top: calc(12px - var(--size) / 2); width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2);
+    img { width: 100%; height: 100%; object-fit: contain; }
+    b {
+        display: grid; place-items: center; width: 100%; height: 100%; border: 2.5px solid var(--forest); border-radius: 52% 48% 50% 50%/49% 52% 48% 51%;
+        background: #fff; color: var(--forest); font-size: 21px; font-weight: 600; line-height: 1;
+    }
+}
+.entry-text {
+    position: relative; z-index: 4; align-self: flex-start; display: flex; flex-direction: column; gap: 5px;
+    h3 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.22; font-weight: 500; letter-spacing: -.02em; }
+}
+.entry-meta { font-size: 16px; font-weight: 500; color: var(--muted); }
+.entry-note { font-size: 17px; color: var(--muted); overflow-wrap: anywhere; }
+.entry-link {
+    text-decoration: none; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100%/0 2px no-repeat; transition: background-size .45s cubic-bezier(.3, .7, .2, 1);
+    &::after { content: ''; position: absolute; inset: 0; }
+    &:is(:hover, :focus-visible) { background-size: 100% 2px; }
+}
+
+// The curve between two bands. Each side is its own drawing, and both meet the line at the same height.
+.wave {
+    position: relative; display: grid; grid-template: 100%/var(--line-x) minmax(0, 1fr); height: var(--wave); margin: -1px 0; overflow: clip;
+    background: linear-gradient(var(--shade), var(--shade)) 0 0/var(--line-x) 100% no-repeat;
+    svg { width: 100%; height: 100%; min-width: 0; overflow: visible; transform-origin: 50% 50%; }
+}
+.wave-shade { fill: var(--next-shade); }
+.wave-fill { fill: var(--next-bg); }
+.ridge { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 -4px; background: none; z-index: 1; }
+.ridge .wave-shade { fill: var(--first-shade); }
+.ridge .wave-fill { fill: var(--first-bg); }
+
+.line { position: absolute; z-index: 2; left: var(--line-x); top: calc(var(--wave) / -2); bottom: calc(var(--wave) / 2); width: 0; pointer-events: none; }
+.line-dots {
+    position: absolute; inset: 0 auto 0 -2.5px; width: 5px; overflow: clip;
+    i { display: block; height: 100%; background: var(--line-colours, var(--dots)); opacity: .62;
+    -webkit-mask: radial-gradient(circle, #000 2.1px, transparent 2.6px) 0 0/5px 15px; mask: radial-gradient(circle, #000 2.1px, transparent 2.6px) 0 0/5px 15px; }
+}
+
+// A sketch note, or a piece of one, in a hand-drawn frame.
+.note-card {
+    position: relative; display: block; width: 100%; aspect-ratio: 8/5; padding: 7% 8%; background: #fff; border-radius: 10px; text-decoration: none; cursor: pointer;
+    box-shadow: 0 2px 4px rgba(10, 14, 30, .18), 0 14px 28px -10px rgba(10, 14, 30, .42);
+    transform: perspective(800px) rotateX(var(--tip, 0deg)) rotateY(var(--swing, 0deg)); transition: transform .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s;
+}
+:is(.note-card, .note-tile-link):is(:hover, :focus-visible) { --lifted: 1; }
+.note-card:is(:hover, :focus-visible), .note-tile-link:is(:hover, :focus-visible) .note-card {
+    box-shadow: 0 4px 8px rgba(10, 14, 30, .16), 0 30px 44px -14px rgba(10, 14, 30, .5);
+    transform: perspective(800px) translateY(-8px) rotateX(var(--tip, 0deg)) rotateY(var(--swing, 0deg)) scale(1.02);
+}
+.note-picture { width: 100%; height: 100%; object-fit: contain; }
+// The talk and speaker go under the drawing, never on it. They show that it opens, on phones too.
+.note-tile-link { display: flex; flex-direction: column; gap: 3px; text-decoration: none; border-radius: 10px; transform: rotate(var(--tilt)); }
+.note-title { margin-top: 16px; font-size: 19px; line-height: 1.22; font-weight: 600; }
+.note-speaker { font-size: 16px; color: var(--muted); }
+.note-tile-link:is(:hover, :focus-visible) .note-title { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.pen {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    path { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1040; }
+}
+.pen-b { opacity: 0; }
+
+@media (max-width: 820px) {
+    .timeline { --head: 0px; --nudge: 10px; --gap: 30px; }
+    .band-inner { display: block; }
+    .band-head { position: relative; top: 0; width: auto; padding: 0 0 30px calc(var(--nudge) + var(--gap)); }
+    .band-body { padding-top: 0; }
+    .band-title { font-size: 84px; &.is-words { font-size: 36px; max-width: 5.9em; } }
+    .band-art { position: absolute; right: 0; top: -26px; width: 100px; height: 104px; margin: 0; img { object-position: 100% 50%; } }
+    .entry-icon { --size: 40px; b { font-size: 17px; } }
+    .wave .wave-shade { width: 900%; margin-left: -800%; max-width: none; }
+    .note-card { padding: 8% 7%; }
+}
+
+// ---- Movement. Everything below only applies while site.js is running and movement is wanted.
+// These move on every frame of a scroll. Safari redraws them each time unless it is told to keep them as layers.
+.is-live {
+    .line-dots, .line-done, :is(.line-dots, .line-done) i, .sun { will-change: transform; }
+    @media (min-width: 821px) { .wave svg { will-change: transform; } }
+}
+.line-done { position: absolute; top: 0; left: -1.5px; width: 3px; overflow: clip; i { display: block; height: 100%; background: var(--line-colours, var(--line)); } }
+.line.is-front { z-index: 6; }
+.sun {
+    position: absolute; left: -38px; top: -38px; width: 76px; height: 76px;
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .6s, rotate .9s cubic-bezier(.2, 1.3, .4, 1); }
+}
+.sun-glow { position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 160, .55) 25%, rgba(255, 226, 160, .24) 50%, transparent 71%); }
+.sun-face { position: absolute; inset: 0; }
+.moon-picture { opacity: 0; rotate: -90deg; }
+.sun.is-moon { .moon-picture { opacity: 1; rotate: 0deg; } .sun-picture { opacity: 0; rotate: 90deg; } }
+@media (max-width: 820px) { .sun-glow { inset: -16px; } .sun { left: -28px; top: -28px; width: 56px; height: 56px; } }
+
+.sparks {
+    position: absolute; inset: -70%; width: 240%; height: 240%; max-width: none; overflow: visible; fill: none; stroke: var(--glow); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+    path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+}
+
+.is-live {
+    .entry-icon { scale: .55; opacity: .6; transition: scale .45s cubic-bezier(.2, 1.8, .4, 1), rotate .45s cubic-bezier(.2, 1.8, .4, 1), opacity .3s; }
+    .entry.is-reached .entry-icon { scale: 1; opacity: 1; }
+    .entry.is-reached:hover .entry-icon { scale: 1.22; rotate: -10deg; }
+    .entry.is-near .entry-icon { z-index: 7; }
+    .entry.is-reached.is-near .entry-icon { scale: 1.18; }
+    .entry-icon::after { content: ''; position: absolute; inset: 8px; z-index: -1; border-radius: 50%; border: 2px solid var(--glow); opacity: 0; }
+    .entry.is-reached .entry-icon::after { animation: ping .9s ease-out 1; }
+
+    .letters i { transform: translateY(108%); transition: transform .9s cubic-bezier(.2, .9, .2, 1) calc(var(--i) * .08s); }
+    .band-note { opacity: 0; transition: opacity .5s .1s; }
+    .band-art { scale: .3; opacity: 0; transition: scale .6s cubic-bezier(.2, 1.7, .4, 1) .35s, opacity .4s .35s; }
+    .band.is-seen { .letters i { transform: none; } .band-note { opacity: 1; } .band-art { scale: 1; opacity: 1; } .band-art:hover { scale: 1.1; transition-delay: 0s; } }
+
+    .entry-text { opacity: 0; transform: translateX(26px); transition: opacity .5s, transform .7s var(--settle); }
+    .entry.is-seen .entry-text { opacity: 1; transform: none; }
+
+    .extract { opacity: 0; transform: translateY(46px) rotate(calc(var(--tilt) * 7)); transition: opacity .35s, transform .8s cubic-bezier(.2, 1.1, .3, 1); transition-delay: calc(var(--i) * .09s); }
+    .entry.is-seen .extract { opacity: 1; transform: rotate(var(--tilt)); }
+    .entry .pen path { stroke-dashoffset: 1040; transition: stroke-dashoffset 1.2s ease-in-out calc(.1s + var(--i) * .13s); }
+    .entry.is-reached .pen path { stroke-dashoffset: 0; }
+    .entry .note-picture { clip-path: inset(0 100% 0 0); transition: clip-path .7s ease-in-out calc(.1s + var(--i) * .09s); }
+    .entry.is-seen .note-picture { clip-path: inset(0); }
+
+    .note-card:hover .pen-a, .note-tile-link:hover .pen-a { animation: boil .42s steps(1) infinite; }
+    .note-card:hover .pen-b, .note-tile-link:hover .pen-b { animation: boil .42s steps(1) -.21s infinite; }
+
+    .band-art img { animation: 5s ease-in-out infinite paused; }
+    .band.is-on .band-art img { animation-play-state: running; }
+    [data-motion="wave"] img { animation-name: wave-hand; }
+    [data-motion="bob"] img { animation-name: bob; }
+    [data-motion="wobble"] img { animation-name: wobble; }
+    [data-motion="swing"] img { animation-name: swing; }
+    [data-motion="sway"] img { animation-name: swing; }
+    [data-motion="fly"] img { animation-name: fly; }
+}
+@keyframes ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.6); } }
+@keyframes boil { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes wave-hand { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: rotate(-6deg); } 82%, 94% { transform: rotate(5deg); } }
+@keyframes bob { 50% { transform: translateY(-7px) rotate(-1.5deg); } }
+@keyframes wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes fly { 0%, 100% { transform: rotate(-2deg); } 30% { transform: translate(9px, -12px) rotate(3deg); } 65% { transform: translate(-5px, -5px) rotate(-3deg); } }
+
+// Scenery: seeds in 2026 through to a sky full of stars in 2007. Drawn by scenery.js, clear of the words.
+.scenery {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    i { position: absolute; display: block; }
+    i[hidden] { display: none; }
+    u, svg { display: block; text-decoration: none; }
+    i, u, b { animation-play-state: paused !important; }
+    .band.is-on & :is(i, u, b) { animation-play-state: running !important; }
+}
+.scenery-seed { color: #fffaf0; opacity: .8; }
+.scenery-bird { color: #7a2c17; opacity: .5; }
+.scenery-cloud { color: #ffb9b0; opacity: .17; }
+.scenery-balloon { opacity: .6; }
+.flock { position: relative; display: block; width: 130px; height: 58px; u { position: absolute; } }
+.scenery-firefly b { display: block; width: var(--w); height: var(--w); border-radius: 50%; background: #ffe08f; box-shadow: 0 0 14px 5px rgba(255, 214, 120, .4); }
+.scenery-star b { display: block; width: var(--w); height: var(--w); border-radius: 50%; background: #fff; opacity: .85; }
+.shooting-star { position: absolute; right: 16%; bottom: 16%; width: 150px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); opacity: 0; rotate: -24deg; }
+.is-live {
+    .scenery-seed i { animation: seed calc(15s + var(--q) * 1.3s) ease-in-out calc(var(--q) * -3.1s) infinite alternate; }
+    .scenery-seed u { animation: sway 5s ease-in-out calc(var(--q) * -1.7s) infinite alternate; transform-origin: 50% 90%; }
+    .scenery-bird i { animation: glide 34s linear calc(var(--q) * -.4s) infinite alternate; }
+    .scenery-bird u { animation: flap 1.5s ease-in-out calc(var(--q) * -.37s) infinite; }
+    .scenery-cloud i { animation: drift calc(26s + var(--q) * 7s) ease-in-out calc(var(--q) * -6s) infinite alternate; }
+    .scenery-balloon i { animation: float calc(13s + var(--q) * 4s) ease-in-out calc(var(--q) * -5s) infinite alternate; }
+    .scenery-balloon u { animation: sway 6s ease-in-out calc(var(--q) * -2s) infinite alternate; transform-origin: 50% 0; }
+    .scenery-firefly i { animation: wander calc(9s + var(--q) * .9s) ease-in-out calc(var(--q) * -2.3s) infinite alternate; }
+    .scenery-firefly b { animation: glimmer calc(2.8s + var(--q) * .23s) ease-in-out calc(var(--q) * -.9s) infinite; }
+    .scenery-star b { animation: twinkle calc(3s + var(--q) * .3s) ease-in-out calc(var(--q) * -.8s) infinite; }
+    .band.is-reached .shooting-star { animation: shoot 1.3s ease-out .9s 1; }
+}
+@keyframes seed { to { transform: translate(56px, 48px); } }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+@keyframes glide { to { transform: translate(-150px, -30px); } }
+@keyframes flap { 0%, 55%, 100% { transform: none; } 75% { transform: scaleY(-.5); } }
+@keyframes drift { to { transform: translateX(130px); } }
+@keyframes float { to { transform: translate(-36px, -60px); } }
+@keyframes wander { 33% { transform: translate(34px, -26px); } 66% { transform: translate(-18px, -44px); } to { transform: translate(26px, 18px); } }
+@keyframes glimmer { 50% { opacity: .12; } }
+@keyframes twinkle { 50% { opacity: .25; } }
+@keyframes shoot { 0% { opacity: 0; transform: translateX(120px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(-260px); } }
+@media (max-width: 820px) { .scenery-cloud svg { width: 120px; } .scenery-balloon svg { width: 46px; } .shooting-star { display: none; } }
+
+// Keyboard focus never waits for an animation.
+.is-live .entry:focus-within :is(.entry-text, .extract, .note-picture, .saved, .post-body, .post-year, li) { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+@media (max-width: 380px) { .band-title.is-words { font-size: 30px; } .band-art { width: 84px; height: 88px; } }
+@media (max-width: 350px) { .band-title.is-words { font-size: 27px; } .band-title:not(.is-words) { font-size: 68px; } .band-art { width: 80px; height: 84px; } }

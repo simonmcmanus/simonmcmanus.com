@@ -1,0 +1,878 @@
+[
+    {
+        "id": "anna-j-mcdougall-new-era-new-structures-same-old-story-26-10-2026",
+        "slug": "new-era-new-structures-same-old-story",
+        "title": "New era, new structures, same old story",
+        "speaker": "Anna J McDougall",
+        "event": "techleadconf",
+        "width": 500,
+        "height": 5188,
+        "words": [
+            [
+                "If agents write software, what are engineers for?",
+                "This assumes agents engineer. A production mechanism is not a core engineering competency.",
+                "Humans have intent. They are vulnerable and accountable (scared of going to jail). Agents just don’t care."
+            ],
+            [
+                "What are the core competencies of an engineering department?",
+                "1. Business and product intent (curation).",
+                "2. Human and agent operating system (orchestration).",
+                "3. Engineering platform (governance)."
+            ],
+            [
+                "Curation",
+                "Apply human judgement. Define, refine, produce. Document for agents. Product coherence. Trust.",
+                "Spec driven development: understand business goals, technical outcomes, and why you are building a feature. As AI does more, it needs more context on business outcomes.",
+                "Teams define outcomes upfront. Is it waterfall? Is it TDD? Is it Scrum?",
+                "It favours product engineers: old skills, new production environment."
+            ],
+            [
+                "Orchestration",
+                "Design interfaces and handoff. Escalation. Preserve context across teams. Boundaries.",
+                "Loop engineering: goal, action, observation, adjustment. Software factories are built on loops. This is architecture. This is training junior engineers.",
+                "It favours highly opinionated senior engineers."
+            ],
+            [
+                "Governance",
+                "Guardrails across all systems. Policy, authority, compliance. Identity. Auditability: not sexy, but worth learning. Enable speed with guardrails.",
+                "It favours detail orientated engineers."
+            ],
+            [
+                "Agents are just software",
+                "The same principles apply: separation, training, feedback, product focus, compliance, security, architecture.",
+                "We are moving up a level of abstraction."
+            ],
+            [
+                "The shape of work is changing but the core skills are not",
+                "Code is only one part of the job.",
+                "New shapes: design control early, improve the reward system, redesign career paths, teach evaluation, build internal platforms. Keep a clear separation between AI autonomy and policy enforcement."
+            ]
+        ]
+    },
+    {
+        "id": "gregor-ojstersek-how-to-build-ai-native-engineering-teams-26-10-2026",
+        "slug": "how-to-build-ai-native-engineering-teams",
+        "title": "How to build AI native engineering teams",
+        "speaker": "Gregor Ojstersek",
+        "event": "techleadconf",
+        "width": 500,
+        "height": 3763,
+        "words": [
+            [
+                "Team structure",
+                "Two years ago team structure was standardised. Today everyone does it differently. Let’s look at some similar companies with different approaches.",
+                "Book: The Multiplier Mindset."
+            ],
+            [
+                "OpenAI",
+                "No dedicated QA. Minimum meetings. Devs have ideas for projects. Full ownership and accountability. Empowered to make decisions. Kanban and Scrum are both crossed out.",
+                "An AI-native team of software engineers splits into small groups, one for each project.",
+                "1 product manager to 40 engineers, who need to be product engineers with full ownership from start to finish. 1 engineering manager to 30 engineers."
+            ],
+            [
+                "Anthropic (traditional)",
+                "1 product manager to 5 engineers.",
+                "Everyone is tech agnostic. Everyone can lead. 100% AI generated code, with a policy to always feed back to the agent (don’t change the code). Cross functional structure. 3 to 5 projects per team. 2 pizza, cross functional.",
+                "Anyone can take on the tech lead role. Software engineers are moving to tech leads. We are all tech leads now!"
+            ],
+            [
+                "Shutterstock",
+                "Similar to Anthropic: a tech lead, software engineers and an engineering manager, with one product manager for every 2 teams. 1 product manager to 50 engineers.",
+                "Engineering teams: Scrum, 2 week sprints. ML teams: 6 week bet cycles, less predictable?"
+            ],
+            [
+                "Redis",
+                "Close to the OpenAI model. Small pods (3 to 4 engineers). Tech leads. Custom agents. Performance is key.",
+                "Each pod takes a project, with a feature lead."
+            ],
+            [
+                "Recommendations",
+                "Choose one or the other. 2 pizza, cross functional: needs more structure. Small teams of 2 to 4: less structure, empowered, move faster."
+            ],
+            [
+                "Takeaways",
+                "Don’t change it all at once. You can’t just copy someone else. Let things evolve. Make small iterative changes.",
+                "Add value and take ownership. (Ownership is the most important.)"
+            ]
+        ]
+    },
+    {
+        "id": "matt-pocock-why-software-fundamental-still-matter-26-10-2026",
+        "slug": "why-software-fundamentals-still-matter",
+        "title": "Why software fundamentals still matter",
+        "speaker": "Matt Pocock",
+        "event": "techleadconf",
+        "width": 500,
+        "height": 5646,
+        "words": [
+            [
+                "Speed is the promise",
+                "AI is the accelerator, but what about the brakes? How do we increase quality? Slow down?",
+                "Continuous integration, automated reviews and human reviews. Optimise for human reviews. Our goal is to stop the slop."
+            ],
+            [
+                "Continuous integration",
+                "Checks are cheap. Use CPU cycles, not tokens. Max out your lint rules. Agents benefit from friction (constraints).",
+                "Tests: they run your code, and they are hard. They lie: tautological tests (assert the implementation), tests sensitive to structure change, tests that can’t fail. A prompt can check these: /improve-codebase-architecture."
+            ],
+            [
+                "Codebase design (knowledge)",
+                "Clean interface. Clear boundaries. Separation of concerns.",
+                "Extract state, for example reducers and state machines. Black box, for example JSON.parse().",
+                "Agents love locality. Skills can help: /code-review."
+            ],
+            [
+                "Automated reviews",
+                "Don’t trust your implementor agent (it’s already doing too much). Review needs a clean context, with no implementation detail, so it can focus on imposing coding standards.",
+                "Agents.md is not for coding standards. The agent is doing too much, so standards get ignored. Put them into Coding-Standards.md. Don’t outsource your code review: base it on your mistakes."
+            ],
+            [
+                "Human reviews",
+                "Very high leverage. Review the system that produced the code. Can you upstream your feedback?",
+                "/retro is a skill to review agents’ runs and suggest improvements. Farm reviews for updates to coding standards."
+            ],
+            [
+                "Shared vocabulary",
+                "Use leading words and domain specific language, such as error boundary or virtualise. Shared words allow concise prompts, and agents use them to think! /domain-modeling.",
+                "aihero.dev/skills: skills for real engineers. Keep trying to improve the process."
+            ]
+        ]
+    },
+    {
+        "id": "matej-pfajfar-building-for-reliability-05-06-2026",
+        "slug": "building-for-reliability",
+        "title": "Building for reliability",
+        "speaker": "Matej Pfajfar",
+        "event": "ldx3",
+        "width": 528,
+        "height": 3084,
+        "words": [
+            [
+                "The anatomy of trust",
+                "Competence, integrity, reliability.",
+                "When things go wrong, a small change in reliability impacts trust. Reliability is an emergent behaviour of complex systems."
+            ],
+            [
+                "Build for failure",
+                "How fast do we notice? Measure behavioural metrics and latency.",
+                "Build an org with high speed of iteration. Change should be cheap, and cheaper to undo. The goal is to break things? (Two “not”s are crossed out.)"
+            ],
+            [
+                "Tech debt is a useful tool",
+                "Accountability makes it safe. Know you are taking it. Know what it will cost. Have an owner and a plan."
+            ],
+            [
+                "Measure your investment in reliability",
+                "Keep proactive work (tests, observability) and reactive work (incidents) balanced.",
+                "Create a culture of learning and transparency."
+            ],
+            [
+                "Building for reliability",
+                "Measure reality. Optimise for reversibility. Use tech debt deliberately. Balance speed and quality. Culture of transparency and learning."
+            ]
+        ]
+    },
+    {
+        "id": "nicole-forsgren-engineering-at-scale-05-06-2026",
+        "slug": "engineering-at-scale",
+        "title": "Engineering at scale",
+        "speaker": "Nicole Forsgren",
+        "event": "ldx3",
+        "width": 500,
+        "height": 4281,
+        "words": [
+            [
+                "Why developer experience is your competitive advantage",
+                "10x speed, 1x systems. AI amplifies everything."
+            ],
+            [
+                "Types of friction",
+                "Velocity: slows things down.",
+                "Cognitive: confusion about systems, unclear criteria, context switching.",
+                "Knowledge: engineers lack understanding of adjacent systems, business context and architectural intent.",
+                "When all 3 collide? No understanding, no context, no docs."
+            ],
+            [
+                "What we need",
+                "Explicit criteria. Automated gates. Documented context. Clear ownership. Adjacent system understanding."
+            ],
+            [
+                "Measuring friction",
+                "Build time, deploy time, approve time. How many times is it unclear? Onboarding time for new engineers (and agents). Frequency of wrong decisions. Rework from uninformed decisions."
+            ],
+            [
+                "Remove friction",
+                "Document. Automate. Clear criteria. Explicit rules. Build knowledge infra."
+            ],
+            [
+                "The job has evolved",
+                "Shift left with intent. Boost adjacent tech knowledge. Use analog tools. Look for friction, and measure it.",
+                "Friction: see it, remove it, scale it?",
+                "Book: Frictionless."
+            ]
+        ]
+    },
+    {
+        "id": "charles-duncan-how-to-grow-engineers-into-great-leaders-05-06-2026",
+        "slug": "how-to-grow-engineers-into-great-leaders",
+        "title": "How to grow engineers into great leaders",
+        "speaker": "Charles Duncan",
+        "event": "ldx3",
+        "width": 666,
+        "height": 3080,
+        "words": [
+            [
+                "Ask yourself",
+                "What’s next? What’s the pathway? How do we identify potential leaders?"
+            ],
+            [
+                "The big mistake",
+                "Best engineer is not the same as best manager. Why? Different skillsets. It can go very wrong (exit)."
+            ],
+            [
+                "The systemic failure",
+                "Scaling engineering systems is not the same as scaling people systems.",
+                "Scale yourself with tech leads. Growing business means growing complexity."
+            ],
+            [
+                "Invest early in leadership",
+                "“It’s like the more money we come across, the more problems we face.” Biggie Smalls",
+                "New managers don’t look perfect. Enable leadership responsibilities before the title. Mentorship is not enough: take accountability for support."
+            ],
+            [
+                "Call to action",
+                "Evaluate team strengths and gaps. What are the needs of the business? What is the appetite for risk?"
+            ]
+        ]
+    },
+    {
+        "id": "priya-athipalti-escaping-the-feature-factory-03-06-2026",
+        "slug": "escaping-the-feature-factory",
+        "title": "Escaping the feature factory",
+        "speaker": "Priya Athipalti",
+        "event": "ldx3",
+        "width": 700,
+        "height": 2755,
+        "words": [
+            [
+                "From Jira to feature",
+                "We were prioritising transaction over transformation. We were not asking why. Feature factories are not sustainable with AI."
+            ],
+            [
+                "Outcomes over outputs",
+                "We needed to focus on outcomes over outputs. Escape the metrics trap: avoid vanity metrics."
+            ],
+            [
+                "Product engineering",
+                "Why, why, why, why, why. You need to know why.",
+                "Don’t say no: offer trade offs."
+            ],
+            [
+                "Are we building what users want?",
+                "Feedback loops. Progress will not always be linear."
+            ]
+        ]
+    },
+    {
+        "id": "michael-lopp-story-box-03-06-2026",
+        "slug": "the-story-box",
+        "title": "The story box",
+        "speaker": "Michael Lopp",
+        "event": "ldx3",
+        "width": 700,
+        "height": 2296,
+        "words": [
+            [
+                "Why are stories important for leaders?",
+                "They can tell, ask, or use a story. A story is more human and welcomes you in."
+            ],
+            [
+                "Magic: a 3 act structure",
+                "1. Pledge. 2. Turn. 3. Moment: engaged, see yourself, about them.",
+                "Create space to find their own story."
+            ],
+            [
+                "What makes a good story?",
+                "Is it engaging? Did we learn? Is it relevant?",
+                "A good story is a performance."
+            ]
+        ]
+    },
+    {
+        "id": "maria-tarpachova-mechanics-of-scaling-03-06-2026",
+        "slug": "the-mechanics-of-scaling",
+        "title": "The mechanics of scaling",
+        "speaker": "Maria Tarpachova",
+        "event": "ldx3",
+        "width": 500,
+        "height": 3375,
+        "words": [
+            [
+                "Find your bottleneck",
+                "Try hard enough and you can achieve anything, but pushing harder can make things worse.",
+                "Design your system around its biggest constraint."
+            ],
+            [
+                "Growth is never isolated",
+                "As complexity grows, everything gets harder. AI lets us reach the constraints faster.",
+                "Redesign the system around the constraint. Protect the team’s ability to reason about the system."
+            ],
+            [
+                "Clear boundaries",
+                "The system is broken.",
+                "Success means more limits. Constraints scale with your product."
+            ],
+            [
+                "The best time to respond is before you hit the limit",
+                "If performance drops without clear reason, you have hit the limit."
+            ]
+        ]
+    },
+    {
+        "id": "hannah-fry-and-louis-theroux-where-technology-meets-humanity-05-03-2026",
+        "slug": "where-technology-meets-humanity",
+        "title": "Where technology meets humanity",
+        "speaker": "Hannah Fry and Louis Theroux",
+        "event": "tech-show-london",
+        "width": 312,
+        "height": 3086,
+        "words": [
+            [
+                "Power, behaviour and the systems we build",
+                "Exploring the edges of the acceptable. Historically unacceptable things arrived in brown envelopes. Now they are delivered over the internet, which helps to amplify and promote conspiracy theories.",
+                "The internet cultivates the bad bits of human identity (it’s profitable to be a dick). Working the algorithms encourages divisiveness."
+            ],
+            [
+                "Be nice to nasty people and they crumble",
+                "Anonymity plus amplification equals disaster, especially when you add alcohol.",
+                "The lines between public and private have blurred."
+            ],
+            [
+                "Talk to the dead!",
+                "Tech serving a human desire. Awkward but understandable: we crave the connection. If the servers are down, do you grieve twice?"
+            ],
+            [
+                "Are you in the Matrix?",
+                "A data centre. Black Mirror. Married to AI: always listens, subservient, an upgrade means a new personality, relying on a 3rd party for your loved ones."
+            ],
+            [
+                "Learning lessons from social media",
+                "It always offers more. Always nice plus always more is not good for you (as bad as talking to the trolls).",
+                "We humans are so flawed. Biology is used against us."
+            ],
+            [
+                "Manosphere",
+                "It’s a projection of weakness. Think Andrew Tate.",
+                "No moderation. Engagement is profit. Brings out the worst in us. Used to upsell bad products to young boys. Not well educated. Conspiracy theories feed on the naive. They say they can fix your life.",
+                "The weirdest thing about weird people is how normal they are. But it’s impacting the real world: now it goes viral. Tommy Robinson, Bonnie Blue."
+            ],
+            [
+                "Tech is not good or bad",
+                "Things get designed for profit. Things are built to be used. Humanity is good versus evil.",
+                "Being human is our greatest asset."
+            ]
+        ]
+    },
+    {
+        "id": "hannah-fry-stories-from-the-edge-of-technology-and-science-05-03-2026",
+        "slug": "stories-from-the-edge-of-technology-and-science",
+        "title": "Stories from the edge of technology and science",
+        "speaker": "Hannah Fry",
+        "event": "tech-show-london",
+        "width": 584,
+        "height": 3084,
+        "words": [
+            [
+                "Can you teach rookies to diagnose breast cancer?",
+                "Yes! With 88% success (the rookies were pigeons!). Some were better than others. Remove the less successful pigeons and you can reach 99% accuracy. That matches AI and humans.",
+                "Are pigeons smart? Or are the things that make us special just pigeon work?"
+            ],
+            [
+                "What word marks you as a human?",
+                "Banana or kindness? Robot or sweating? Help or pigeon?",
+                "The Turing test was passed in 2024 (but it was very crude).",
+                "Compassion, human, please: these words do. Love beats everything (except poop, which evokes emotion)."
+            ],
+            [
+                "Will AI gain consciousness?",
+                "Is it just intelligence, or part of our evolution? Does AI need to evolve too?",
+                "Is consciousness being aware of your inner state (for example, being sick)? Consciousness might not be as complex as we think?"
+            ]
+        ]
+    },
+    {
+        "id": "chetan-padia-powerless-by-design-1763240308886",
+        "slug": "powerless-by-design",
+        "title": "Powerless by design",
+        "speaker": "Chetan Padia",
+        "event": "ffconf",
+        "width": 650,
+        "height": 3076,
+        "words": [
+            [
+                "How do they make money?",
+                "Apple and Google products work really well, but they get sunset. Google revenue just passed 103 billion dollars, but how do they make money?",
+                "Google Analytics, Android, Maps, Widevine and Chrome (73% market share). 56% of revenue is from search: paid ads, signals, bidding."
+            ],
+            [
+                "Meta",
+                "Facebook and Insta. Two thirds of Google’s ad revenue, but growing fast.",
+                "1 in 5 web requests are for tracking. You are the product!"
+            ],
+            [
+                "The Great Hack (documentary)",
+                "Politicians can micro target. This is how politics works now, and now AI is everywhere.",
+                "Data is money is power. Fewer checks and balances means more power."
+            ],
+            [
+                "Are we complicit? Just say no!",
+                "Turn off autoplay. Use email. Use the web. Unsubscribe. Block ads. Where do you get your news? Don’t use social media."
+            ],
+            [
+                "Tools",
+                "Email: Fastmail, Proton Mail. Messaging: Signal, RCS. Search: DuckDuckGo, Kagi, Mojeek. VPN: Nord, Surfshark. LLMs: Hugging Face, Ollama. Maps: OpenStreetMap."
+            ],
+            [
+                "Give back",
+                "Pay for stuff. Talk about it. Use your influence."
+            ]
+        ]
+    },
+    {
+        "id": "surya-rose-a-programmers-journey-1763240187396",
+        "slug": "a-childs-programming-journey",
+        "title": "A child’s programming journey",
+        "speaker": "Surya Rose",
+        "event": "ffconf",
+        "width": 700,
+        "height": 1611,
+        "words": [
+            [
+                "Teaching is a good way to learn",
+                "Ages 6 to 16. Datapacking, YouTube videos, podcasts, online meetups."
+            ],
+            [
+                "Broad rather than deep",
+                "Lots of languages, and none were perfect. So I created my own perfect programming language."
+            ],
+            [
+                "Friendly communities promote learning"
+            ]
+        ]
+    },
+    {
+        "id": "sacha-judd-the-good-internet-1763239680809",
+        "slug": "the-good-internet",
+        "title": "The good internet",
+        "speaker": "Sacha Judd",
+        "event": "ffconf",
+        "width": 458,
+        "height": 3084,
+        "words": [
+            [
+                "The beginning of the internet",
+                "How fandom can reclaim the web.",
+                "Top down taxonomy. Clicking links was chaotic. People were colour blind. But communities were forming (online culture)."
+            ],
+            [
+                "It all changed when AOL opened up access to Usenet",
+                "Characteristics: user generated, decentralised, hard to navigate, small.",
+                "Everyone started getting sued, which caused a tension between corporates and fans. IP vs what IP?"
+            ],
+            [
+                "Then along came Web 2.0",
+                "User generated content. Corporates making money from our content (via ads)!",
+                "Tumblr may contain sensitive media, so Apple banned explicit content.",
+                "Now we are trapped in walled gardens, but we can get over the walls (Molly White)."
+            ],
+            [
+                "How algorithms flattened culture",
+                "Everything looks the same: a platform aesthetic. Creating is still easy. Hosting is harder."
+            ],
+            [
+                "What do we need to change?",
+                "1. How we consume online: custom feeds on Bluesky, Anisota (Bluesky client), Tapestry, persistent archives, transparent governance, layered privacy, small neighbourhoods.",
+                "2. Where to consume online: non linear, sends you away from the page, shares work in progress.",
+                "3. What we consume online: re-weird the web! Welcome to the good internet!"
+            ],
+            [
+                "Build and teach",
+                "Take back control. Explore outside of the walls."
+            ]
+        ]
+    },
+    {
+        "id": "jessica-rose-and-eda-eren-forgetting-machines-1763239517298",
+        "slug": "forgetting-machines",
+        "title": "Forgetting machines",
+        "speaker": "Jessica Rose and Eda Eren",
+        "event": "ffconf",
+        "width": 700,
+        "height": 2526,
+        "words": [
+            [
+                "Hype",
+                "AI coding tools and skills. AI will replace engineers, and people."
+            ],
+            [
+                "How LLMs produce code",
+                "Train on data (don’t ask what data), learning happens, query the model."
+            ],
+            [
+                "There are two ways to know",
+                "Declarative, such as reading: less reasoning, less learning. Procedural, such as cycling, which makes new connections.",
+                "Tools give you the answer without the necessary friction to learn. Tools are expensive. Tools prevent procedural learning."
+            ],
+            [
+                "Slow down",
+                "We learn best when we are not scared. Do you understand? Make time for learning. Teach. Mentor.",
+                "Build conditions where people are less afraid!"
+            ]
+        ]
+    },
+    {
+        "id": "asim-hussain-don-1763239268149",
+        "slug": "dont-be-an-idiot",
+        "title": "Don’t be an idiot",
+        "speaker": "Asim Hussain",
+        "event": "ffconf",
+        "width": 700,
+        "height": 2906,
+        "words": [
+            [
+                "Help people find common ground",
+                "Warning: lots of unrelated topics."
+            ],
+            [
+                "234 BC",
+                "Secrets (Pythagoras). Die with a better hope. Sacred barley, water and mint: never the same person. That’s LSD (serotonin, dopamine).",
+                "Endogenous DMT. Consciousness theory: communicate between consciousnesses? Source of unity?"
+            ],
+            [
+                "Democracy",
+                "Choice, but not setting the agenda. Not what we are used to: no politicians!"
+            ],
+            [
+                "Why are we scared of AI?",
+                "Because we don’t trust our government! Digital democracy: people decide their prefs.",
+                "Tell me your story. Everyone can tell a story. What are your real concerns?"
+            ],
+            [
+                "Democracy is fragile",
+                "It took a lot of LSD! Participatory became representative. Democracies are turning to autocracies.",
+                "Idios: not taking part in public affairs."
+            ]
+        ]
+    },
+    {
+        "id": "hannah-clarke-an-uncomfortable-place-1763238826027",
+        "slug": "an-uncomfortable-place",
+        "title": "An uncomfortable place",
+        "speaker": "Hannah Clarke",
+        "event": "ffconf",
+        "width": 700,
+        "height": 2296,
+        "words": [
+            [
+                "Can we keep everyone happy with web components?",
+                "Challenges: 1. Unify components regardless of frameworks. 2. React devs are loyal to their framework. 3. Output target doesn’t give everything necessary."
+            ],
+            [
+                "What are web components?",
+                "Based on platform APIs. Custom elements. Shadow DOM. Uses HTML templates. Uses ES modules (import and export)."
+            ],
+            [
+                "Framework agnostic components",
+                "But some frameworks don’t want to play (before React 19). This is where we need libs: Lit, Stencil.",
+                "Still not quite right, so we wrapped the wrapper. Write components once (using web components), export to other frameworks."
+            ],
+            [
+                "Always in sync",
+                "But there’s duplication for testing and Storybook, and contribution becomes harder.",
+                "Allows us to scale: 3 engineers supporting multiple frameworks."
+            ],
+            [
+                "Can you keep everyone happy? No",
+                "Can we support multiple frameworks? Yes!"
+            ]
+        ]
+    },
+    {
+        "id": "sergs-goma-you-1763238648572",
+        "slug": "youre-in-a-code-cult",
+        "title": "You’re in a code cult (and that’s OK)",
+        "speaker": "Sergès Goma",
+        "event": "ffconf",
+        "width": 700,
+        "height": 2034,
+        "words": [
+            [
+                "Why society?",
+                "Dev world mirrors real world.",
+                "Hobbes in Leviathan: community gives us security."
+            ],
+            [
+                "Maslow’s hierarchy of needs",
+                "Start at safety and work up through belonging to self actualisation. Belonging is why we join cults, and it reduces burnout."
+            ],
+            [
+                "But there is a dark side",
+                "Imposter syndrome, elitism, gatekeeping. Collective narcissism. Intergroup aggressiveness."
+            ],
+            [
+                "How can we do better?",
+                "Tribes should be around mindset. Embrace cool ideas!",
+                "I don’t like it is not the same as it sucks."
+            ]
+        ]
+    },
+    {
+        "id": "hellen-ward-bias-in-our-products-1763238463049",
+        "slug": "bias-in-our-products",
+        "title": "Bias in our products",
+        "speaker": "Hellen Ward",
+        "event": "ffconf",
+        "width": 700,
+        "height": 2502,
+        "words": [
+            [
+                "The case for diversity in tech",
+                "Minority groups contribute, such as Mary Jackson. Codebar runs free workshops.",
+                "Job descriptions introduce bias."
+            ],
+            [
+                "Representation in tech",
+                "Ethnic minorities 13.6%. Women 9 to 16%.",
+                "Tech makes money, and money is status."
+            ],
+            [
+                "Why does it matter?",
+                "Stereotypes exclude. Unconscious bias: diverse emojis. The data gap: LLMs introduce bias."
+            ],
+            [
+                "What can we do?",
+                "Build for the widest audience. Ensure representation in your team."
+            ]
+        ]
+    },
+    {
+        "id": "corey-latislaw-the-creative-technologist-1760771044830",
+        "slug": "the-creative-technologist",
+        "title": "The creative technologist",
+        "speaker": "Corey Latislaw",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 2545,
+        "words": [
+            [
+                "Art is not the same as creativity",
+                "Creativity is connecting things, and that is innovation.",
+                "In the age of AI, creativity is your advantage. Creativity is a skill you can practise. Don’t compare yourself (to Corey)."
+            ],
+            [
+                "Get in the flow",
+                "30 minute blocks. Do not disturb. Don’t be mean to yourself. Safe fallbacks. Beat procrastination. Switch focus."
+            ],
+            [
+                "Meeting design",
+                "GROW: goal, reality, options, will do. Be vulnerable."
+            ],
+            [
+                "Creativity is not just for artists!"
+            ]
+        ]
+    },
+    {
+        "id": "homero-domico-time-management-in-an-ai-era-1760770846671",
+        "slug": "time-management-in-an-ai-era",
+        "title": "Time management in an AI era",
+        "speaker": "Homero Domico",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 2209,
+        "words": [
+            [
+                "What is my time worth?",
+                "“My name is Homero Domico and I’m not good at setting boundaries.”",
+                "Trainline revenue of £442 million works out at £77 per hour per engineer. How much does Tech Summit cost in engineering time? £620k."
+            ],
+            [
+                "Time is customer value",
+                "A chart of value to others against value to self: intelligent (both), pushover (others only), zero sum (self only), harmful (neither)."
+            ],
+            [
+                "Teams achieve more working together",
+                "Communication is expensive. Respect each other’s time."
+            ],
+            [
+                "The Eisenhower matrix",
+                "Urgent and important: crisis, do it now! Urgent only: distraction. Important only: day to day. Neither: trivial, ignore.",
+                "AI can save you time."
+            ]
+        ]
+    },
+    {
+        "id": "will-barker-unlocking-creativity-in-your-role-1760770700833",
+        "slug": "unlocking-creativity-in-your-role",
+        "title": "Unlocking creativity in your role",
+        "speaker": "Will Barker",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 2839,
+        "words": [
+            [
+                "Creativity is not a department",
+                "Hackathon: build, fun, creativity. Why only once a year?"
+            ],
+            [
+                "Frame the problem",
+                "Turn it into a question: how might we? Be curious, get close to the problem."
+            ],
+            [
+                "Fuel up",
+                "Be inspired. Prior art. Look beyond your category. Review competitors."
+            ],
+            [
+                "Create",
+                "Get collaborative. Shared passion. Variety of skills. Try to do it in person, with 4 to 6 people.",
+                "Rules: defer judgement, encourage wild ideas, build on ideas of others, stay focused, one conversation at a time, be visual, go for quality."
+            ],
+            [
+                "Build",
+                "1. Select the big idea. 2. Use the tools. 3. Bring your ideas to life."
+            ],
+            [
+                "Launch",
+                "Learn and refine."
+            ]
+        ]
+    },
+    {
+        "id": "team-relops-how-do-you-know-your-customers-are-happy-1758652793935",
+        "slug": "how-do-you-know-your-customers-are-happy",
+        "title": "How do you know your customers are happy?",
+        "speaker": "Team RelOps",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 2235,
+        "words": [
+            [
+                "All customers are not equal!",
+                "Customer experience: we like all our customers equally? TOCs, Trainline teams, your team, and the bad actor (a customer of our mistakes)."
+            ],
+            [
+                "Surfacing signals",
+                "KPIs, alarms, observability, synthetic tests, inform prioritisation. 9TB of New Relic in one day.",
+                "Proactive: spot trends, monitor, observe. Shield: monitor staging, scan for anomalies. Does it impact the customer?"
+            ],
+            [
+                "Incident response",
+                "P1 vs P3. P2 minimum if it impacts the customer.",
+                "Right comms, right time, right people. Fixing the incident matters more than power dynamics."
+            ]
+        ]
+    },
+    {
+        "id": "gwen-gilet-the-browser-already-does-it-1758652680448",
+        "slug": "the-browser-already-does-it",
+        "title": "The browser already does it",
+        "speaker": "Gwen Gilet",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 1280,
+        "words": [
+            [
+                "Modern solutions to age old problems",
+                "Let the browser decide. <picture>. Always performant."
+            ],
+            [
+                "HTML: meaning",
+                "Instructions and hints. Div and span are less than semantics. Adds meaning. It’s stable."
+            ],
+            [
+                "CSS: styling",
+                "Younger than HTML. Defines the style. Custom properties. Values based on user preferences, such as light or dark mode."
+            ],
+            [
+                "JS: power (very powerful)",
+                "Lazy load. Inject all the nodes. Intended for interactivity. Server sent events."
+            ],
+            [
+                "Why use a library when the browser can do it for you?"
+            ]
+        ]
+    },
+    {
+        "id": "panel-who-is-your-customer-1758652009442",
+        "slug": "who-is-your-customer",
+        "title": "Who is your customer?",
+        "speaker": "A panel",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 982,
+        "words": [
+            [
+                "So many customers!",
+                "End users (booking tickets), carriers, product teams, internal teams. Different customers at the same time.",
+                "Internal: shared context and culture. External: different. The interface between them is chaos!"
+            ],
+            [
+                "How to be a great customer",
+                "Good communication. Work together. Be a customer and an employee. State expectations. Be transparent.",
+                "“Friendly arguments.”"
+            ]
+        ]
+    },
+    {
+        "id": "paul-kiddie-web-performance-in-2025-1758631469932",
+        "slug": "web-performance-in-2025",
+        "title": "Web performance in 2025",
+        "speaker": "Paul Kiddie",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 1611,
+        "words": [
+            [
+                "Why does performance matter?",
+                "The impact of 1 second on sales. 1 less: 2% increase in sales. 1 more: costs £1.6 billion at Amazon.",
+                "Load time goes down, ranking goes up, NTS goes up."
+            ],
+            [
+                "User centric metrics",
+                "Performance paint timing. First meaningful paint. Time to interactive."
+            ],
+            [
+                "Core Web Vitals!",
+                "Loading, interactive, stability. Not just metrics: font loading, fallbacks, images. Delivering great experiences!",
+                "LCP: largest contentful paint. CLS: cumulative layout shift. INP: interaction to next paint."
+            ],
+            [
+                "Don’t report synthetics",
+                "Validate with RUM: real user metrics."
+            ]
+        ]
+    },
+    {
+        "id": "oussama-hafferssas-building-apps-in-an-ai-native-world-1758631425874",
+        "slug": "building-apps-in-an-ai-native-world",
+        "title": "Building apps in an AI native world",
+        "speaker": "Oussama Hafferssas",
+        "event": "trainline-tech-summit",
+        "width": 700,
+        "height": 1038,
+        "words": [
+            [
+                "As a customer, I want to interact with AI?",
+                "Combining two worlds: AI and UI. Wall of text."
+            ],
+            [
+                "What to think about",
+                "Privacy: running locally. UX: custom UX provider. Storage: small. Quality: UI providers, SDUX, structured."
+            ]
+        ]
+    },
+    {
+        "id": "charles-duncan-how-to-grow-engineers-into-great-leaders-08-06-2026",
+        "duplicate": true
+    }
+]
