@@ -1,8 +1,10 @@
 // Adds "show more" in place and "Pull one out". Both read the year pages, which work on their own.
-import { calm, make } from './site.js';
+import { calm, keep, kept, make, returnToPlace } from './site.js';
 
 const STEP = 12;
 const pages = new Map();
+const shown = { ...kept.shown }; // how many links each year has open, for coming back to the page
+const returning = [];
 
 // Every link saved in a year, as [month, card], from that year's page.
 function yearPage(address) {
@@ -23,18 +25,18 @@ document.querySelectorAll('.more-links a').forEach((link) => {
     const band = link.closest('.band');
     const list = band.querySelector('.entries');
     const year = band.id.slice(1);
-    const [remaining] = link.textContent.match(/\d+/).map(Number);
-    const button = make('<button type="button" class="button is-outline"></button>');
+    const total = Number(link.textContent.match(/\d+/)[0]);
+    const button = make('<button type="button" class="button"></button>');
     const label = (left) => { button.textContent = left > STEP ? `Show ${STEP} more from ${year}` : `Show the other ${left} from ${year}`; };
-    label(remaining);
-    link.replaceWith(button);
-    button.addEventListener('click', async () => {
+    label(total - list.querySelectorAll('.saved').length);
+    link.before(button, ' ');
+    const more = async (step, focus) => {
         button.disabled = true;
         const saved = await yearPage(link.href).catch(() => null);
         button.disabled = false;
-        if (!saved) { location.href = link.href; return; }
+        if (!saved) { if (focus) location.href = link.href; return; }
         const from = list.querySelectorAll('.saved').length;
-        const added = saved.slice(from, from + STEP).map(([month, original], i) => {
+        const added = saved.slice(from, from + step).map(([month, original], i) => {
             const card = document.importNode(original, true);
             card.style.setProperty('--i', i % 4);
             let entry = list.lastElementChild;
@@ -49,12 +51,17 @@ document.querySelectorAll('.more-links a').forEach((link) => {
             entry.querySelector('.saved-list').append(card);
             return card;
         });
-        added[0]?.querySelector('.saved-link').focus({ preventScroll: true });
+        if (focus) added[0]?.querySelector('.saved-link').focus({ preventScroll: true });
+        shown[year] = from + added.length;
+        keep({ shown });
         const left = saved.length - from - added.length;
         if (left > 0) label(left); else button.parentElement.remove();
         document.dispatchEvent(new Event('timeline'));
-    });
+    };
+    button.addEventListener('click', () => more(STEP, true));
+    if (kept.shown?.[year]) returning.push(more(kept.shown[year] - list.querySelectorAll('.saved').length));
 });
+if (returning.length) Promise.all(returning).then(() => requestAnimationFrame(returnToPlace));
 
 // ---- Pull one out
 
@@ -75,7 +82,7 @@ const RESTING = { transform: 'rotate(-3deg)', opacity: 1 };
 async function pull() {
     const { year } = anyYear();
     const saved = await yearPage(`/links/${year}/`).catch(() => null);
-    if (!saved) return;
+    if (!saved) { location.href = `/links/${year}/`; return; }
     const short = saved.filter(([, card]) => card.querySelector('.saved-summary') && card.textContent.length < 330);
     const [month, original] = (short.length ? short : saved)[Math.floor(Math.random() * (short.length || saved.length))];
     const card = document.importNode(original, true);

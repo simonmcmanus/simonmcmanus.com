@@ -12,7 +12,7 @@
 }
 .timeline.is-light { --dots: #48635a; --line: #e39a2d; }
 
-.band { position: relative; overflow: clip; margin-top: -1px; background: var(--bg); color: var(--ink); scroll-margin-top: 10px; }
+.band { position: relative; overflow: clip; margin-top: -1px; background: var(--bg); color: var(--ink); scroll-margin-top: -100px; }
 .opening { background: var(--bg); color: var(--ink); }
 [hidden] { display: none !important; }
 .band-top {
@@ -241,3 +241,4 @@
 
 // Keyboard focus never waits for an animation.
 .is-live .entry:focus-within :is(.entry-text, .extract, .note-picture, .saved, .post-body, .post-year, li) { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+@media (max-width: 350px) { .band-title:not(.is-words) { font-size: 68px; } .band-art { width: 80px; height: 84px; } }

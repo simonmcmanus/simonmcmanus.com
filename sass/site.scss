@@ -46,7 +46,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--sky); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--sky); scroll-padding-top: 110px; }
 body { margin: 0; font: 18px/1.5 'Hanken Grotesk', 'Hanken Fallback', system-ui, sans-serif; color: var(--forest); overflow-x: clip; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -65,6 +65,10 @@ main:focus { outline: none; }
 
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
 
+// Set by timeline.js while it puts things in their starting places, so that they jump there.
+.is-starting :is(*, ::before, ::after) { transition: none !important; }
+@media print { * { transition: none !important; } }
+
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .skip-link {
@@ -82,6 +86,8 @@ main:focus { outline: none; }
 }
 
 .tags {
+    // A subject with one thing in it has nothing more to show, so its name is not a link.
+    a:not([href]) { background: none; box-shadow: inset 0 0 0 1.5px #d9b98a; pointer-events: none; }
     display: flex; flex-wrap: wrap; gap: 6px 8px;
     a {
         position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 32px; padding: 6px 13px; border-radius: 999px;
@@ -122,6 +128,7 @@ main:focus { outline: none; }
     .topbar { padding-block: 4px; }
     &.is-on { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2, .9, .3, 1.1); }
 }
+@media (max-width: 350px) { .topbar ul { gap: 0 8px; } .topbar a { font-size: 16px; } }
 @media (max-width: 640px) {
     .quick-menu .brand { display: none; }
     .quick-menu .topbar { padding-bottom: 12px; }
@@ -165,6 +172,7 @@ main:focus { outline: none; }
 }
 
 // The last section of a page laps over the footer in a curve.
+main:has(> .end-curve) { position: relative; z-index: 1; }
 .end-curve { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: clamp(28px, 5vw, 72px); path { fill: var(--end); } }
 
 // Say hello: a signpost with an arm for each place to find me.
@@ -207,7 +215,8 @@ main:focus { outline: none; }
 
 @media (prefers-reduced-motion: no-preference) {
     .signpost:has(.sign:hover) .bird-body { animation: hop .5s cubic-bezier(.3, .6, .4, 1) 1; }
-    .hero-doodle { transform-origin: 50% 90%; animation: rock 6s ease-in-out infinite; }
+    .is-live .hero-doodle { transform-origin: 50% 90%; animation: rock 6s ease-in-out infinite; }
+    .is-away * { animation-play-state: paused !important; }
 
     // Moving between pages: the hero, hills and title carry on into the next page.
     @view-transition { navigation: auto; }

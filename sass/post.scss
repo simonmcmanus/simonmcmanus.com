@@ -7,7 +7,7 @@
     .wave.next-forest { --next-shade: var(--next-bg); }
     .timeline { --first-bg: #f3f6ec; --first-shade: #e6eddc; }
     .entries { gap: 52px; font-size: 20px; line-height: 1.6; }
-    .entry { scroll-margin-top: 90px; h2 { position: relative; align-self: flex-start; padding-bottom: 12px; font-size: clamp(28px, 3vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 500; } }
+    .entry { scroll-margin-top: 0; h2 { position: relative; align-self: flex-start; padding-bottom: 12px; font-size: clamp(28px, 3vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 500; } }
 }
 .post-index {
     display: flex; flex-direction: column; gap: 22px; align-items: flex-start;
@@ -38,6 +38,7 @@
 .post-opening > p:first-child { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.5; letter-spacing: -.01em; }
 .post-ending { padding-top: 28px; border-top: 1px solid #b9c7b8; }
 .post-tags { h2 { margin-bottom: 12px; font-size: 18px; font-weight: 600; letter-spacing: 0; } a { background: #dbe6cd; color: var(--forest); } }
+.end-curve { --end: var(--forest); }
 .other-posts {
     background: var(--forest); color: var(--pale);
     .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 56px; padding-block: 48px 64px; }

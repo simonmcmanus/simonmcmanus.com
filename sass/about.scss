@@ -44,7 +44,7 @@
     input { flex: 1 1 260px; min-width: 0; min-height: 54px; padding: 0 22px; border: 2.5px solid #3a1d10; border-radius: 27px; background: #fff; color: inherit; font-size: 19px; &::placeholder { color: #7a5a48; opacity: 1; } }
     .button { --button: #a8443f; min-height: 54px; }
 }
-.typing { position: absolute; inset: 0; display: flex; gap: 6px; align-items: center; justify-content: center; opacity: 0; b { width: 9px; height: 9px; border-radius: 50%; background: #3a1d10; } }
+.typing { pointer-events: none; position: absolute; inset: 0; display: flex; gap: 6px; align-items: center; justify-content: center; opacity: 0; b { width: 9px; height: 9px; border-radius: 50%; background: #3a1d10; } }
 .is-live {
     .question :is(dt .bubble, dd) { opacity: 0; transform: translateY(16px) scale(.7); transition: opacity .25s, transform .55s cubic-bezier(.2, 1.7, .4, 1); }
     .question dd { transition-delay: .35s; }
@@ -65,6 +65,6 @@
     .page-about .hero-inner { grid-template-columns: minmax(0, 1fr); }
     .portrait-with-rays { width: min(74%, 280px); }
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .contact .band-art { top: 8px; }
+    .contact { p { padding-right: 104px; } p:has(.email) { padding-right: 0; } .band-art { top: 0; } }
     .question dt .bubble { font-size: 19px; }
 }

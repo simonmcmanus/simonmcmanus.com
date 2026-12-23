@@ -1,6 +1,6 @@
 // Opens a whole sketch note over the page, tips the cards towards the pointer and, on the
 // Notes page, turns the links to each event into filters.
-import { calm, make } from './site.js';
+import { calm, keep, kept, make, returnToPlace } from './site.js';
 
 const dialog = make(`<dialog class="note-dialog" aria-labelledby="note-dialog-title">
     <header><div><h2 id="note-dialog-title"></h2><p></p></div><button type="button" class="button">Close</button></header>
@@ -17,11 +17,13 @@ function open(link) {
     dialog.querySelector('h2').textContent = title;
     dialog.querySelector('p').textContent = by;
     dialog.querySelector('.read-words').href = link.href;
+    picture.removeAttribute('src'); // or the last note would show until this one arrives
     picture.alt = `Sketch note: ${title}`;
     const [width, height] = (size || '').split(',');
     picture.style.aspectRatio = width ? `${width} / ${height}` : '';
     picture.src = full;
     dialog.showModal();
+    history.pushState({ ...history.state, note: true }, ''); // so that Back closes the note
     body.scrollTop = 0;
     if (!box) return;
     // Start on the extract, then pull back to show the note around it.
@@ -40,11 +42,19 @@ function open(link) {
 
 document.addEventListener('click', (event) => {
     const link = event.target.closest('a[data-full]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+    if (!link || !dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
     event.preventDefault();
     open(link);
 });
 dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('header button')) dialog.close(); });
+
+dialog.addEventListener('close', () => { if (history.state?.note) history.back(); });
+addEventListener('popstate', () => { if (dialog.open && !history.state?.note) dialog.close(); });
+dialog.querySelector('.read-words').addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    location.replace(event.currentTarget.href); // the note's page takes the place of the open note
+});
 
 let tipped = null;
 document.addEventListener('pointermove', (event) => {
@@ -71,10 +81,13 @@ if (filters) {
         return item;
     };
     list.replaceChildren(button('All', ''), ...[...list.querySelectorAll('a')].map((link) => button(link.textContent, link.hash.slice(1))));
-    filters.setAttribute('role', 'group');
-    filters.setAttribute('aria-label', 'Show notes from');
+    const group = make('<div role="group" aria-label="Show notes from"></div>');
+    group.className = filters.className;
+    group.append(...filters.childNodes);
+    filters.replaceWith(group);
 
     const show = (key) => {
+        keep({ event: key });
         list.querySelectorAll('button').forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.event === key)));
         const shown = bands.filter((band) => { band.hidden = Boolean(key) && band.id !== key; return !band.hidden; });
         // Each curve is filled with the band that comes next, so filtering never leaves a seam.
@@ -83,6 +96,7 @@ if (filters) {
         document.dispatchEvent(new Event('timeline'));
     };
     list.addEventListener('click', (event) => { const pressed = event.target.closest('button'); if (pressed) show(pressed.dataset.event); });
-    show('');
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    show(kept.event || '');
+    if (kept.event) returnToPlace();
+    else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

@@ -88,7 +88,7 @@
  {
   "url": "https://www.sitepoint.com/five-techniques-lazy-load-images-website-performance/",
   "title": "Five Techniques to Lazy Load Images for Website Performance",
-  "summary": "With images making up a whopping 65% of all web content, page load time on websites can easily become an issue. Even when properly optimized, images can weigh quite a bit."
+  "summary": "With images making up a whopping 65% of all web content, page load time on websites can easily become an issue. Even when properly optimised, images can weigh quite a bit."
  },
  {
   "url": "https://www.linode.com/docs/tools-reference/tools/introduction-to-rsync",
@@ -127,7 +127,7 @@
  {
   "url": "https://blog.intercom.com/first-rule-prioritization-no-snacking/",
   "title": "The first rule of prioritization: No snacking",
-  "summary": "The high-effort, high-impact work reflects the strategy you’re deliberately deploying. Everyone’s favorite quadrant is the low-effort, high-impact stuff."
+  "summary": "The high-effort, high-impact work reflects the strategy you’re deliberately deploying. Everyone’s favourite quadrant is the low-effort, high-impact stuff."
  },
  {
   "url": "https://martinfowler.com/bliki/PageObject.html",
@@ -169,7 +169,8 @@
  },
  {
   "url": "https://uxdesign.cc/design-better-data-tables-4ecc99d23356",
-  "title": "Design Better Data Tables"
+  "title": "Design Better Data Tables",
+  "summary": "Data is useless without the ability to visualise and act on it. The success of future industries will couple advanced data collection with a better user experience, and the data table comprises much of this user experience."
  },
  {
   "url": "https://developers.google.com/speed/docs/insights/OptimizeCSSDelivery",
@@ -329,7 +330,7 @@
  },
  {
   "url": "http://peter.sh/experiments/chromium-command-line-switches/",
-  "summary": "There are lots of command lines which can be used with the Google Chrome browser. Some change behavior of features, others are for debugging or experimenting."
+  "summary": "There are lots of command lines which can be used with the Google Chrome browser. Some change behaviour of features, others are for debugging or experimenting."
  },
  {
   "url": "https://madebymany.com/stories/front-end-london-without-the-booze?utm_content=buffer90aad&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer",
@@ -622,7 +623,7 @@
  },
  {
   "url": "https://github.com/nightwatchjs/nightwatch-docs/blob/master/guide/running-tests/run-parallel.md",
-  "summary": "Starting with v0.5 Nightwatch supports the tests to be run in parallel. This works by specifying multiple environments in the command line, separated by comma. E.g."
+  "summary": "Starting with v0.5 Nightwatch supports the tests to be run in parallel. This works by specifying multiple environments in the command line, separated by comma."
  },
  {
   "url": "https://blog.blueberry.io/how-we-made-automatic-nightwatch-js-tests-more-stable-and-faster-413d54ee9f4c",
@@ -659,7 +660,7 @@
  },
  {
   "url": "https://ponyfoo.com/articles/tc39-ecmascript-proposals-future-of-javascript",
-  "summary": "TC39 means Technical Committee number 39. It’s part of ECMA, the institution which standardizes the JavaScript language under the “ECMAScript” specification."
+  "summary": "TC39 means Technical Committee number 39. It’s part of ECMA, the institution which standardises the JavaScript language under the “ECMAScript” specification."
  },
  {
   "url": "https://www.extreg.com/blog/2017/07/e2e-testing-headless-chrome-nightwatch/",
@@ -694,11 +695,11 @@
  },
  {
   "url": "https://go.cloudbees.com/docs/cloudbees-documentation/use/reference/pipeline/",
-  "summary": "Ar interval at which Jenkins should check for new source changes. If new changes exist, the Pipeline will be re-triggered. For e."
+  "summary": "Reference for the options you can set in a Jenkins Pipeline."
  },
  {
   "url": "https://dzone.com/refcardz/declarative-pipeline-with-jenkins",
-  "summary": "To fully recognize the benefits of Jenkins Pipeline, this Refcard will help you build a Jenkins Declarative Pipeline and manage it with Blue Ocean."
+  "summary": "To fully recognise the benefits of Jenkins Pipeline, this Refcard will help you build a Jenkins Declarative Pipeline and manage it with Blue Ocean."
  },
  {
   "url": "https://rsms.me/interface/",
@@ -799,7 +800,7 @@
  {
   "url": "https://docs.google.com/spreadsheets/d/15bimOfA5EYpvfC3UbU8MUV-qUjhSKdcrukHisQqNzhU/edit#gid=0",
   "title": "Product management learning list - for government, open to all",
-  "summary": "Product management learning list - for government, open to all."
+  "summary": ""
  },
  {
   "url": "http://georgemauer.net/2017/10/07/csv-injection.html",
@@ -877,7 +878,8 @@
  },
  {
   "url": "http://www.colorhexa.com/",
-  "title": "Color Hex"
+  "title": "Color Hex",
+  "summary": "ColorHexa.com is a free colour tool providing information about any colour and generating matching colour palettes for your designs (such as complementary, analogous, triadic, tetradic or monochromatic colour schemes)."
  },
  {
   "url": "https://www.ianvisits.co.uk/blog/2017/11/27/londons-alleys-blue-ball-yard-sw1/",
@@ -920,7 +922,7 @@
  {
   "url": "https://development.robinwinslow.uk/2013/11/22/expressive-coding/",
   "title": "Writing expressive code",
-  "summary": "As any coder gains experience, they inevitebly learn more and more ways to solve the same problem. The very first consideration is simplicity."
+  "summary": "As any coder gains experience, they inevitably learn more and more ways to solve the same problem. The very first consideration is simplicity."
  },
  {
   "url": "http://www.thisismoney.co.uk/money/holidays/article-2473611/How-bag-cheap-ski-holiday.html",
@@ -938,7 +940,7 @@
  },
  {
   "url": "https://github.com/nightwatchjs/nightwatch-docs/blob/master/guide/running-tests/runner-options.md",
-  "summary": "The test runner supports a number of run-time options to be passed to. To view all, run the following."
+  "summary": "Starting with v0.5 Nightwatch supports the tests to be run in parallel. This works by specifying multiple environments in the command line, separated by comma."
  },
  {
   "url": "https://www.sitepoint.com/css3-animation-javascript-event-handlers/",
@@ -1043,12 +1045,12 @@
  {
   "url": "https://help.hotjar.com/hc/en-us/articles/115011822728-Troubleshooting-FAQs-for-Recordings",
   "title": "Troubleshooting FAQs for Recordings",
-  "summary": "Troubleshooting FAQs for Recordings."
+  "summary": ""
  },
  {
   "url": "https://reactjs.org/docs/typechecking-with-proptypes.html",
   "title": "Typechecking With PropTypes",
-  "summary": "Typechecking With PropTypes."
+  "summary": ""
  },
  {
   "url": "https://www.npmjs.com/package/prop-types",
@@ -1076,7 +1078,7 @@
  {
   "url": "https://www.contentful.com/developers/docs/concepts/domain-model/",
   "title": "Domain model",
-  "summary": "At its core, a domain model creates a web of interconnected objects. Each object, or entity, within this model is representational and incorporates both behavior and data."
+  "summary": "At its core, a domain model creates a web of interconnected objects. Each object, or entity, within this model is representational and incorporates both behaviour and data."
  },
  {
   "url": "https://www.contentful.com/developers/docs/tutorials/general/scripting-migrations/",
@@ -1091,11 +1093,11 @@
  {
   "url": "https://d3-wiki.readthedocs.io/zh_CN/master/Zoom-Behavior/",
   "title": "Zoom Behavior",
-  "summary": "This behavior automatically creates event listeners to handle zooming and panning gestures on a container element. Both mouse and touch events are supported."
+  "summary": "This behaviour automatically creates event listeners to handle zooming and panning gestures on a container element. Both mouse and touch events are supported."
  },
  {
   "url": "https://github.com/d3/d3-scale#linear-scales",
-  "summary": "Scales are a convenient abstraction for a fundamental task in visualization: mapping a dimension of abstract data to a visual representation."
+  "summary": "Scales are a convenient abstraction for a fundamental task in visualisation: mapping a dimension of abstract data to a visual representation."
  },
  {
   "url": "https://www.troyhunt.com/beyond-passwords-2fa-u2f-and-google-advanced-protection/",
@@ -1147,7 +1149,8 @@
  },
  {
   "url": "https://ejj.io/blog/cloudflare-all-the-way-down",
-  "summary": "“I rewrite my personal website every few years. It’s a chance to learn the hot new technology of the time period, and to revamp the design with one I like more.”"
+  "summary": "“I rewrite my personal website every few years. It’s a chance to learn the hot new technology of the time period, and to revamp the design with one I like more.”",
+  "title": "Cloudflare all the way down"
  },
  {
   "url": "https://stackoverflow.com/questions/8393227/remove-margin-in-chrome-browser-action-popup",
@@ -1164,7 +1167,7 @@
  },
  {
   "url": "https://begin.com/",
-  "summary": "Serverless in seconds. Create AWS serverless apps, APIs, and sites with databases, sessions, and full CI/CD.In ten seconds."
+  "summary": "Serverless in seconds. Create AWS serverless apps, APIs, and sites with databases, sessions, and full CI/CD. In ten seconds."
  },
  {
   "url": "https://mixkit.co/",
@@ -1221,12 +1224,12 @@
  {
   "url": "https://webplatform.news/issues/2019-02-13#the-css-transitioncancel-event-is-coming-to-chrome-and-safari",
   "title": "The CSS transitioncancel event is coming to Chrome and Safari",
-  "summary": "The CSS transitioncancel event is coming to Chrome and Safari."
+  "summary": ""
  },
  {
   "url": "https://www.theguardian.com/world/2019/feb/13/first-photograph-of-rare-african-black-leopard-captured-in-more-than-a-century",
   "title": "Rare African black leopard captured by camera trap's extraordinary photos",
-  "summary": "Rare African black leopard captured by camera trap’s extraordinary photos."
+  "summary": ""
  },
  {
   "url": "https://github.com/Floby/node-url-assembler",
@@ -1288,7 +1291,7 @@
  {
   "url": "https://css-tricks.com/did-you-know-that-css-custom-properties-can-handle-images-too/",
   "title": "Did you know that CSS Custom Properties can handle images too?",
-  "summary": "So you might be aware of CSS Custom Properties that let you set a variable, such as a theme color, and then apply it to multiple classes like this."
+  "summary": "So you might be aware of CSS Custom Properties that let you set a variable, such as a theme colour, and then apply it to multiple classes like this."
  },
  {
   "url": "https://www.youtube.com/watch?v=-RaT2sHL4aw&feature=youtu.be",
@@ -1307,7 +1310,7 @@
  {
   "url": "https://docs.gitlab.com/ee/user/project/merge_requests/work_in_progress_merge_requests.html",
   "title": "\"Work In Progress\" Merge Requests",
-  "summary": "\"Work In Progress\" Merge Requests."
+  "summary": ""
  },
  {
   "url": "https://icons8.com/articles/mobile-ui-design-trends/",
@@ -1341,7 +1344,8 @@
  },
  {
   "url": "https://myaccount.google.com/purchases",
-  "summary": "Only you can see your purchases. Google protects your privacy and security. Find out more."
+  "summary": "Only you can see your purchases. Google protects your privacy and security. Find out more.",
+  "title": "Google account purchases"
  },
  {
   "url": "https://webalys.com/nova/",
@@ -1358,7 +1362,7 @@
  },
  {
   "url": "https://jspaint.app/#local:c778e5ba91f42",
-  "title": "untitled"
+  "title": "A drawing in JS Paint"
  },
  {
   "url": "https://gomakethings.com/we-are-actively-destroying-the-web/",
@@ -1372,7 +1376,7 @@
  },
  {
   "url": "https://blog.chromium.org/2019/03/chrome-lite-pages-for-faster-leaner.html",
-  "summary": "Chrome on Android’s Data Saver feature helps by automatically optimizing web pages to make them load faster."
+  "summary": "Chrome on Android’s Data Saver feature helps by automatically optimising web pages to make them load faster."
  },
  {
   "url": "http://talesuntoldmedia.com/5-podcast-interview-tips/",
@@ -1431,7 +1435,7 @@
  {
   "url": "https://www.ebay.co.uk/i/163478157252?chn=ps",
   "title": "Genuine Beko Dishwasher Top Spray Arm Water Nozzle Holder",
-  "summary": "Genuine Beko Dishwasher Top Spray Arm Water Nozzle Holder."
+  "summary": ""
  },
  {
   "url": "https://www3.camden.gov.uk/westendproject/",
@@ -1637,7 +1641,7 @@
  {
   "url": "https://dev.to/thepassle/web-components-from-zero-to-hero-part-two-38p4",
   "title": "Web Components: from zero to hero, part two",
-  "summary": "Web components: from zero to hero, part two."
+  "summary": ""
  },
  {
   "url": "https://www.shopify.com/blog/13-cognitive-biases-ecommerce",
@@ -1667,7 +1671,8 @@
  },
  {
   "url": "https://nuxtjs.org/api/configuration-router/",
-  "title": "API: The router Property"
+  "title": "API: The router Property",
+  "summary": "The router property lets you customise Nuxt.js router (vue-router)."
  },
  {
   "url": "https://vuejs.org/v2/guide/routing.html",
@@ -1765,7 +1770,7 @@
  },
  {
   "url": "https://www.sustainablewebmanifesto.com/",
-  "summary": "“If the Internet was a country, it would be the 6th largest polluter” 1."
+  "summary": "“If the Internet was a country, it would be the 6th largest polluter.”"
  },
  {
   "url": "https://www.amazon.jobs/en",
@@ -1797,7 +1802,7 @@
  {
   "url": "https://www.youtube.com/watch?v=0xgiSl-KibQ",
   "title": "Lacrimosa (Requiem de W.A. Mozart) - Ensemble Sottovoce",
-  "summary": "Lacrimosa (Requiem de W.A. Mozart) - Ensemble Sottovoce."
+  "summary": ""
  },
  {
   "url": "https://www.ordnancesurvey.co.uk/business-and-government/partners/index.html",
@@ -1855,7 +1860,7 @@
  {
   "url": "https://rangle.io/blog/five-things-to-consider-before-choosing-micro-frontends/",
   "title": "Five Things to Consider Before Choosing Micro Frontends",
-  "summary": "D performance optimization, implementing Server Side Rendering (SSR) with Progressive Enhancement for your frontend application is generally recommended, especially when improving SEO is a goal. You c."
+  "summary": "Five things to weigh up before choosing micro frontends."
  },
  {
   "url": "https://www.upwork.com/blog/2017/05/modernizing-upwork-micro-frontends/?source=post_page---------------------------",
@@ -2009,7 +2014,7 @@
  },
  {
   "url": "https://github.com/fluent/fluentd-docker-image",
-  "summary": "You can build a customized image based on Fluentd’s onbuild image. Customized image can include plugins and fluent.conf file."
+  "summary": "You can build a customised image based on Fluentd’s onbuild image. Customised image can include plugins and fluent.conf file."
  },
  {
   "url": "https://docs.microsoft.com/en-us/azure/azure-monitor/log-query/log-query-overview",
@@ -2018,7 +2023,8 @@
  },
  {
   "url": "https://docs.newrelic.com/docs/insights/use-insights-ui/manage-dashboards/create-edit-insights-dashboards",
-  "title": "Create and edit Insights dashboards"
+  "title": "Create and edit Insights dashboards",
+  "summary": "Use New Relic Insights to quickly and easily build and view customised dashboards to visualise data about your software and what that data says about your business."
  },
  {
   "url": "http://html5doctor.com/html-5-reset-stylesheet/",
@@ -2036,7 +2042,7 @@
  {
   "url": "https://docs.microsoft.com/en-us/azure/devops/marketplace/install-extension?view=azure-devops#install-extension",
   "title": "Install extensions",
-  "summary": "Add new features and capabilities to your organization by installing extensions. In this quickstart, learn how to do the following tasks."
+  "summary": "Add new features and capabilities to your organisation by installing extensions. In this quickstart, learn how to do the following tasks."
  },
  {
   "url": "https://marketplace.visualstudio.com/items?itemName=michaelsogos.VSTS-release-note-generator",
@@ -2165,7 +2171,7 @@
  {
   "url": "https://vuex.vuejs.org/guide/structure.html",
   "title": "Application Structure",
-  "summary": "Vuex doesn’t really restrict how you structure your code. Rather, it enforces a set of high-level principles:Application-level state is centralized in the store."
+  "summary": "Vuex doesn’t really restrict how you structure your code. Rather, it enforces a set of high-level principles."
  },
  {
   "url": "https://github.com/tc39/proposal-optional-chaining",
@@ -2289,7 +2295,7 @@
  {
   "url": "https://docs.lando.dev/basics/#what-is-it-good-for",
   "title": "Intro to Lando, Why Should I Use It?",
-  "summary": "Lando is for developers who want to:Quickly specify and painlessly spin up the services and tooling needed to develop all their projects."
+  "summary": "Lando is for developers who want to quickly specify and painlessly spin up the services and tooling needed to develop all their projects."
  },
  {
   "url": "https://dwmkerr.com/the-death-of-microservice-madness-in-2018/",
@@ -2379,7 +2385,7 @@
  {
   "url": "https://www.gov.uk/guidance/claim-for-wage-costs-through-the-coronavirus-job-retention-scheme",
   "title": "Claim for your employee’s wages through the Coronavirus Job Retention Scheme",
-  "summary": "Claim for your employee’s wages through the Coronavirus Job Retention Scheme."
+  "summary": ""
  },
  {
   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/popstate_event",
@@ -2432,7 +2438,7 @@
  {
   "url": "https://ericwbailey.design/writing/how-to-not-make-a-resume-in-react.html",
   "title": "How to not make a résumé in React",
-  "summary": "How to not make a résumé in React."
+  "summary": ""
  },
  {
   "url": "https://css-tricks.com/snippets/jquery/find-all-internal-links/",
@@ -2504,7 +2510,7 @@
  },
  {
   "url": "https://hacks.mozilla.org/2018/03/es-modules-a-cartoon-deep-dive/",
-  "summary": "ES modules bring an official, standardized module system to JavaScript. It took a while to get here, though — nearly 10 years of standardization work."
+  "summary": "ES modules bring an official, standardised module system to JavaScript. It took a while to get here, though — nearly 10 years of standardisation work."
  },
  {
   "url": "https://jdan.github.io/98.css/",
@@ -2552,12 +2558,12 @@
  {
   "url": "https://www.vidaxl.co.uk/e/8711465120241/ubbink-brisbane-60-stainless-steel-waterfall-blade-for-garden-pond",
   "title": "Ubbink Brisbane 60 Stainless Steel Waterfall Blade for Garden Pond",
-  "summary": "Ubbink Brisbane 60 Stainless Steel Waterfall Blade for Garden Pond."
+  "summary": ""
  },
  {
   "url": "https://www.npmjs.com/package/prisma",
   "title": "prisma",
-  "summary": "Prisma replaces traditional ORMs and simplifies database workflows:Access: Type-safe database access with the auto-generated Prisma client (in JavaScript, TypeScript, Go)Migrate: Declarative data modelling and migrations (optional)Manage: Visual data management with Prisma AdminIt is used to build GraphQL, REST, gRPC APIs and more."
+  "summary": "Prisma replaces traditional ORMs and simplifies database workflows. It is used to build GraphQL, REST, gRPC APIs and more."
  },
  {
   "url": "https://www.apollographql.com/docs/apollo-server/performance/apq/",
@@ -2684,7 +2690,8 @@
  },
  {
   "url": "https://docs.fastly.com/en/guides/image-optimization-api",
-  "title": "Fastly Image Optimizer API"
+  "title": "Fastly Image Optimizer API",
+  "summary": "The Fastly Image Optimizer is a real-time image manipulation and optimisation service that drastically speeds up image delivery by serving pixel perfect, bandwidth efficient images to internet users, whatever device they are using."
  },
  {
   "url": "https://stackoverflow.com/questions/49404870/how-to-set-auth-for-a-scoped-registry-in-npmrc",
@@ -2698,7 +2705,7 @@
  {
   "url": "https://itnext.io/communicating-with-spawned-and-invoked-xstate-actors-in-react-999cca56506b",
   "title": "Communicating with spawned and invoked xstate actors in React",
-  "summary": "Communicating with spawned and invoked xstate actors in React."
+  "summary": ""
  },
  {
   "url": "https://codesandbox.io/s/xstate-todomvc-dnd73?file=/todosMachine.js",
@@ -2712,7 +2719,7 @@
  {
   "url": "https://blog.logrocket.com/user-authentication-firebase-react-apps/",
   "title": "Handling user authentication with Firebase in your React apps",
-  "summary": "Handling user authentication with Firebase in your React apps."
+  "summary": ""
  },
  {
   "url": "https://theburningmonk.com/2020/08/choreography-vs-orchestration-in-the-land-of-serverless/",
@@ -2759,12 +2766,13 @@
  },
  {
   "url": "https://developer.apple.com/documentation/storekit/in-app_purchase/subscriptions_and_offers/handling_subscriptions_billing",
-  "title": "Handling Subscriptions Billing"
+  "title": "Handling Subscriptions Billing",
+  "summary": "This sample code is a simple server written using JavaScript and Node.js. It demonstrates how to generate a signature for subscription offers."
  },
  {
   "url": "https://developer.apple.com/documentation/storekit/in-app_purchase/subscriptions_and_offers/generating_a_subscription_offer_signature_on_the_server",
   "title": "Generating a Subscription Offer Signature on the Server",
-  "summary": "This sample code is a simple server written using JavaScript and Node.js. It demonstrates how to generate a signature for subscription offers. The sample demonstrates:Receiving a request."
+  "summary": "This sample code is a simple server written using JavaScript and Node.js. It demonstrates how to generate a signature for subscription offers."
  },
  {
   "url": "https://medium.com/@rossbulat/validating-ios-subscription-receipts-in-react-native-node-js-70775d0fb3a",
@@ -2877,7 +2885,7 @@
  },
  {
   "url": "http://www.image-net.org/",
-  "summary": "ImageNet is an image database organized according to the WordNet hierarchy (currently only the nouns), in which each node of the hierarchy is depicted by hundreds and thousands of images."
+  "summary": "ImageNet is an image database organised according to the WordNet hierarchy (currently only the nouns), in which each node of the hierarchy is depicted by hundreds and thousands of images."
  },
  {
   "url": "https://codelabs.developers.google.com/codelabs/tensorflowjs-teachablemachine-codelab/index.html#0",
@@ -3153,7 +3161,7 @@
  },
  {
   "url": "https://github.com/ddanielbee/figma-fsm",
-  "summary": "Convert Figma Prototype files to Xstate compatible Finite State Machine objects. It uses the Figma REST api to retrieve a file and transforms it into a Finite State Machine that can be visualized here."
+  "summary": "Convert Figma Prototype files to Xstate compatible Finite State Machine objects. It uses the Figma REST api to retrieve a file and transforms it into a Finite State Machine that can be visualised here."
  },
  {
   "url": "https://brikerr.github.io/figma-react-experiments/",
@@ -3231,7 +3239,7 @@
  },
  {
   "url": "https://scottjehl.com/lfwp/",
-  "summary": "An online lecture course by Scott Jehl Learn to analyze site performance, fix issues, monitor for regressions, and deliver fast, responsive designs from the start."
+  "summary": "An online lecture course by Scott Jehl. Learn to analyse site performance, fix issues, monitor for regressions, and deliver fast, responsive designs from the start."
  },
  {
   "url": "https://www.publichealth.hscni.net/publications/birth-five",
@@ -3356,17 +3364,17 @@
  {
   "url": "https://blog.getambassador.io/the-rise-of-cloud-native-engineering-organizations-1a244581bda5",
   "title": "SRE vs Platform Engineering. DevOps, GitOps, and the Rise of…",
-  "summary": "Over the past decade, engineering and technology organizations have converged on a common set of best practices for building and deploying cloud-native applications."
+  "summary": "Over the past decade, engineering and technology organisations have converged on a common set of best practices for building and deploying cloud-native applications."
  },
  {
   "url": "https://www.youtube.com/watch?v=KGbw2c40q9Q",
   "title": "Keynote: Creating a Holistic Developer Experience - Jasmine James, Engineering Manager, Twitter",
-  "summary": "Keynote: Creating a Holistic Developer Experience - Jasmine James, Engineering Manager, Twitter."
+  "summary": ""
  },
  {
   "url": "https://softwareengineeringdaily.com/2020/02/13/setting-the-stage-for-platform-engineering/",
   "title": "The Rise of Platform Engineering",
-  "summary": "The rise of microservices, container orchestration, and the like have introduced novel engineering challenges. Platform engineering teams have formed at a number of organizations to shoulder these responsibilities."
+  "summary": "The rise of microservices, container orchestration, and the like have introduced novel engineering challenges. Platform engineering teams have formed at a number of organisations to shoulder these responsibilities."
  },
  {
   "url": "https://humanitec.com/blog/top-10-fallacies-in-platform-engineering",
@@ -3397,7 +3405,7 @@
  {
   "url": "https://docs.google.com/spreadsheets/d/1ZSVAsyxOcpzX0LYhukfVfnhkMO1tcndWt6DRqDpU8vs/edit#gid=0",
   "title": "Learning SEO with Free Resources",
-  "summary": "Learning SEO with Free Resources."
+  "summary": ""
  },
  {
   "url": "https://medium.com/@nick_eubanks/tf-idf-and-how-it-works-with-seo-79b76d9db5c0",
@@ -3441,7 +3449,7 @@
  {
   "url": "https://cacoo.com/blog/user-path-analysis-tips-and-tricks-to-take-you-to-the-next-level/",
   "title": "User path analysis: tips and tricks to take you to the next level",
-  "summary": "User path analysis: tips and tricks to take you to the next level."
+  "summary": ""
  },
  {
   "url": "https://sitebulb.com/",
@@ -3504,7 +3512,7 @@
  {
   "url": "https://spotify.design/article/from-gut-to-plan-the-thoughtful-execution-framework",
   "title": "From Gut to Plan: The Thoughtful Execution Framework",
-  "summary": "From Gut to Plan: The Thoughtful Execution Framework."
+  "summary": ""
  },
  {
   "url": "https://web.dev/stick-to-compositor-only-properties-and-manage-layer-count/",
@@ -3827,7 +3835,8 @@
  },
  {
   "url": "https://netflixtechblog.com/reimagining-experimentation-analysis-at-netflix-71356393af21",
-  "title": "Reimagining Experimentation Analysis at Netflix"
+  "title": "Reimagining Experimentation Analysis at Netflix",
+  "summary": "Another day, another custom script to analyse an A/B test. Maybe you’ve done this before and have an old script lying around. If it’s new, it’s probably going to take some time to set up, right? Not at Netflix."
  },
  {
   "url": "https://spotify.design/article/designing-for-the-world-an-introduction-to-localization",
@@ -3952,11 +3961,11 @@
  },
  {
   "url": "https://utilitybend.com/blog/animations-and-transitions-from-and-to-display-none-with-at-starting-style",
-  "title": "https://utilitybend.com/blog/animations-and-transitions-from-and-to-display-none-with-at-starting-st"
+  "title": "Animations and transitions from and to display: none with @starting-style"
  },
  {
   "url": "https://wiki.csswg.org/ideas/mistakes",
-  "title": "https://wiki.csswg.org/ideas/mistakes"
+  "title": "Mistakes in the design of CSS"
  },
  {
   "url": "https://uxplanet.org/alternatives-to-using-pure-black-000000-for-text-and-backgrounds-54ef0e733cdb",
@@ -4190,12 +4199,12 @@
  },
  {
   "url": "https://www.anthropic.com/engineering/building-effective-agents",
-  "title": "https://www.anthropic.com/engineering/building-effective-agents",
+  "title": "Building effective agents",
   "summary": "Erik Schluntz and Barry Zhang argue for simple patterns you can combine over complex frameworks when building AI agents."
  },
  {
   "url": "https://www.staplesroad.essex.sch.uk/",
-  "title": "https://www.staplesroad.essex.sch.uk/",
+  "title": "Staples Road Primary School",
   "summary": "A primary school in Essex, with news and information for parents."
  },
  {
@@ -4308,5 +4317,41 @@
   "url": "https://douglas-gresham.medium.com/how-staff-engineers-frustrate-their-managers-e6fdb108c1da",
   "title": "How Staff+ Engineers Frustrate Their Managers",
   "summary": "How staff engineers can frustrate their managers without meaning to, and why the way they communicate matters."
+ },
+ {
+  "url": "https://www.infoq.com/presentations/quality-views-technical-debt/",
+  "summary": "Colin Breck discusses how quality views may help improve communication in support of tackling technical debt in an organisation."
+ },
+ {
+  "url": "https://www.deepcrawl.com/",
+  "summary": "Deepcrawl’s technical SEO platform helps you detect opportunities for growth and protects your site from revenue-sapping code errors — so that you can realise your website’s true search potential."
+ },
+ {
+  "url": "https://www.oncrawl.com/",
+  "summary": "Enterprise SEO platform powered by the industry-leading SEO Crawler and Log Analyser. Combine the power of technical SEO, machine learning and data science for increased revenues from search engines."
+ },
+ {
+  "url": "https://strapi.io/",
+  "summary": "Strapi is the leading open-source headless CMS. It’s 100% Javascript, fully customisable and developer-first."
+ },
+ {
+  "url": "https://ted.europa.eu/TED/main/HomePage.do",
+  "summary": "TED (Tenders Electronic Daily) is the online version of the ‘Supplement to the Official Journal’ of the EU, dedicated to European public procurement."
+ },
+ {
+  "url": "https://www.notion.so/?utm_source=google&utm_campaign=brand_alpha&utm_content=row&utm_term=notion%20app&gclid=Cj0KCQjw3JXtBRC8ARIsAEBHg4kHSuFlz-2LQ-b80eyUDTz1uCme_3lyy5hl1cFcag6a5gFnroCiR3UaAuYZEALw_wcB",
+  "summary": "Write, plan, collaborate, and get organised. Notion is all you need — in one tool."
+ },
+ {
+  "url": "http://khroma.co/train/",
+  "summary": "These colours will be used to train a colour generator algorithm personalised to you. For best results, choose a wide variety of hues, values, and saturations. Happy picking!"
+ },
+ {
+  "url": "https://devdocs.io/",
+  "summary": "DevDocs combines multiple API documentations in a fast, organised, and searchable interface."
+ },
+ {
+  "url": "https://isellsoap.github.io/specificity-visualizer/",
+  "summary": "A visual way to analyse the specificity of selectors in CSS."
  }
 ]

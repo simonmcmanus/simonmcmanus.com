@@ -34,7 +34,7 @@ function bandsFor(groups, data, { after, subject, shown = Infinity }) {
                 '.band-note': { innerText: `${tally(group.items)}.${linksNote && !subject ? ` ${linksNote}` : ''}` },
                 '.band-art': { 'data-icon': art, 'data-motion': motion, selectors: { img: { src: doodle(art) } } },
                 '.entry': savedMonths(group.items.slice(0, shown), subject),
-                '.more-links': rest > 0 ? { selectors: { a: { href: `/links/${group.year}/`, innerText: `Show the other ${rest} from ${group.year}` } } } : false,
+                '.more-links': rest > 0 ? { selectors: { a: { href: `/links/${group.year}/`, innerText: `All ${count(group.items.length, 'link')} from ${group.year}` } } } : false,
                 '.wave': wave(i, styles[i + 1] ? styles[i + 1].theme : after),
             },
         }
@@ -110,9 +110,14 @@ function subject(data) {
     }
 }
 
+const bySimon = (items) => {
+    const kinds = new Set(items.map((item) => item.type))
+    return kinds.size > 1 ? 'written and saved by' : kinds.has('post') ? 'written by' : 'saved by'
+}
+
 const subjectHead = ({ subject: { tag, items, indexed } }) => ({
     title: `${nameOf(tag)}: ${tally(items)}`,
-    description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, saved and written by Simon McManus, newest first.`,
+    description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus, newest first.`,
     hidden: !indexed,
 })
 

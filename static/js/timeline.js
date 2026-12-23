@@ -15,7 +15,7 @@ const NARROW = 820;
 const line = document.querySelector('.line');
 const dots = line.querySelector('.line-dots');
 const done = make('<div class="line-done"></div>');
-const front = make(`<div class="line is-front" aria-hidden="true"><div class="sun"><b class="sun-glow"></b><span class="sun-face">
+const front = make(`<div class="line is-front" style="top: 0" aria-hidden="true"><div class="sun"><b class="sun-glow"></b><span class="sun-face">
     <img class="sun-picture" alt="" src="/icons/doodles/sun.webp" width="76" height="76"><img class="moon-picture" alt="" src="/icons/doodles/moon.webp" width="76" height="76"></span></div></div>`);
 const sun = front.querySelector('.sun');
 const glow = front.querySelector('.sun-glow');
@@ -61,7 +61,8 @@ function playIcon(entry) {
     ));
 }
 
-const playArt = (art) => trick(art.querySelector('img'), art.dataset.icon, 1500);
+// The drawings beside each year are big, so they use the smaller moves.
+const playArt = (art) => trick(art.querySelector('img'), TRICKS[`${art.dataset.icon}Big`] ? `${art.dataset.icon}Big` : art.dataset.icon, 1500);
 
 function meet(entry) {
     playIcon(entry);
@@ -74,6 +75,7 @@ document.addEventListener('pointerover', (event) => {
     const icon = event.target.closest('.entry-icon, [data-icon]');
     if (icon && icon !== pointedAt && !calm()) {
         if (icon.matches('.entry-icon')) playIcon(icon.closest('.entry'));
+        else if (icon.matches('.band-art')) playArt(icon);
         else trick(icon.matches('img') ? icon : icon.querySelector('img'), icon.dataset.icon, 1500);
     }
     pointedAt = icon;
@@ -250,7 +252,8 @@ function start() {
     if (!front.isConnected) { line.append(done); line.after(front); }
     bands.filter((band) => band.dataset.scenery && !band.querySelector('.scenery')).forEach((band) => nearby.observe(band));
     measure();
-    root.classList.add('is-live');
+    root.classList.add('is-live', 'is-starting');
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-starting')));
     kick();
 }
 

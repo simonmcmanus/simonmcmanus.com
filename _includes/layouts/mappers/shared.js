@@ -1,6 +1,6 @@
 // Selectors for the pieces that more than one page uses.
 const { LEFT, RIGHT, WIDE_FRAMES, TALL_FRAMES } = require('./drawings')
-const { isMe, labelOf, byMonth } = require('../../../lib/catalogue')
+const { hasPage, isMe, labelOf, byMonth } = require('../../../lib/catalogue')
 
 const turn = (list, i) => list[i % list.length]
 const doodle = (name) => `/icons/doodles/${name}.webp`
@@ -63,7 +63,7 @@ const noteTile = (note, i) => ({
 })
 
 const tagLink = (tag, current) => ({
-    href: `/tags/${tag}/`,
+    href: hasPage(tag) ? `/tags/${tag}/` : null,
     innerText: labelOf(tag),
     'aria-current': tag === current ? 'page' : null,
 })

@@ -15,6 +15,12 @@ const changed = () => document.dispatchEvent(new Event('movement'));
 wantsLess.addEventListener('change', changed);
 root.classList.toggle('is-still', Boolean(remembered()));
 
+// Remembers where the reader was in this page's history entry, so going back returns to the same view.
+export const keep = (changes) => history.replaceState({ ...history.state, ...changes }, '');
+export const kept = history.state || {};
+addEventListener('pagehide', () => keep({ scroll: scrollY }));
+export const returnToPlace = () => { if (kept.scroll) scrollTo({ top: kept.scroll, behavior: 'instant' }); };
+
 export function make(markup) {
     const holder = document.createElement('template');
     holder.innerHTML = markup.trim();
@@ -125,6 +131,12 @@ function swingSigns() {
     }, { threshold: .3 }).observe(footer);
 }
 
+// Paper has no scrolling to bring things into view, so everything is shown before printing.
+let wasLive = false;
+addEventListener('beforeprint', () => { wasLive = root.classList.contains('is-live'); root.classList.remove('is-live'); });
+addEventListener('afterprint', () => root.classList.toggle('is-live', wasLive));
+
+new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
 addPauseButton();
 addEventListener('scroll', addQuickMenu, { once: true, passive: true });
 moveHills();

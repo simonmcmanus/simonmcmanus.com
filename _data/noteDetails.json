@@ -155,7 +155,7 @@
             [
                 "Build for failure",
                 "How fast do we notice? Measure behavioural metrics and latency.",
-                "Build an org with high speed of iteration. Change should be cheap, and cheaper to undo. The goal is not to not break things?"
+                "Build an org with high speed of iteration. Change should be cheap, and cheaper to undo. The goal is to break things? (Two “not”s are crossed out.)"
             ],
             [
                 "Tech debt is a useful tool",
@@ -834,7 +834,7 @@
         "words": [
             [
                 "Why does performance matter?",
-                "The impact of 1 second on sales. 1 less: 2% increase in sales. 1 more: costs $1.6 billion at Amazon.",
+                "The impact of 1 second on sales. 1 less: 2% increase in sales. 1 more: costs £1.6 billion at Amazon.",
                 "Load time goes down, ranking goes up, NTS goes up."
             ],
             [

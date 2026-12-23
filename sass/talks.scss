@@ -33,3 +33,4 @@
     .recorded, .talk { grid-template-columns: minmax(0, 1fr); }
     .page-talks .hero-doodle { left: auto; right: 9%; }
 }
+@media (max-width: 640px) { .talk li > span { flex-basis: 100%; } }

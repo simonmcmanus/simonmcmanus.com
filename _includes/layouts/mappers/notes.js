@@ -77,6 +77,7 @@ function note({ note: current }) {
                 },
             },
         },
+        '.words': { className: JSON.stringify(current.words).length < 900 ? 'is-short' : null },
         '.words h2': typed ? {} : false,
         '.word-groups section': current.words.map(([heading, ...lines]) => ({
             selectors: { h3: heading ? { innerText: heading } : false, p: lines.length ? lines.map((line) => ({ innerText: line })) : false },
@@ -94,7 +95,7 @@ function note({ note: current }) {
 }
 
 function noteHead({ note: current }) {
-    const about = `${current.speaker ? `${current.speaker}’s talk` : 'A talk'}${current.event ? ` at ${current.event.name}, ${current.event.when}` : ''}, drawn by Simon McManus as it happened.`
+    const about = `${!current.speaker ? 'A talk' : /panel/i.test(current.speaker) ? 'A panel' : `${current.speaker}’s talk`}${current.event ? ` at ${current.event.name}, ${current.event.when}` : ''}, drawn by Simon McManus as it happened.`
     const first = current.words.flatMap(([, ...lines]) => lines).join(' ')
     return {
         title: `${current.title}${current.speaker ? `, ${current.speaker}` : ''}: sketch note`,

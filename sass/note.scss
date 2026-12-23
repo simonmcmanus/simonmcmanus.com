@@ -1,5 +1,5 @@
 .page-note {
-    --hero: #4a33d8; --hero-ink: #fff; --hill-3: #3d29bd; --hill-2: #2c1d92; --hill-1: #17123d;
+    --hero: #4a33d8; --hero-ink: #fff; --hill-3: #3d29bd; --hill-2: #2c1d92; --hill-1: #17123d; --end: #17123d;
     .hero-inner { display: flex; flex-direction: column; gap: 20px; padding-top: clamp(30px, 5vw, 64px); padding-bottom: clamp(120px, 17vw, 230px); }
     h1 { font-size: clamp(46px, 7.4vw, 100px); line-height: .95; letter-spacing: -.05em; max-width: 9em; }
     .note-event { font-size: 18px; }
@@ -10,7 +10,8 @@
 }
 .hanging-edge { position: absolute; left: 0; top: -1px; width: 100%; height: clamp(40px, 6vw, 84px); }
 .note-and-words { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); align-items: start; padding-bottom: clamp(56px, 7vw, 96px); figure { margin-top: -40px; min-width: 0; } }
-.paper { display: block; overflow: hidden; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px rgba(23, 10, 90, .28); view-transition-name: paper; img { width: 100%; } }
+.paper { position: relative; display: block; overflow: hidden; padding: clamp(22px, 4vw, 46px); --pen: #4a33d8; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px rgba(23, 10, 90, .28); view-transition-name: paper; img { width: 100%; } &::after { content: ''; position: absolute; inset: 12px; border: 3.5px solid var(--pen); border-radius: 180px 14px 160px 12px/14px 190px 12px 170px; pointer-events: none; } }
+// On a wide screen the words stay beside a long drawing, if there are few enough to fit.
 .words {
     display: flex; flex-direction: column; gap: 26px; padding-top: 300px;
     h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; }
@@ -36,3 +37,4 @@
     .words { padding-top: 12px; }
     .page-note .hero-doodle { top: auto; bottom: 64px; right: 8%; }
 }
+@media (min-width: 761px) and (min-height: 860px) { .words.is-short { position: sticky; top: -260px; } }

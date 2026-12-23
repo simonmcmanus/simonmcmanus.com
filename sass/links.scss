@@ -41,7 +41,7 @@
     .site-icon { width: 36px; height: 36px; margin: -5px 0 -1px; }
     .tags [aria-current] { background: var(--gold); color: #2b0d1c; }
 }
-.more-links { padding-top: 40px; }
+.more-links { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 40px; .button:not(.is-outline) { --button: #fff; --button-ink: #2b0d1c; } }
 
 .links-end { --end: #3a1230; position: relative; z-index: 1; background: #3a1230; color: #fff; .wrap { padding-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(48px, 6vw, 84px); } }
 .near .tags { margin-top: 26px; .near-total { margin-left: 8px; opacity: .75; } }

@@ -24,6 +24,11 @@
   status = 301
 
 [[redirects]]
+  from = "/talks.html"
+  to = "/talks/"
+  status = 301
+
+[[redirects]]
   from = "/cv-own.html"
   to = "/cv"
   status = 301
