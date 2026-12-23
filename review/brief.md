@@ -17,6 +17,17 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The site also has blog, blog post and links pages.
 - Social links are LinkedIn, GitHub, Bluesky and YouTube only.
 
+## Fix as part of the redesign
+
+Faults on the current site that Simon wants fixed in the new design, not patched separately. Delete each one when it's done.
+
+- The canonical link is misspelled `cannonical` in the layout, so almost no page has one.
+- `og:title` is empty on the home and notes pages.
+- The sitemap lists old CV pages, the README, build files and over 1,000 tag pages with one item or none.
+- Sketch notes have no text version, and their links have no name.
+- The LinkedIn link in the footer has no readable name, and other social links are named after the page.
+- Animations ignore the reduced motion setting.
+
 ## Still open
 
 - Which style of social links to use. The signpost is the current default.
