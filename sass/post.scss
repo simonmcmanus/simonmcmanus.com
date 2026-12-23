@@ -4,6 +4,9 @@
     h1 { font-size: clamp(42px, 8vw, 108px); line-height: .96; overflow-wrap: break-word; }
     .post-date { font-size: 18px; }
     .hero-doodle { right: 12%; bottom: clamp(38px, 7.6vw, 112px); width: clamp(84px, 13vw, 180px); }
+    // The title never runs under the sun: it stops short of it on wide screens, and phones have room for it underneath.
+    @media (min-width: 700px) { h1 { max-width: calc(88vw - clamp(84px, 13vw, 180px) - 24px - clamp(20px, 4vw, 48px) - max(0px, 50vw - 620px)); } }
+    @media (max-width: 699px) { .hero-inner { padding-bottom: clamp(132px, 22vw, 154px); } }
     .wave.next-forest { --next-shade: var(--next-bg); }
     .timeline { --first-bg: #f3f6ec; --first-shade: #e6eddc; }
     .entries { gap: 52px; font-size: 20px; line-height: 1.6; }
