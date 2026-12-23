@@ -22,22 +22,17 @@ const extractCard = (extract, note, i) => ({
     className: extract.big ? 'is-big' : false,
     style: `--i: ${i}; --tilt: ${turn(TILT, i)}deg; --pen: ${extract.ink}`,
     selectors: {
-        '.note-card': {
-            href: note.url,
-            'data-full': note.full,
-            'data-size': `${note.width},${note.height}`,
-            'data-box': extract.box.join(','),
-            'data-title': note.title,
-            'data-by': note.by,
-        },
+        '.note-tile-link': { href: note.url },
         '.note-picture': {
             src: `/notes/extracts/${extract.image}.webp`,
-            alt: `“${extract.words}”, from the sketch note ${note.title}, a talk by ${note.speaker}`,
+            alt: `“${extract.words}”`,
             width: extract.width,
             height: extract.height,
         },
         '.pen-a': { d: turn(WIDE_FRAMES, i) },
         '.pen-b': { d: turn(WIDE_FRAMES, i + 1) },
+        '.note-title': { innerText: note.title },
+        '.note-speaker': { innerText: note.speaker },
     },
 })
 
@@ -47,13 +42,7 @@ const PENS = ['#43307f', '#d81e58', '#3c7d3e', '#c9611c', '#4b4cc4', '#d63bb4']
 const noteTile = (note, i) => ({
     style: `--i: ${i % 3}; --tilt: ${turn(TILE_TILT, i)}deg; --pen: ${turn(PENS, i)}`,
     selectors: {
-        '.note-tile-link': {
-            href: note.url,
-            'data-full': note.full,
-            'data-size': note.width ? `${note.width},${note.height}` : null,
-            'data-title': note.title,
-            'data-by': note.by,
-        },
+        '.note-tile-link': { href: note.url },
         '.note-picture': { src: note.cover, srcset: `${note.smallCover} 210w, ${note.cover} 420w` },
         '.pen-a': { d: turn(TALL_FRAMES, i) },
         '.pen-b': { d: turn(TALL_FRAMES, i + 1) },

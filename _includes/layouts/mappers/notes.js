@@ -26,7 +26,7 @@ function notes(data) {
             return {
                 style: `--i: ${i}; --left: ${left}%; --down: ${down}px; --turn: ${turned}deg`,
                 selectors: {
-                    a: { href: note.url, 'data-full': note.full, 'data-size': `${note.width},${note.height}`, 'data-title': note.title, 'data-by': note.by },
+                    a: { href: note.url },
                     img: { src: note.tallCover, alt: `${note.title}, ${note.by}` },
                 },
             }

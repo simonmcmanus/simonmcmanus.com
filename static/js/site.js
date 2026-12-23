@@ -81,7 +81,7 @@ function handOver() {
     let card = null;
     document.addEventListener('click', ({ target }) => {
         const link = target.closest('a[href*="/notes/"]');
-        card = link && (link.querySelector('.note-card, img') || link.closest('dialog')?.querySelector('img'));
+        card = link?.querySelector('.note-card, img');
     });
     addEventListener('pageswap', ({ viewTransition, activation }) => {
         if (viewTransition && card && /^\/notes\/.+/.test(new URL(activation.entry.url).pathname)) card.style.viewTransitionName = 'paper';
@@ -100,7 +100,7 @@ function fetchAhead() {
         try {
             const page = new DOMParser().parseFromString(await (await fetch(link.pathname, { priority: 'low' })).text(), 'text/html');
             page.querySelectorAll('link[rel="stylesheet"]').forEach((sheet) => fetch(sheet.getAttribute('href'), { priority: 'low' }).catch(() => {}));
-            page.querySelectorAll('.hero img').forEach(({ src }) => { new Image().src = src; });
+            page.querySelectorAll('.hero img, .paper img').forEach(({ src, srcset, sizes }) => Object.assign(new Image(), { sizes, srcset, src }));
         } catch { /* offline: the click will say so */ }
     };
     const point = ({ target }) => get(target.closest?.('a[href]'));

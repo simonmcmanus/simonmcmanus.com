@@ -7,9 +7,10 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The "golden hour" direction: warm landscape colours, big friendly type, hand-drawn touches. Modern and slick.
 - The home page is a timeline with one dotted line. Each year has its own colours, running from gold in 2026 to a night sky in 2007. A sun travels down the line and becomes a moon.
 - Left of the line is a darker shade of that year's colour. Each year's edge has a different curve, and curves bend exactly at the line. Square edges must not meet curves.
-- Note extracts sit in hand-drawn ink frames and open the whole note.
+- Note extracts sit in hand-drawn ink frames and open the whole note. Nothing may cover the drawing. The talk and speaker sit under the frame, on phones too.
+- Proposed, waiting for Simon: a note opens on its own page, with no pop-up. Simon finds the page better, and is open to a pop-up that has had more thought.
 - The hand-drawn icons, scenery for each year, hills that shift as you scroll, and the menu sliding back in on scroll up are all wanted. The menu itself has no icons: a pen stroke marks the current page.
-- The spread of notes at the top of Notes, the pop-up and the event filters stay.
+- The spread of notes at the top of Notes, how they pop up and the event filters stay.
 - The fan of notes stands behind the horizon, bottoms hidden by a wavy hill and never a straight cut, and sinks behind it on scroll. Drawings never overlap: the sun tucks away as it reaches an icon.
 - Full notes sit in an ink frame with clear white padding, and fade out at the bottom above a full width "Whole note" button.
 - The first page of a visit opens with a sunrise: stars fade, hills roll in, the sun comes up. Later pages in the same visit use the page transitions instead.

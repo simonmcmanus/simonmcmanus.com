@@ -280,9 +280,14 @@ $rise: cubic-bezier(.2, .9, .3, 1.12);
 
 // A sketch note grows from its card into the full drawing.
 ::view-transition-group(paper) { z-index: 7; animation-duration: .5s; animation-timing-function: $roll; }
-::view-transition-old(paper), ::view-transition-new(paper) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+::view-transition-group(paper) { border-radius: 14px; box-shadow: 0 24px 60px rgba(23, 10, 90, .28); }
+// The frame clips both drawings: the piece slides up and off, and the whole note is already underneath.
+::view-transition-image-pair(paper) { overflow: clip; border-radius: 14px; background: #fff; }
+::view-transition-old(paper), ::view-transition-new(paper) { width: 100%; height: auto; }
+::view-transition-old(paper) { animation: slide-off .3s cubic-bezier(.5, .05, .4, 1) both; z-index: 1; }
 
 @keyframes lift { to { transform: translateY(-101vh); } }
+@keyframes slide-off { to { transform: translateY(-115%); } }
 @keyframes roll-up { from { transform: translateY(var(--by)); } }
 
 // The signs swing into place the first time they are seen.
