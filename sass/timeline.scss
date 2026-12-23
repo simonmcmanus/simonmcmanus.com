@@ -6,6 +6,7 @@
     --gap: 56px;
     --line-x: calc(max(0px, (100% - 1240px) / 2) + var(--pad) + var(--head) + var(--nudge));
     --wave: clamp(64px, 10.5vw, 150px);
+    --ridge: clamp(40px, 5.6vw, 80px); // the first curve, which laps over the header
     --line: #fff1c9;
     --dots: #fff1c9;
     position: relative;
@@ -75,11 +76,11 @@
 }
 .wave-shade { fill: var(--next-shade); }
 .wave-fill { fill: var(--next-bg); }
-.ridge { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 -4px; background: none; z-index: 1; }
+.ridge { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ridge); margin: 0 0 -4px; background: none; z-index: 1; }
 .ridge .wave-shade { fill: var(--first-shade); }
 .ridge .wave-fill { fill: var(--first-bg); }
 
-.line { position: absolute; z-index: 2; left: var(--line-x); top: calc(var(--wave) / -2); bottom: calc(var(--wave) / 2); width: 0; pointer-events: none; }
+.line { position: absolute; z-index: 2; left: var(--line-x); top: calc(var(--ridge) / -2); bottom: calc(var(--wave) / 2); width: 0; pointer-events: none; }
 .line-dots {
     // This one stays put. The one inside it slides down as the page scrolls, and would make the page longer if it stuck out.
     position: absolute; inset: 0 auto 0 -2.5px; width: 5px; overflow: hidden; overflow: clip;

@@ -1,8 +1,10 @@
 .page-home {
     --hero: #ffc24b; --hero-ink: #0e2a22; --hill-4: #d99a35; --hill-3: #5d7d3c; --hill-2: #275541; --hill-1: #0e2a22; --dusk: #f0803f;
-    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 40px; align-items: center; padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(90px, 15vw, 200px); }
-    h1 { font-size: clamp(58px, 9.4vw, 128px); margin-bottom: 24px; }
-    .portrait { justify-self: center; width: min(100%, 440px); }
+    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 20px 40px; align-items: center; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(70px, 7.8vw, 112px); }
+    h1 { font-size: clamp(50px, 6.6vw, 92px); margin-bottom: 18px; }
+    .portrait { justify-self: center; width: min(100%, clamp(240px, 23vw, 330px)); }
+    .opening-inner { padding-top: 8px; padding-bottom: 0; }
+    .opening + .bands .band:first-child .band-inner { padding-top: 28px; }
     .timeline { --first-bg: #0e2a22; --first-shade: #071b15; }
 }
 .extracts { display: flex; flex-wrap: wrap; gap: 28px 22px; }
@@ -32,6 +34,14 @@
 .over-garden { position: absolute; left: 0; right: 0; top: 100%; z-index: 1; background: none; .wave-shade { fill: var(--shade); } .wave-fill { fill: var(--bg); } }
 .page-home .line { bottom: calc(var(--wave) / -2); }
 
+// On a narrow screen the picture is small and sits beside the title.
+@media (max-width: 640px) {
+    .page-home {
+        .hero-inner { display: block; }
+        .portrait { position: absolute; right: 20px; top: 14px; width: 128px; }
+        h1 { padding-right: 130px; }
+    }
+}
 @media (max-width: 820px) {
     .extracts { gap: 22px 14px; }
     .in-threes .extract { flex-basis: 40%; }

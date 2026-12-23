@@ -155,7 +155,7 @@ function measure() {
     const inks = visible.map((band) => getComputedStyle(band).getPropertyValue('--line-ink').trim());
     if (inks.some(Boolean)) {
         const pale = getComputedStyle(timeline).getPropertyValue('--line').trim();
-        const half = waves[0].offsetHeight / 2;
+        const half = waves[waves.length - 1].offsetHeight / 2;
         const stops = [`${pale} 0`];
         let was = pale;
         visible.forEach((band, i) => {

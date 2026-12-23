@@ -1,7 +1,7 @@
 .page-blog {
     --hero: #bfe3ea; --hero-ink: #0e2a22; --hill-4: #9ccbc4; --hill-3: #79a866; --hill-2: #4b7f4a; --hill-1: #f3f6ec;
-    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 56px; align-items: end; padding-top: clamp(28px, 4vw, 60px); padding-bottom: clamp(130px, 15vw, 200px); }
-    .hero-doodle { left: 29%; bottom: clamp(12px, 3.6vw, 52px); width: clamp(96px, 15vw, 210px); }
+    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 56px; align-items: end; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(88px, 9.6vw, 138px); }
+    .hero-doodle { left: 29%; bottom: clamp(10px, 2.4vw, 34px); width: clamp(80px, 10.6vw, 152px); }
     main { background: var(--pale); }
     .timeline { --first-bg: #fff; --first-shade: #e4eedd; }
     .opening-inner { padding-bottom: 48px; }

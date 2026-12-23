@@ -1,10 +1,10 @@
 .page-note {
     --hero: #4a33d8; --hero-ink: #fff; --hill-3: #3d29bd; --hill-2: #2c1d92; --hill-1: #17123d; --end: #17123d;
-    .hero-inner { display: flex; flex-direction: column; gap: 20px; padding-top: clamp(30px, 5vw, 64px); padding-bottom: clamp(120px, 17vw, 230px); }
-    h1 { font-size: clamp(46px, 7.4vw, 100px); line-height: .95; letter-spacing: -.05em; max-width: 9em; }
+    .hero-inner { display: flex; flex-direction: column; gap: 10px; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(92px, 9.6vw, 138px); }
+    h1 { font-size: clamp(40px, 5.2vw, 74px); line-height: .95; letter-spacing: -.05em; max-width: 9em; }
     .note-event { font-size: 18px; }
-    .hero-doodle { right: 12%; top: clamp(110px, 12vw, 150px); width: clamp(64px, 12vw, 160px); }
-    .hero .hills { height: clamp(60px, 10vw, 150px); }
+    .hero-doodle { right: 12%; top: clamp(76px, 6.4vw, 92px); width: clamp(60px, 9vw, 128px); }
+    .hero .hills { height: clamp(50px, 7vw, 104px); }
     main { background: linear-gradient(#17123d 200px, #f1effb 200px); color: #17123d; }
     main > .hanging-edge { top: 199px; fill: #17123d; }
 }

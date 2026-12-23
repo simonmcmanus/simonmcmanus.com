@@ -1,16 +1,17 @@
 .page-notes {
     --hero: #4a33d8; --hero-ink: #fff; --hill-2: #3d29bd; --hill-1: #2c1d92; --dusk: #1d1360;
     .timeline { --first-bg: #17123d; --first-shade: #0e0a2a; }
-    .hills { height: clamp(120px, 24vw, 330px); }
-    h1 { font-size: clamp(50px, 6.6vw, 90px); letter-spacing: -.05em; margin-bottom: 24px; }
+    .hills { height: clamp(96px, 17vw, 240px); }
+    h1 { font-size: clamp(42px, 5vw, 70px); letter-spacing: -.05em; margin-bottom: 16px; }
     .hero-doodle { position: static; display: inline-block; width: auto; height: .95em; margin-left: .14em; vertical-align: -.16em; }
     .ridge { z-index: auto; }
-    .opening-inner { padding-bottom: 40px; }
-    .hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: center; padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(84px, 10vw, 150px); }
+    .opening-inner { padding-top: 8px; padding-bottom: 12px; }
+    .opening + .bands .band .band-inner { padding-top: 32px; }
+    .hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: center; padding-top: clamp(12px, 1.6vw, 24px); padding-bottom: clamp(56px, 6.4vw, 96px); }
     // The notes stand behind the horizon and sink behind it as the page scrolls.
     .hero > .hills { z-index: 3; }
 }
-.fan { position: relative; height: clamp(220px, 23vw, 330px); min-width: 0; li { display: contents; } }
+.fan { position: relative; height: clamp(150px, 16vw, 230px); min-width: 0; li { display: contents; } }
 .fan-note {
     // Long enough that the bottom stays behind the hills, even when a note pops up. They turn around a point twice as far
     // down as they are wide, whatever their length.

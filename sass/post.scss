@@ -1,12 +1,12 @@
 .page-post {
     --hero: #bfe3ea; --hero-ink: #0e2a22; --hill-4: #9ccbc4; --hill-3: #79a866; --hill-2: #4b7f4a; --hill-1: #f3f6ec;
-    .hero-inner { display: flex; flex-direction: column; gap: 18px; padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(90px, 14vw, 190px); }
-    h1 { font-size: clamp(42px, 8vw, 108px); line-height: .96; overflow-wrap: break-word; }
+    .hero-inner { display: flex; flex-direction: column; gap: 10px; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(64px, 8.4vw, 120px); }
+    h1 { font-size: clamp(38px, 5.4vw, 76px); line-height: .96; overflow-wrap: break-word; }
     .post-date { font-size: 18px; }
-    .hero-doodle { right: 12%; bottom: clamp(38px, 7.6vw, 112px); width: clamp(84px, 13vw, 180px); }
+    .hero-doodle { right: 12%; bottom: clamp(26px, 4.4vw, 64px); width: clamp(72px, 9.4vw, 134px); }
     // The title never runs under the sun: it stops short of it on wide screens, and phones have room for it underneath.
-    @media (min-width: 700px) { h1 { max-width: calc(88vw - clamp(84px, 13vw, 180px) - 24px - clamp(20px, 4vw, 48px) - max(0px, 50vw - 620px)); } }
-    @media (max-width: 699px) { .hero-inner { padding-bottom: clamp(132px, 22vw, 154px); } }
+    @media (min-width: 700px) { h1 { max-width: calc(88vw - clamp(72px, 9.4vw, 134px) - 24px - clamp(20px, 4vw, 48px) - max(0px, 50vw - 620px)); } }
+    @media (max-width: 699px) { .hero-inner { padding-bottom: clamp(104px, 17vw, 120px); } }
     .wave.next-forest { --next-shade: var(--next-bg); }
     .timeline { --first-bg: #f3f6ec; --first-shade: #e6eddc; }
     .entries { gap: 52px; font-size: 20px; line-height: 1.6; }

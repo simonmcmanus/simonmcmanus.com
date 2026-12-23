@@ -1,8 +1,8 @@
 .page-talks {
     --hero: #2a1a55; --hero-ink: #fff; --hill-3: #5a2d72; --hill-2: #401f5e; --hill-1: #1b1035;
     --button: #ffd9c2; --button-ink: #1b1035;
-    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 56px; align-items: end; padding-top: clamp(28px, 4vw, 60px); padding-bottom: clamp(130px, 15vw, 200px); }
-    .hero-doodle { left: 33%; bottom: clamp(30px, 3.6vw, 60px); width: clamp(96px, 12.5vw, 160px); }
+    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 56px; align-items: end; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(84px, 9vw, 130px); }
+    .hero-doodle { left: 33%; bottom: clamp(20px, 2.2vw, 32px); width: clamp(70px, 9vw, 122px); }
     main { --end: #1b1035; position: relative; z-index: 1; background: #1b1035; color: #fff; .wrap { padding-top: 24px; padding-bottom: clamp(56px, 7vw, 96px); } }
     .button { min-height: 44px; padding: 6px 20px; }
 }
