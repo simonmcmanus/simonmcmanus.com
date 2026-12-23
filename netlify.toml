@@ -1,6 +1,13 @@
 [functions]
   included_files = ["static/cv.html"]
 
+# Browsers may reuse a file for five minutes without asking. That lets site.js fetch the next page ahead of the click,
+# and means nobody sees an old page for longer than that after a deploy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
 # Sketch note images
 [[redirects]]
   from = "/note/*"

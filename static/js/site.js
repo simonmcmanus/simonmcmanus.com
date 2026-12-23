@@ -1,6 +1,9 @@
 // Extras for every page. The pages are complete without this file: it adds the menu that slides
 // back in, moving hills and the hand-over between pages.
 const root = document.documentElement;
+// While the page is sliding in, leave the processor to it. The other scripts import this one, so they wait too.
+if (!history.state?.scroll) await window.arrival;
+
 const wantsLess = matchMedia('(prefers-reduced-motion: reduce)');
 
 // True when the device asks for less movement.
@@ -73,34 +76,36 @@ function moveHills() {
     kick();
 }
 
-// Moving to another page: carry the clicked note or title over, and leave out a hero that has scrolled away.
+// Opening a sketch note: its card grows into the full drawing. The rest of the move is in site.scss.
 function handOver() {
-    let clicked = null;
-    document.addEventListener('click', (event) => { clicked = event.target.closest('a'); });
-    addEventListener('pageswap', (event) => {
-        if (!event.viewTransition) return;
-        if (calm()) { event.viewTransition.skipTransition(); return; }
-        if (hero.getBoundingClientRect().bottom < 0) root.classList.add('hero-gone');
-        if (!clicked || !clicked.href) return;
-        const to = new URL(clicked.href);
-        if (/^\/notes\/.+/.test(to.pathname)) {
-            const card = clicked.querySelector('.note-card, img') || clicked.closest('dialog')?.querySelector('img') || clicked;
-            card.style.viewTransitionName = 'paper';
-        } else if (/^\/posts\/.+/.test(to.pathname)) {
-            root.classList.add('hero-gone');
-            clicked.style.viewTransitionName = 'title';
-        }
+    let card = null;
+    document.addEventListener('click', ({ target }) => {
+        const link = target.closest('a[href*="/notes/"]');
+        card = link && (link.querySelector('.note-card, img') || link.closest('dialog')?.querySelector('img'));
     });
-    addEventListener('pagereveal', (event) => {
-        if (!event.viewTransition || hero.getBoundingClientRect().bottom >= 0) return;
-        root.classList.add('hero-gone');
-        event.viewTransition.finished.catch(() => {}).then(() => root.classList.remove('hero-gone'));
+    addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (viewTransition && card && /^\/notes\/.+/.test(new URL(activation.entry.url).pathname)) card.style.viewTransitionName = 'paper';
     });
-    addEventListener('pageshow', (event) => {
-        if (!event.persisted) return;
-        root.classList.remove('hero-gone');
-        document.querySelectorAll('[style*="view-transition-name"]').forEach((node) => { node.style.viewTransitionName = ''; });
-    });
+    addEventListener('pageshow', () => { if (card) card.style.viewTransitionName = ''; });
+}
+
+// Fetches the next page before it is asked for, so the browser has it in its cache by the time of the click. (Safari has no
+// dependable built-in way to do this.) The menu's pages come once this one is quiet, any other page when its link is pointed at.
+function fetchAhead() {
+    if (navigator.connection?.saveData) return;
+    const fetched = new Set([location.pathname]);
+    const get = async (link) => {
+        if (!link || link.origin !== location.origin || !/^\/(.*\/)?$/.test(link.pathname) || fetched.has(link.pathname)) return;
+        fetched.add(link.pathname);
+        try {
+            const page = new DOMParser().parseFromString(await (await fetch(link.pathname, { priority: 'low' })).text(), 'text/html');
+            page.querySelectorAll('link[rel="stylesheet"]').forEach((sheet) => fetch(sheet.getAttribute('href'), { priority: 'low' }).catch(() => {}));
+            page.querySelectorAll('.hero img').forEach(({ src }) => { new Image().src = src; });
+        } catch { /* offline: the click will say so */ }
+    };
+    const point = ({ target }) => get(target.closest?.('a[href]'));
+    ['pointerover', 'focusin', 'touchstart'].forEach((type) => addEventListener(type, point, { passive: true }));
+    setTimeout(async () => { for (const link of document.querySelectorAll('.topbar a')) await get(link); }, 1200);
 }
 
 function swingSigns() {
@@ -122,6 +127,7 @@ new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.is
 addEventListener('scroll', addQuickMenu, { once: true, passive: true });
 moveHills();
 handOver();
+fetchAhead();
 swingSigns();
 
 // Pages without a timeline can go live straight away. timeline.js decides for the others.

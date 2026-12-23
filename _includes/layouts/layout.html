@@ -28,6 +28,15 @@
             if (!sessionStorage.getItem('sm-seen')) document.documentElement.classList.add('is-opening');
             sessionStorage.setItem('sm-seen', '1');
         } catch (error) { /* storage is blocked: open without it */ }
+        // Moving here from another page of the site: see "The move between pages" in site.scss.
+        addEventListener('pagereveal', ({ viewTransition }) => {
+            const [hero, main] = ['.hero', 'main'].map((name) => document.querySelector(name)?.getBoundingClientRect());
+            if (!viewTransition || !hero || !main || hero.bottom < innerHeight / 3 || main.bottom < innerHeight) return;
+            const { classList } = document.documentElement;
+            const done = () => classList.remove('is-arriving');
+            classList.add('is-arriving', 'has-arrived');
+            window.arrival = viewTransition.finished.then(done, done);
+        });
     </script>
     <link rel="stylesheet" href="/css/site.css">
     <script type="module" src="/js/site.js"></script>

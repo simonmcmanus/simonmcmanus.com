@@ -206,17 +206,6 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     .is-live .hero-doodle { transform-origin: 50% 90%; animation: rock 6s ease-in-out infinite; }
     .is-away * { animation-play-state: paused !important; }
 
-    // Moving between pages: the hero, hills and title carry on into the next page. layout.html switches this on.
-    .hero { view-transition-name: sky; }
-    .hero > .hills { view-transition-name: hills; }
-    .hero > .topbar { view-transition-name: menu; }
-    .hero h1 { view-transition-name: title; }
-    // The rest of the page laps over the hero, so it needs its own layer or that part only shows once the move is over.
-    main { view-transition-name: page; }
-    .hero > .hero-doodle, .hero .portrait, .hero .fan { view-transition-name: sun; }
-    // site.js adds this when the hero has been scrolled out of sight.
-    .hero-gone :is(.hero, .hero *, main) { view-transition-name: none !important; }
-    .hero-gone .quick-menu.is-on .topbar { view-transition-name: menu; }
 }
 // The first page of a visit: a starry sky gives way to day, the hills roll in and the sun comes up behind them.
 // Only the sky fades and things slide, so the words can be read from the start.
@@ -255,53 +244,42 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
 @keyframes hop { 35% { transform: translateY(-15px) rotate(-7deg); } 70% { transform: translateY(0) rotate(3deg); } }
 @keyframes rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 
-// The move between pages is a small sunrise. The old title and sun leave, the new sky spreads out from the
-// horizon, the hills and then the page roll up over the old ones, and the new sun and title come up last.
-// Layers slide over each other and nothing fades. ":only-child" is a layer that only one of the pages has in view,
-// such as when leaving from far down a page.
-$leave: cubic-bezier(.5, 0, .85, .4);
-$roll: cubic-bezier(.2, .8, .25, 1);
-$rise: cubic-bezier(.2, .9, .3, 1.14);
-::view-transition-group(*) { animation-duration: .7s; animation-timing-function: cubic-bezier(.45, 0, .15, 1); }
-::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
-@each $layer, $depth in (sky: 1, hills: 3, sun: 4, page: 5, title: 6, menu: 7, paper: 8) { ::view-transition-group(#{$layer}) { z-index: $depth; } }
+// The move between pages. The old page is one flat picture that lifts away like a curtain with a curved hem. Behind it
+// the new hills and page roll up and the new sun rises.
+// This has to stay smooth in Safari, which only does so when there are few layers and nothing but transform changes.
+// So: no fades, no moving clip-path, no changing sizes, and only the new page is split into layers. layout.html adds
+// "is-arriving" when the new page opens at its top. Otherwise the new page is one flat picture too.
+.is-arriving {
+    .hero { view-transition-name: sky; }
+    .hero > .hills { view-transition-name: hills; }
+    .hero > .hero-doodle, .hero .portrait, .hero .fan { view-transition-name: sun; }
+    main { view-transition-name: page; }
+    .paper { view-transition-name: paper; }
+    .bands > .band:nth-child(n+4) { visibility: hidden; } // too far down to be seen, so not worth drawing
+    *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
+}
+// The move brings these in, so they skip their own entrance.
+:root.has-arrived :is(.fan-note, .portrait) { animation: none; }
+$roll: cubic-bezier(.15, .75, .25, 1);
+$rise: cubic-bezier(.2, .9, .3, 1.12);
+::view-transition-group(root) { animation: none; }
+::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+@each $layer, $depth in (sky: 1, hills: 3, sun: 4, page: 5, root: 6) { ::view-transition-group(#{$layer}) { z-index: $depth; } }
 // The fan of notes stands behind the hills.
 :root:has(.page-notes)::view-transition-group(sun) { z-index: 2; }
 
-// The new page's background and footer wait until the other layers cover the screen.
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: appear .01s .72s both; }
+::view-transition-old(root) { animation: lift .46s cubic-bezier(.55, .05, .35, 1) both; clip-path: ellipse(200% 100% at 50% 0); z-index: 1; }
+::view-transition-new(root) { animation: roll-up .5s $roll both; --by: 30vh; }
+.is-arriving::view-transition-new(root) { display: none; }
+::view-transition-new(hills) { animation: roll-up .46s $roll .02s both; --by: 60vh; }
+::view-transition-new(page) { animation: roll-up .5s $roll .06s both; --by: 60vh; }
+::view-transition-new(sun) { animation: roll-up .5s $rise .1s both; --by: 80vh; }
 
-::view-transition-old(sky) { animation: none; }
-::view-transition-new(sky) { animation: spread .6s cubic-bezier(.4, .1, .3, 1) .06s both; }
-
-::view-transition-old(hills), ::view-transition-new(hills) { width: 100%; height: 100%; object-fit: fill; }
-::view-transition-old(hills) { animation: sink .4s $leave .25s both; --by: 100%; }
-::view-transition-new(hills) { animation: roll-up .55s $roll .14s both; --by: 100%; }
-::view-transition-new(hills):only-child { --by: 100vh; }
-
-::view-transition-old(page) { animation: sink .4s $leave .4s both; --by: 100vh; }
-::view-transition-new(page) { animation: roll-up .62s $roll .2s both; --by: 90vh; }
-
-::view-transition-old(sun) { animation: sink .32s $leave both; --by: 100vh; }
-::view-transition-new(sun) { animation: roll-up .6s $rise .36s both; --by: 90vh; }
-
-::view-transition-group(title) { overflow: clip; overflow-clip-margin: 18px; }
-::view-transition-old(title), ::view-transition-new(title) { width: auto; height: 100%; }
-::view-transition-old(title) { animation: sink .24s $leave both; --by: calc(-100% - 40px); }
-::view-transition-new(title) { animation: roll-up .5s $roll .36s both; --by: calc(100% + 40px); }
-
+// A sketch note grows from its card into the full drawing.
+::view-transition-group(paper) { z-index: 7; animation-duration: .5s; animation-timing-function: $roll; }
 ::view-transition-old(paper), ::view-transition-new(paper) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 
-// Going back to somewhere far down a page plays it the other way round: the hero folds away and the page is behind it.
-.hero-gone::view-transition-new(root) { animation: appear .3s both; }
-::view-transition-old(sky):only-child { animation: spread .5s cubic-bezier(.6, 0, .7, .4) .12s reverse both; }
-::view-transition-old(hills):only-child { animation: sink .45s $leave .12s both; --by: 100vh; }
-::view-transition-old(page):only-child { animation: sink .45s $leave .06s both; }
-
-@keyframes appear { from { opacity: 0; } }
-@keyframes spread { from { clip-path: circle(0 at 70% 100%); } to { clip-path: circle(150% at 70% 100%); } }
-@keyframes sink { to { transform: translateY(var(--by)); } }
+@keyframes lift { to { transform: translateY(-101vh); } }
 @keyframes roll-up { from { transform: translateY(var(--by)); } }
 
 // The signs swing into place the first time they are seen.

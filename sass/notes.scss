@@ -3,7 +3,7 @@
     .timeline { --first-bg: #17123d; --first-shade: #0e0a2a; }
     .hills { height: clamp(120px, 24vw, 330px); }
     h1 { font-size: clamp(50px, 6.6vw, 90px); letter-spacing: -.05em; margin-bottom: 24px; }
-    .hero-doodle { position: static; display: inline-block; width: auto; height: .95em; margin-left: .14em; vertical-align: -.16em; view-transition-name: none; }
+    .hero-doodle { position: static; display: inline-block; width: auto; height: .95em; margin-left: .14em; vertical-align: -.16em; }
     .ridge { z-index: auto; }
     .opening-inner { padding-bottom: 40px; }
     .hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: center; padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(84px, 10vw, 150px); }
