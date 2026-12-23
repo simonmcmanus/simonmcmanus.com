@@ -105,6 +105,9 @@ export const getMeta = async(url, markup, allTags) => {
 };
 
 export default async(req, context) => {
+    // Each summary costs money, so it needs the same key as add-link.
+    if (req.headers.get('x-api-key') !== process.env.API_KEY) return new Response('', { status: 404 });
+
     try {
         const body = await req.json();
         if (body.url === '') return new Response('no-url', { status: 400 });
