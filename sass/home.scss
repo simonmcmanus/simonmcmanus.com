@@ -1,6 +1,6 @@
 .page-home {
     --hero: #ffc24b; --hero-ink: #0e2a22; --hill-4: #d99a35; --hill-3: #5d7d3c; --hill-2: #275541; --hill-1: #0e2a22; --dusk: #f0803f;
-    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 20px 40px; align-items: center; padding-top: clamp(20px, 2.4vw, 38px); padding-bottom: clamp(70px, 7.8vw, 112px); }
+    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 20px 40px; align-items: center; padding-top: clamp(20px, 2.4vw, 38px); padding-bottom: clamp(70px, 9.2vw, 132px); }
     h1 { font-size: clamp(50px, 6.6vw, 92px); margin-bottom: 20px; }
     .portrait { justify-self: center; width: min(100%, clamp(240px, 23vw, 330px)); }
     .opening-inner { padding-top: 8px; padding-bottom: 0; }

@@ -7,7 +7,7 @@
     .ridge { z-index: auto; }
     .opening-inner { padding-top: 8px; padding-bottom: 12px; }
     .opening + .bands .band .band-inner { padding-top: 32px; }
-    .hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: center; padding-top: clamp(18px, 2vw, 30px); padding-bottom: clamp(62px, 6.9vw, 104px); }
+    .hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: center; padding-top: clamp(22px, 2.9vw, 44px); padding-bottom: clamp(62px, 6.9vw, 104px); }
     // The notes stand behind the horizon and sink behind it as the page scrolls.
     .hero > .hills { z-index: 3; }
 }
