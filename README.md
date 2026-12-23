@@ -18,4 +18,13 @@ npm run eleventy               # the same, with the latest links and notes from 
 | Talks | `talks.html` |
 | Posts | `posts/` |
 
+The functions in `__functions/` read these from Netlify's environment variables, because this code is public:
+
+| Name | For |
+| --- | --- |
+| `API_KEY` | Sent as `x-api-key` by anything that saves, rebuilds or asks the AI |
+| `ANTHROPIC_API_KEY` | Summaries of links |
+| `BUILD_HOOK_URL` | The build hook that rebuilds the site after a save |
+| `BLUESKY_HANDLE`, `BLUESKY_PASSWORD` | Announcing new links |
+
 `review/` measures the built site against Simon's design brief. See `review/README.md`.
