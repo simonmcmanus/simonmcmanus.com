@@ -13,7 +13,7 @@ const indexLinks = all('.post-index a');
 const NARROW = 820;
 
 const line = document.querySelector('.line');
-const dots = line.querySelector('.line-dots');
+const dots = line.querySelector('.line-dots > div');
 const done = make('<div class="line-done"><i></i></div>');
 const front = make(`<div class="line is-front" style="top: 0" aria-hidden="true"><div class="sun"><b class="sun-glow"></b><span class="sun-face">
     <img class="sun-picture" alt="" src="/icons/doodles/sun.webp" width="76" height="76"><img class="moon-picture" alt="" src="/icons/doodles/moon.webp" width="76" height="76"></span></div></div>`);
@@ -103,10 +103,10 @@ const nearby = new IntersectionObserver((changes) => changes.forEach(({ target, 
 
 // All the reading happens before any writing, so the browser only lays the page out once.
 function measure() {
-    entries = all('.entry').filter((entry) => entry.offsetHeight && entry.querySelector('.entry-icon'));
+    entries = all('.entry').filter((entry) => entry.offsetHeight && !entry.closest('[inert]') && entry.querySelector('.entry-icon'));
     const top = timeline.getBoundingClientRect().top;
     const from = (node) => node.getBoundingClientRect().top - top;
-    const visible = bands.filter((band) => band.offsetHeight);
+    const visible = bands.filter((band) => band.offsetHeight && !band.inert);
     const icons = entries.map((entry) => {
         const box = entry.querySelector('.entry-icon');
         // offsetHeight, because an icon that is still small has a small bounding box
@@ -264,11 +264,11 @@ function start() {
     kick();
 }
 
-const refit = () => { if (!calm()) { before = null; measure(); clearWords(...places.visible); kick(); } };
+let height = timeline.offsetHeight;
+const refit = () => { if (!calm()) { before = null; height = timeline.offsetHeight; measure(); clearWords(...places.visible); kick(); } };
 addEventListener('scroll', kick, { passive: true });
 document.addEventListener('movement', start);
 document.addEventListener('timeline', refit); // another script changed what the timeline holds
 start();
-let height = timeline.offsetHeight;
-new ResizeObserver(() => { if (timeline.offsetHeight !== height) { height = timeline.offsetHeight; refit(); } }).observe(timeline);
+new ResizeObserver(() => { if (timeline.offsetHeight !== height) refit(); }).observe(timeline);
 addEventListener('resize', refit);

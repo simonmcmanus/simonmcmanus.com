@@ -1,40 +1,27 @@
-import { getStore } from "@netlify/blobs";
+import { getStore } from '@netlify/blobs';
 
-const imageStore = getStore({ name: "netlify-images" });
+// Serves the sketch note images.
+export default async(req) => {
+    const path = new URL(req.url).pathname.replace('/note/', '');
+    if (!path) return new Response('Path not specified', { status: 400 });
 
-export default async (req, context) => {
-  // Extract path from the URL
-  const url = new URL(req.url);
-  const path = url.pathname.replace('/note/', '');
-  
-  console.log('Request URL:', req.url);
-  console.log('Pathname:', url.pathname);
-  console.log('Extracted path:', path);
-  console.log('Context params:', JSON.stringify(context.params));
-  
-  if (!path) {
-    return new Response("Path not specified", { status: 400 });
-  }
-  
-  try {
-    const blob = await imageStore.get(path, { type: "arrayBuffer" });
-    
-    if (!blob) {
-      return new Response("Not found", { status: 404 });
+    try {
+        // Opened for every request, because its access runs out. Kept from one request to the next, it works at first
+        // and then every image fails until Netlify starts a new copy of this function.
+        const store = getStore({ name: 'netlify-images' });
+        const image = await store.getWithMetadata(path, { type: 'arrayBuffer' });
+        if (!image) return new Response('Not found', { status: 404 });
+
+        return new Response(image.data, {
+            headers: {
+                'Content-Type': image.metadata?.contentType || 'image/jpeg',
+                'Cache-Control': 'public, max-age=31536000, immutable',
+                // One copy for all of Netlify's servers, so that this rarely has to run.
+                'Netlify-CDN-Cache-Control': 'public, durable, max-age=31536000, immutable',
+            },
+        });
+    } catch (error) {
+        console.error('Error serving image:', path, error);
+        return new Response('Error serving image', { status: 500 });
     }
-    
-    const metadata = await imageStore.getMetadata(path);
-    const contentType = metadata?.contentType || "image/jpeg";
-    
-    return new Response(blob, {
-      status: 200,
-      headers: {
-        "Content-Type": contentType,
-        "Cache-Control": "public, max-age=31536000, immutable"
-      }
-    });
-  } catch (error) {
-    console.error("Error serving image:", error);
-    return new Response("Error serving image", { status: 500 });
-  }
 };

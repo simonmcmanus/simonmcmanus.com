@@ -137,7 +137,9 @@ main:focus { outline: none; }
 // Isolated so the page's first curve always passes in front of the picture and the hills.
 .hero { isolation: isolate; }
 .hero {
-    position: relative; overflow: hidden; margin-bottom: -2px; background: var(--hero); color: var(--hero-ink);
+    position: relative; overflow: hidden; margin-bottom: -2px; background: var(--hero);
+    // "hidden" can still be scrolled, which is what tabbing to a link that is partly behind the hills would do.
+    overflow: clip; color: var(--hero-ink);
     p { font-size: 21px; line-height: 1.45; font-weight: 500; max-width: 26em; }
 }
 .hero-inner { position: relative; z-index: 2; }

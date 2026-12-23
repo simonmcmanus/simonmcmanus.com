@@ -247,6 +247,29 @@
             }
         }
         
+        /* On phones the contact details go under the name, where all of the email address fits. */
+        @media screen and (max-width: 799px) {
+            #main-title,
+            #top-item h2 {
+                line-height: 1.15;
+            }
+            #top-item {
+                display: block;
+                padding-top: 1.5em;
+            }
+            #contactDetails {
+                width: auto;
+                top: 0;
+                gap: 0.4em;
+            }
+            #contactDetails > div {
+                margin-left: 0;
+            }
+            #contactDetails a {
+                padding-left: 0;
+            }
+        }
+
         @media print {
             body {
                 font-size: 0.8em;
