@@ -21,18 +21,6 @@ export default async function(req, context) {
             })
         }
 
-        const links = await storage.get('links.json', context)
-
-        const alreadyAdded = links.some((link) => link.url === body.url)
-
-        if (alreadyAdded) { // link already exists
-            console.log('error: url exist')
-            return new Response(JSON.stringify({ error: 'URL Already Saved' }), {
-                status: 400,
-                headers: { 'Content-Type': 'application/json' }
-            })
-        }
-
         const input = {
             created: new Date(),
             url: body.url,
@@ -46,10 +34,21 @@ export default async function(req, context) {
             tags: body.tags
         }
 
-        links.push(input)
+        let alreadyAdded
+        const links = await storage.update('links.json', (saved) => {
+            alreadyAdded = saved.some((link) => link.url === body.url)
+            return alreadyAdded ? undefined : [...saved, input]
+        }, context)
+
+        if (alreadyAdded) { // link already exists
+            console.log('error: url exist')
+            return new Response(JSON.stringify({ error: 'URL Already Saved' }), {
+                status: 400,
+                headers: { 'Content-Type': 'application/json' }
+            })
+        }
 
         const tags = extractUniqueTags(links)
-        await storage.put('links.json', links, context)
         await storage.put('tags.json', tags, context)
         await build()
         return new Response('done', {

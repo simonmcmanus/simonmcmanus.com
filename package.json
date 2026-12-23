@@ -10,7 +10,7 @@
         "sass": "npx sass --style=compressed --no-source-map sass:static/css",
         "watch:sass": "npx sass sass:_site/css --watch",
         "update:links": "node scripts/update-links.js",
-        "update:notes": "curl -o ./_data/notes.json https://simonmcmanus.netlify.app/.netlify/functions/list-notes"
+        "update:notes": "curl --fail --retry 3 -o ./_data/notes.json https://simonmcmanus.netlify.app/.netlify/functions/list-notes"
     },
     "author": "Simon McManus",
     "license": "ISC",
