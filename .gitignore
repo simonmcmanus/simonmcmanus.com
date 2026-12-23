@@ -12,3 +12,5 @@ static/css/*
 netlify-json
 .DS_Store
 ./_data/notes.json
+
+review/out

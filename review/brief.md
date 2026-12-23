@@ -1,0 +1,25 @@
+# Design brief
+
+What Simon has decided about the redesign. Reviewers judge against this, not their own taste. Newest decision wins.
+
+## Look
+
+- The "golden hour" direction: warm landscape colours, big friendly type, hand-drawn touches. Modern and slick.
+- The home page is a timeline with one dotted line. Each year has its own colours, running from gold in 2026 to a night sky in 2007. A sun travels down the line and becomes a moon.
+- Left of the line is a darker shade of that year's colour. Each year's edge has a different curve, and curves bend exactly at the line. Square edges must not meet curves.
+- Note extracts sit in hand-drawn ink frames and open the whole note.
+- Scroll animation is wanted and is part of the character. Reviewers should make it safe, fast and optional, not argue for removing it.
+
+## Content
+
+- Recent activity leads the home page. Engineering principles must not be front and centre.
+- Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row.
+- The site also has blog, blog post and links pages.
+- Social links are LinkedIn, GitHub, Bluesky and YouTube only.
+
+## Still open
+
+- Which style of social links to use. The signpost is the current default.
+- The final icon set.
+
+When the design settles, save approved screenshots in `review/reference/`, named like the ones in `review/out/shots/`, so the design reviewer can compare against them.

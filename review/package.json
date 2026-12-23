@@ -1,0 +1,13 @@
+{
+    "name": "site-review",
+    "private": true,
+    "description": "Collects the evidence the review agents read. Kept apart from the site's package.json so Netlify never installs it.",
+    "type": "module",
+    "scripts": {
+        "collect": "node collect.js"
+    },
+    "dependencies": {
+        "axe-core": "4.14.1",
+        "playwright": "1.63.0"
+    }
+}
