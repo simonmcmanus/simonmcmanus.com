@@ -149,7 +149,7 @@ main:focus { outline: none; }
 .hero-doodle { position: absolute; z-index: 1; }
 
 // A darker sky that site.js fades in as the page scrolls away.
-.hero-dusk { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.hero-dusk { background: var(--dusk, none); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 
 .hills {
     position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(90px, 18vw, 250px); overflow: visible; pointer-events: none;

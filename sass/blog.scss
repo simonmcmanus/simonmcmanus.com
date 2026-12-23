@@ -15,7 +15,7 @@
     &:hover { transform: translateY(-6px) rotate(-.4deg); }
     h2 { font-size: clamp(34px, 5vw, 66px); line-height: 1; letter-spacing: -.04em; }
     a { text-decoration: none; &::after { content: ''; position: absolute; inset: 0; border-radius: 20px; } &:focus-visible { outline: none; box-shadow: none; } &:focus-visible::after { outline: 4px solid var(--gold); outline-offset: -8px; } }
-    a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+    a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 }
 .latest-when { display: flex; align-items: center; gap: 16px; font-size: 17px; font-weight: 500; color: var(--gold); img { width: auto; height: 84px; } }
 .latest-summary { max-width: 36em; font-size: 20px; color: #d5e2d8; }

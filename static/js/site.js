@@ -42,6 +42,7 @@ function addPauseButton() {
     document.querySelector('.skip-link').after(button);
 }
 
+// The menu that slides in when scrolling back up. Built on the first scroll, as many visits never need it.
 function addQuickMenu() {
     const topbar = document.querySelector('.topbar');
     const menu = make('<div class="quick-menu"></div>');
@@ -69,11 +70,8 @@ function moveHills() {
     const hills = [...document.querySelectorAll('.hero > .hills path')].reverse();
     if (!hills.length || !hero.matches('.hero')) return;
     const art = hero.querySelector('.portrait, .portrait-with-rays, .fan, :scope > .hero-doodle');
-    const dusk = getComputedStyle(document.body).getPropertyValue('--dusk') ? make('<div class="hero-dusk" aria-hidden="true"></div>') : null;
-    if (dusk) {
-        dusk.style.background = 'var(--dusk)';
-        hero.prepend(dusk);
-    }
+    const dusk = make('<div class="hero-dusk" aria-hidden="true"></div>');
+    hero.prepend(dusk);
     const LAG = [0, .08, .15, .21];
     const DRIFT = [0, -.06, .09, -.13];
     let waiting = 0;
@@ -85,7 +83,7 @@ function moveHills() {
         moved = y > 0;
         hills.forEach((hill, i) => { if (i) hill.style.transform = y ? `translate(${(y * DRIFT[i]).toFixed(1)}px, ${(y * LAG[i]).toFixed(1)}px) scaleX(1.12)` : ''; });
         if (art) art.style.translate = y ? `0 ${(y * (art.matches('.fan') ? .5 : .35)).toFixed(1)}px` : '';
-        if (dusk) dusk.style.opacity = Math.min(1, y / 900).toFixed(3);
+        dusk.style.opacity = Math.min(.3, y / 1500).toFixed(3);
     };
     const kick = () => { waiting = waiting || requestAnimationFrame(draw); };
     addEventListener('scroll', kick, { passive: true });
@@ -128,7 +126,7 @@ function swingSigns() {
 }
 
 addPauseButton();
-addQuickMenu();
+addEventListener('scroll', addQuickMenu, { once: true, passive: true });
 moveHills();
 handOver();
 swingSigns();

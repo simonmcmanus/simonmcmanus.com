@@ -90,8 +90,16 @@ document.addEventListener('focusin', ({ target }) => {
     for (let node = target.closest('.entry, .band'); node; node = node.parentElement.closest('.entry, .band')) node.classList.add('is-seen');
 });
 
+// Scenery is only built for a band that is about to be seen.
+const nearby = new IntersectionObserver((changes) => changes.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    nearby.unobserve(target);
+    addScenery(target);
+}), { rootMargin: '60% 0px' });
+
 // ---- Measuring
 
+// All the reading happens before any writing, so the browser only lays the page out once.
 function measure() {
     entries = all('.entry').filter((entry) => entry.offsetHeight && entry.querySelector('.entry-icon'));
     const top = timeline.getBoundingClientRect().top;
@@ -115,8 +123,7 @@ function measure() {
         narrow: innerWidth <= NARROW,
         year: document.querySelector('.garden-picture img'),
     };
-    done.style.height = `${places.end - start}px`;
-    front.style.top = '0px';
+    let colours = '';
     // The line changes ink where a pale one would not show.
     const inks = visible.map((band) => getComputedStyle(band).getPropertyValue('--line-ink').trim());
     if (inks.some(Boolean)) {
@@ -130,9 +137,15 @@ function measure() {
             if (now !== was) stops.push(`${was} ${y}px`, `${now} ${y}px`);
             was = now;
         });
-        timeline.style.setProperty('--line-colours', `linear-gradient(${stops.join(',')})`);
+        colours = `linear-gradient(${stops.join(',')})`;
     }
-    clearWords();
+    // What is already on screen stays as it is. Only what comes later arrives with a flourish.
+    const fold = innerHeight - top;
+    const already = root.classList.contains('is-live') ? [] : [...entries.filter((entry, i) => icons[i] < fold), ...visible.filter((band, i) => places.bands[i] < fold)];
+
+    already.forEach((node) => node.classList.add('is-seen'));
+    done.style.height = `${places.end - start}px`;
+    if (colours) line.style.setProperty('--line-colours', colours);
     entries.forEach((entry) => seen.observe(entry));
     visible.forEach((band) => seen.observe(band));
 }
@@ -235,18 +248,13 @@ function start() {
         return;
     }
     if (!front.isConnected) { line.append(done); line.after(front); }
-    if (!document.querySelector('.scenery')) bands.filter((band) => band.dataset.scenery).forEach(addScenery);
-    // What is already on screen stays as it is. Only what comes later arrives with a flourish.
-    if (!root.classList.contains('is-live')) {
-        all('.entry, .band').forEach((node) => { if (node.getBoundingClientRect().top < innerHeight) node.classList.add('is-seen'); });
-        all('.band.is-seen').forEach((band) => band.classList.add('is-on'));
-    }
+    bands.filter((band) => band.dataset.scenery && !band.querySelector('.scenery')).forEach((band) => nearby.observe(band));
     measure();
     root.classList.add('is-live');
     kick();
 }
 
-const refit = () => { if (!calm()) { before = null; measure(); kick(); } };
+const refit = () => { if (!calm()) { before = null; measure(); clearWords(...places.visible); kick(); } };
 addEventListener('scroll', kick, { passive: true });
 document.addEventListener('movement', start);
 document.addEventListener('timeline', refit); // another script changed what the timeline holds

@@ -24,7 +24,7 @@ const YEARS = {
     2016: ['star', light, 16, scatter(6, 44, [3, 4, 3, 5]), [5, 5, 5, 5]],
     2007: ['star', light, 42, scatter(7, 110, [2, 3, 4, 2, 3]), [5, 5, 5, 5]],
 };
-const WORDS = '.entry-text, .month, .band-note, .band-title, .extract, .band-art, .entry-picture, .saved, .button';
+const WORDS = '.entry-text, .month, .band-note, .band-title, .extract, .band-art, .entry-picture, .saved-list, .button';
 
 export function addScenery(band) {
     const [kind, draw, , places] = YEARS[band.dataset.scenery];
@@ -33,12 +33,14 @@ export function addScenery(band) {
     box.setAttribute('aria-hidden', 'true');
     box.innerHTML = places.map(([x, y, w], i) => `<i style="left: ${x.toFixed(1)}%; top: ${y.toFixed(1)}%; --q: ${i % 14}; --w: ${w}px"><u>${draw(w)}</u></i>`).join('') + (kind === 'star' ? '<span class="shooting-star"></span>' : '');
     band.querySelector('.band-top').prepend(box);
+    clearWords(band);
 }
 
-export function clearWords() {
+export function clearWords(...bands) {
     const hide = [];
-    document.querySelectorAll('.scenery').forEach((box) => {
-        const band = box.closest('.band');
+    bands.forEach((band) => {
+        const box = band.querySelector('.scenery');
+        if (!box) return;
         const [, , count, , [left, up, right, down]] = YEARS[band.dataset.scenery];
         const own = box.getBoundingClientRect();
         const wide = own.width > 820;
