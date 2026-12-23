@@ -1,0 +1,12 @@
+{
+    "pages": ["/", "/notes/", "/links/", "/posts/", "/posts/engineering-principles/", "/tags/web/", "/about/"],
+    "budgets": {
+        "lcpMs": 2500,
+        "cls": 0.1,
+        "blockingMs": 200,
+        "totalKb": 600,
+        "scriptKb": 50,
+        "styleKb": 40,
+        "fontKb": 100
+    }
+}
