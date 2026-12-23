@@ -31,7 +31,7 @@ export const askAi = async (url, markup) => {
     }
     const answer = await response.json();
     if (!answer.summary) throw new Error('The AI found too little here to sum up. You can still write your own.');
-    return { summary: answer.summary.trim(), tags: (answer.tags || []).join(',') };
+    return { summary: answer.summary.trim(), tags: answer.tags || [], strongTags: answer.strongTags || [] };
 };
 
 // add-link answers 404 to a wrong key, and 400 "no-url" to a right key with an

@@ -161,6 +161,14 @@ const writeOut = async (summary) => {
     setSummary(summary);
 };
 
+// Keeps the tags already there, and returns the ones that were new.
+const addTags = (tags) => {
+    const chosen = splitTags($('tags').value);
+    const added = tags.filter((tag) => !chosen.includes(tag));
+    $('tags').value = [...chosen, ...added].join(', ');
+    return added;
+};
+
 const useAi = async () => {
     const before = $('summary').value;
     $('ai').disabled = true;
@@ -172,12 +180,14 @@ const useAi = async () => {
     try {
         const markup = [page.title, page.summary, page.text].join('\n').replace(/</g, ' ');
         const answer = await askAi($('url').value.trim(), markup);
-        aiTags = splitTags(answer.tags);
+        const strong = splitTags(answer.strongTags.join(','));
+        aiTags = [...strong, ...splitTags(answer.tags.join(','))];
+        const added = addTags(strong);
         showSuggestions();
         await writeOut(answer.summary);
-        beforeAi = before;
-        $('ai-label').textContent = 'Put my summary back';
-        warn('Check the summary, then pick your tags.');
+        beforeAi = { summary: before, added };
+        $('ai-label').textContent = 'Undo the AI changes';
+        warn('Check the summary and tags before you post.');
     } catch (e) {
         $('ai-label').textContent = 'Ask AI again';
         play($('card'), 'is-shaken');
@@ -190,7 +200,9 @@ const useAi = async () => {
 };
 
 const undoAi = () => {
-    setSummary(beforeAi);
+    $('tags').value = splitTags($('tags').value).filter((tag) => !beforeAi.added.includes(tag)).join(', ');
+    markChosen();
+    setSummary(beforeAi.summary);
     beforeAi = null;
     $('ai-label').textContent = 'Ask AI again';
 };
