@@ -33,5 +33,5 @@ export const addLink = async (apiKey, link) => {
         throw new Error(error || 'The site did not accept this link.');
     }
     // The link is stored before the rebuild starts, so a failure can come after it was saved.
-    throw new Error(`The site answered ${response.status}. The link may still have been saved, so check the links page before you try again.`);
+    throw new Error(`The site had a problem, but may have saved it. Check your links page first.`);
 };

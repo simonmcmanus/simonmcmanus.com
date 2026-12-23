@@ -1,4 +1,5 @@
 import { keyWorks } from './api.js';
+import { burst, play, raiseSun } from './scene.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -12,8 +13,11 @@ $('form').addEventListener('submit', async (event) => {
     try {
         if (await keyWorks(apiKey)) {
             await chrome.storage.local.set({ apiKey });
+            raiseSun(1);
+            burst();
             $('status').textContent = 'The key works and is saved. You can close this tab.';
         } else {
+            play(document.querySelector('.card'), 'is-shaken');
             $('status').textContent = 'The site did not accept that key, so it was not saved.';
         }
     } catch (e) {

@@ -16,3 +16,7 @@ Some employers block Developer mode. If yours does, the extension has to come fr
 - Suggested tags are ones the site already uses that appear in the page.
 - The page is read inside Chrome. Nothing about it is sent until you press **Post link**, and then only the address, title, summary, tags, author and image address.
 - Posting rebuilds the site, and the site then posts the link to Bluesky.
+
+## How it should feel
+
+Simon wants it to feel the same as the site, with as many delightful interactions or more. `scene.js` and `style.css` hold them, and they are all optional: they stop when the device asks for less motion, and the form works without them. The font, colours and doodles are copies of the redesigned site's, so update them here if they change there.

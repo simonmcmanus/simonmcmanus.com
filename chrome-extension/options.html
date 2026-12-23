@@ -7,12 +7,23 @@
     <script type="module" src="options.js"></script>
 </head>
 <body class="settings">
-    <h1>Link poster settings</h1>
+    <header class="hero">
+        <h1 id="heading" tabindex="-1">Settings</h1>
+        <img class="sun" src="art/sun.webp" alt="">
+        <svg class="hills" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <path class="back" d="M0 150C260 60 520 40 800 110S1240 170 1440 60V262H0Z"/>
+            <path class="front" d="M0 90C200 20 420 60 700 150S1200 170 1440 110V262H0Z"/>
+        </svg>
+    </header>
     <form id="form">
-        <label>Your key <input id="key" type="password" autocomplete="off" required></label>
-        <p class="hint">This is the <code>API_KEY</code> value from the site's environment variables in Netlify. It is stored only in this copy of Chrome.</p>
-        <div class="actions"><button id="save">Check and save</button></div>
+        <div class="card">
+            <label><span>Your key</span> <input id="key" type="password" autocomplete="off" required></label>
+            <p>This is the <code>API_KEY</code> value from the site's environment variables in Netlify. It is stored only in this copy of Chrome.</p>
+        </div>
+        <div class="actions">
+            <button class="button" id="save">Check and save</button>
+            <p id="status" role="status"></p>
+        </div>
     </form>
-    <p id="status" role="status"></p>
 </body>
 </html>

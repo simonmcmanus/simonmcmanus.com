@@ -41,7 +41,7 @@ const words = (text) => ` ${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').
 
 // Suggests tags the site already uses, found in the page. Mentions in the title,
 // description and keywords count for much more than mentions in the body.
-export const suggestTags = (page, counts, limit = 8) => {
+export const suggestTags = (page, counts, limit = 6) => {
     const top = words(`${page.title} ${page.summary} ${page.keywords}`);
     const body = words(page.text);
     const mentions = (text, tag) => text.split(words(tag)).length - 1;
