@@ -302,23 +302,28 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
 :root.has-arrived :is(.fan-note, .portrait) { animation: none; }
 ::view-transition-group(root) { animation: none; }
 ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 1; animation: melt .12s linear both; }
-$fold: cubic-bezier(.42, .02, .6, 1);
+// Safari starts the clock a few frames before it draws the first one, so everything waits that long, or the start is lost.
+$wait: .06s;
+::view-transition-old(root) { z-index: 1; animation: melt .22s linear $wait both; }
+// Slows down at the end, so the layers are seen to settle in behind the menu.
+$fold: cubic-bezier(.4, 0, .3, 1);
 ::view-transition-group(sky) { z-index: 2; }
-::view-transition-image-pair(sky) { animation: fold .36s $fold both; }
+::view-transition-image-pair(sky) { animation: fold .46s $fold $wait both; }
 // Counted from the furthest. A fourth goes with the third: with more than three stripes passing, a light page behind dark
 // hills would flash more often than is safe for people with photosensitive epilepsy.
 @for $i from 1 through 4 {
     ::view-transition-group(hill-#{$i}) { z-index: #{2 + $i}; }
-    ::view-transition-image-pair(hill-#{$i}) { animation: fold #{.36s + math.min($i, 3) * .04s} $fold both; }
+    ::view-transition-image-pair(hill-#{$i}) { animation: fold #{.46s + math.min($i, 3) * .06s} $fold $wait both; }
 }
 
-::view-transition-group(menu) { z-index: 8; animation-duration: .4s; }
+// Safari can't leave a change of size to the graphics chip, so only the menu that slid in, which is shorter, grows.
+::view-transition-group(menu) { z-index: 8; animation: none; }
+.had-quick-menu::view-transition-group(menu) { animation: -ua-view-transition-group-anim-menu .4s ease $wait both; }
 ::view-transition-image-pair(menu) { overflow: clip; }
 ::view-transition-old(menu) { inset-block: auto 0; }
 ::view-transition-new(menu) { inset-block: auto 2px; }
 // Quick through the middle, where the words are hard to read.
-::view-transition-old(menu) { z-index: 1; animation: melt .32s cubic-bezier(.8, 0, .2, 1) .04s both; }
+::view-transition-old(menu) { z-index: 1; animation: melt .42s cubic-bezier(.8, 0, .2, 1) $wait both; }
 // Left from further down, where the menu was out of sight: the new page's slides in. Going back to such a place, it slides out.
 ::view-transition-new(menu):only-child { animation: tuck .26s cubic-bezier(.7, 0, .5, .4) .08s both reverse; }
 ::view-transition-old(menu):only-child { animation: tuck .2s ease-in both; }
@@ -332,7 +337,7 @@ $fold: cubic-bezier(.42, .02, .6, 1);
 ::view-transition-old(paper), ::view-transition-new(paper) { width: 100%; height: auto; }
 ::view-transition-old(paper) { animation: slide-off .3s cubic-bezier(.5, .05, .4, 1) both; z-index: 1; }
 
-@keyframes fold { to { transform: translateY(-100vh); } }
+@keyframes fold { to { transform: translateY(calc(var(--lowest, 100vh) * -1)); } }
 @keyframes melt { to { opacity: 0; } }
 @keyframes tuck { to { transform: translateY(-105%); } }
 @keyframes slide-off { to { transform: translateY(-115%); } }

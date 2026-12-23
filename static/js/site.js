@@ -103,11 +103,16 @@ function handOver() {
         if (!viewTransition) return;
         const lifted = opened(activation?.entry?.url);
         if (lifted) card.style.viewTransitionName = 'paper';
-        try { sessionStorage.setItem('sm-card', lifted ? '1' : ''); } catch { /* the card stays on the page */ }
         const inView = hero.matches('.hero') && hero.getBoundingClientRect().bottom > 60;
         root.classList.toggle('has-header', inView);
         ribbons = inView ? makeRibbons() : [];
         document.body.append(...ribbons);
+        // What the next page needs to know, as it runs the move.
+        // The layers go no further than out of sight behind the menu, so that they are seen to slow down.
+        const hidden = scrollY < 50 ? Math.max(0, document.querySelector(':not(.quick-menu) > .topbar').getBoundingClientRect().bottom - 40) : 0;
+        const lowest = Math.max(0, ...ribbons.map((ribbon) => ribbon.getBoundingClientRect().bottom - hidden));
+        const quick = Boolean(document.querySelector('.quick-menu.is-on'));
+        try { sessionStorage.setItem('sm-move', JSON.stringify({ lifted, lowest, quick })); } catch { /* it opens like any other page */ }
     });
     addEventListener('pageshow', () => {
         root.classList.remove('is-leaving');

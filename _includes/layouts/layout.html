@@ -37,8 +37,11 @@
             classList.toggle('is-at-top', scrollY < innerHeight / 2);
             classList.toggle('has-menu', scrollY < 50);
             try {
-                classList.toggle('has-card', Boolean(sessionStorage.getItem('sm-card')));
-                sessionStorage.removeItem('sm-card');
+                const { lifted, lowest, quick } = JSON.parse(sessionStorage.getItem('sm-move')) || {};
+                sessionStorage.removeItem('sm-move');
+                classList.toggle('has-card', Boolean(lifted));
+                classList.toggle('had-quick-menu', Boolean(quick));
+                document.documentElement.style.setProperty('--lowest', `${lowest || innerHeight}px`);
             } catch (error) { /* it opens like any other page */ }
             // Never wait long: the scripts start after this.
             const enough = new Promise((resolve) => setTimeout(resolve, 2000));
