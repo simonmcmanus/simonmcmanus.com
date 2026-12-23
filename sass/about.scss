@@ -1,12 +1,12 @@
 .page-about {
     --hero: #ffb48f; --hero-ink: #3a1d10; --hill-3: #f58d6a; --hill-2: #d9674f; --hill-1: #a8443f; --dusk: #a8443f;
-    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(130px, 16vw, 220px); }
-    .hero .hills { height: clamp(110px, 20vw, 280px); }
-    h1 { font-size: clamp(54px, 8vw, 108px); margin-bottom: 22px; }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(20px, 2.6vw, 38px); padding-bottom: clamp(84px, 10vw, 145px); }
+    .hero .hills { height: clamp(72px, 12vw, 170px); }
+    h1 { font-size: clamp(46px, 5.8vw, 82px); margin-bottom: 16px; }
     .timeline { --first-bg: #fff8ec; --first-shade: #fbe9cf; --dots: #c9936a; --line: #d9674f; }
     .entries { gap: 60px; }
 }
-.portrait-with-rays { position: relative; justify-self: center; width: min(100%, 400px); .portrait { position: relative; transition: scale .6s cubic-bezier(.2, 1.7, .4, 1); } &:hover .portrait { scale: 1.035; } }
+.portrait-with-rays { position: relative; justify-self: center; width: min(100%, 270px); .portrait { position: relative; transition: scale .6s cubic-bezier(.2, 1.7, .4, 1); } &:hover .portrait { scale: 1.035; } }
 .rays { position: absolute; inset: -13.5%; width: 127%; height: 127%; max-width: none; overflow: visible; fill: none; stroke: #ffe3a1; stroke-width: 7; stroke-linecap: round; path { transition: stroke-width .4s; } .portrait-with-rays:hover & path { stroke-width: 12; } }
 .contact { p { margin-top: 12px; } .button { --button: #3a1d10; } }
 .email { font-weight: 600; font-size: 19px; letter-spacing: -.015em; text-underline-offset: 6px; overflow-wrap: anywhere; }
@@ -63,8 +63,23 @@
 @keyframes turn { to { transform: rotate(360deg); } }
 @media (max-width: 820px) {
     .page-about .hero-inner { grid-template-columns: minmax(0, 1fr); }
-    .portrait-with-rays { width: min(74%, 280px); }
+    .portrait-with-rays { width: 150px; }
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .contact { p { padding-right: 104px; } p:has(.email) { padding-right: 0; } .band-art { top: 0; } }
     .question dt .bubble { font-size: 19px; }
+}
+// On a tablet or phone the picture is small and sits beside the title.
+@media (max-width: 820px) {
+    .page-about {
+        .hero-inner { display: block; }
+        .portrait-with-rays { position: absolute; right: 56px; top: 28px; width: 150px; }
+        .hero-words { padding-right: 220px; }
+    }
+}
+@media (max-width: 640px) {
+    .page-about {
+        .hero-words { padding-right: 0; }
+        .portrait-with-rays { right: 34px; top: 24px; width: 100px; }
+        h1 { min-height: 126px; padding-right: 140px; }
+    }
 }

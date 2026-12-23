@@ -55,7 +55,11 @@ img { max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; }
 button, input { font: inherit; }
 h1, h2, h3, h4 { font-weight: 300; text-wrap: balance; }
-h1 { font-size: clamp(54px, 9vw, 122px); line-height: .93; letter-spacing: -.055em; }
+// The words in a header can link to the pages they name.
+// They stay in front of the picture as it rises.
+.hero-words { position: relative; z-index: 1; }
+.hero-words p a { text-decoration-thickness: 2px; &:hover { text-decoration-thickness: 3px; } }
+h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: .93; letter-spacing: -.055em; }
 h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -.035em; }
 main { position: relative; }
 main:focus { outline: none; }
@@ -105,7 +109,7 @@ main:focus { outline: none; }
 
 // The menu. A pen stroke marks the page you are on.
 .topbar {
-    position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding-top: 18px;
+    position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding-top: 12px;
     ul { display: flex; flex-wrap: wrap; gap: 0 clamp(11px, 2vw, 28px); }
     a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600; text-decoration: none; }
     .brand { font-size: 20px; font-weight: 700; }
@@ -130,6 +134,9 @@ main:focus { outline: none; }
 }
 @media (max-width: 350px) { .topbar ul { gap: 0 8px; } .topbar a { font-size: 16px; } }
 @media (max-width: 640px) {
+    // The menu has a row to itself here, so it fills it from margin to margin.
+    .topbar nav { flex: 1 0 100%; }
+    .topbar ul { justify-content: space-between; }
     .quick-menu .brand { display: none; }
     .quick-menu .topbar { padding-bottom: 12px; }
 }
@@ -149,7 +156,7 @@ main:focus { outline: none; }
 .hero-dusk { background: var(--dusk, none); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 
 .hills {
-    position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(90px, 18vw, 250px); pointer-events: none;
+    position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(64px, 10vw, 150px); pointer-events: none;
     svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     svg:nth-last-child(4) { fill: var(--hill-4); }
     svg:nth-last-child(3) { fill: var(--hill-3); }
@@ -240,7 +247,7 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     .is-opening.is-live .hero > .hero-doodle { animation: sun-up 1.9s cubic-bezier(.2, .8, .3, 1.12) both, rock 6s ease-in-out infinite; }
 }
 @keyframes daybreak { 0%, 12% { opacity: 1; } }
-@keyframes first-light { 0%, 25% { color: #fff8ec; } 65% { color: var(--hero-ink); } }
+@keyframes first-light { 0%, 50% { color: #fff8ec; } 64% { color: var(--hero-ink); } }
 @keyframes roll-in { from { translate: 0 var(--from); } }
 @keyframes settle { from { translate: 0 var(--from, 36px); } }
 @keyframes sun-up { from { translate: 0 min(70vh, 480px); } }
