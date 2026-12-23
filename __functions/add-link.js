@@ -1,6 +1,5 @@
 import * as storage from './storage.js'
-import build from './build.js'
-import netlify from './netlify.js'
+import build from '../lib/start-build.js'
 import { extractUniqueTags } from '../lib/get-tags.js'
 
 export default async function(req, context) {

@@ -1,5 +1,5 @@
 import * as storage from './storage.js';
-import build from './build.js';
+import build from '../lib/start-build.js';
 
 // Which notes sit in the top row of Notes, and which parts of notes show on the home page.
 // The page at /pick-notes/ saves them and scripts/update-picks.js builds the site with them.

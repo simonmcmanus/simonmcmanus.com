@@ -1,4 +1,4 @@
-import bluesky from './bluesky';
+import bluesky from '../lib/bluesky.js';
 import * as storage from './storage.js';
 
 const isBluesky = (status) => (link) => link?.notify?.bluesky === status;
