@@ -9,6 +9,7 @@ export const TRICKS = {
     post: [['perspective(300px) translateY(-46%) rotateY(180deg) scale(1.6)', .38], ['perspective(300px) translateY(-46%) rotateY(360deg) scale(1.6)', .7], ['perspective(300px) translateY(0) rotateY(360deg) scale(1.1,.86)', .86], ['perspective(300px) rotateY(360deg)', 1]],
     post2: [['translate(-34%,-50%) rotate(-26deg) scale(1.5)', .24], ['translate(38%,-34%) rotate(22deg) scale(1.55)', .46], ['translate(-22%,-16%) rotate(-14deg) scale(1.4)', .66], ['translate(10%,-4%) rotate(6deg) scale(1.15)', .84]],
     number: [['translateY(-60%) rotate(-14deg) scale(1.5)', .25], ['translateY(6%) scale(1.5,.8)', .45], ['translateY(-24%) rotate(10deg) scale(1.3)', .65], ['translateY(0) scale(1.1,.92)', .85]],
+    bullet: [['translateY(20%) scale(1.3,.6)', .16], ['translateY(-90%) scale(1.15,1.35)', .42], ['translateY(8%) scale(1.5,.8)', .66], ['translateY(-16%) scale(1.05)', .84]],
     postBig: [['translateY(-6%) rotate(-7deg)', .25], ['translateY(-3%) rotate(6deg) scale(1.06)', .5], ['translateY(0) rotate(-3deg)', .75]],
     linkBig: [['scale(1.08,.94)', .2], ['scale(.95,1.08) rotate(5deg)', .45], ['scale(1.05) rotate(-4deg)', .7]],
     talkBig: [['rotate(-9deg) scale(1.05)', .2], ['rotate(6deg) scale(1.08)', .45], ['rotate(-5deg) scale(1.04)', .7]],

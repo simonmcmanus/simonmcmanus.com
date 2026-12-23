@@ -10,6 +10,7 @@ const bands = all('.band');
 const waves = all('.timeline .wave');
 const arts = all('.band-art[data-icon]');
 const indexLinks = all('.post-index a');
+const listItems = all('.page-post .entries :is(.post-opening, .post-body, .post-ending) li');
 const NARROW = 820;
 
 const line = document.querySelector('.line');
@@ -33,12 +34,12 @@ let frame = 0;
 
 // ---- Tricks
 
-function trick(img, name, duration) {
+function trick(img, name, duration, delay = 0) {
     if (!img || !TRICKS[name]) return;
     img.currentTrick?.cancel();
     const steps = TRICKS[name];
     const ends = steps[steps.length - 1][1] < 1 ? [{ transform: 'none' }] : [];
-    img.currentTrick = img.animate([{ transform: 'none' }, ...steps.map(([transform, offset]) => ({ transform, offset })), ...ends], { duration, easing: 'cubic-bezier(.35,.1,.3,1)' });
+    img.currentTrick = img.animate([{ transform: 'none' }, ...steps.map(([transform, offset]) => ({ transform, offset })), ...ends], { duration, delay, easing: 'cubic-bezier(.35,.1,.3,1)' });
 }
 
 function playIcon(entry) {
@@ -59,6 +60,26 @@ function playIcon(entry) {
         [{ opacity: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, offset: .55 }, { opacity: 0, strokeDashoffset: -1 }],
         { duration: scribble ? 1100 : 700, delay: scribble ? 150 : 90 + (i % 2) * 110, easing: 'ease-out' },
     ));
+}
+
+// A list in a post gets drawn bullets, and each one hops and throws sparks the first time the sun draws level with it.
+listItems.forEach((item) => {
+    const list = item.parentElement;
+    const number = list.matches('ol') ? (list.start || 1) + [...list.children].indexOf(item) : '';
+    item.prepend(make(`<span class="bullet" aria-hidden="true"><b>${number}</b></span>`));
+});
+
+function meetItem(item, turn) {
+    const bullet = item.querySelector('.bullet');
+    const sparks = make(`<svg class="sparks" viewBox="0 0 120 120">${SPARKS.link.map((d) => `<path pathLength="1" d="${d}"></path>`).join('')}</svg>`);
+    bullet.prepend(sparks);
+    const delay = turn * 90;
+    trick(bullet.querySelector('b'), 'bullet', 700, delay);
+    sparks.querySelectorAll('path').forEach((path) => path.animate(
+        [{ opacity: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, offset: .55 }, { opacity: 0, strokeDashoffset: -1 }],
+        { duration: 600, delay: delay + 120, easing: 'ease-out' },
+    ));
+    setTimeout(() => sparks.remove(), delay + 800);
 }
 
 // The drawings beside each year are big, so they use the smaller moves.
@@ -113,15 +134,19 @@ function measure() {
         const b = box.getBoundingClientRect();
         return b.top + b.height / 2 - top;
     });
+    const items = listItems.map((item) => {
+        // The middle of its first line, where the bullet goes.
+        return from(item) + 16;
+    });
     const iconRadius = (entries[0] ? entries[0].querySelector('.entry-icon').offsetWidth : 54) * .56;
     const sunRadius = sun.offsetWidth / 2;
     const start = line.offsetTop;
     places = {
-        icons, iconRadius, sunRadius, start, visible,
+        icons, items, iconRadius, sunRadius, start, visible,
         bands: visible.map(from),
         waves: waves.map(from),
-        // The sun comes to rest just past the last icon.
-        end: Math.max(0, ...icons) + sunRadius + iconRadius + 16,
+        // The sun comes to rest just past the last icon, or the last item of a list.
+        end: Math.max(0, ...icons, ...items) + sunRadius + iconRadius + 16,
         narrow: innerWidth <= NARROW,
         year: document.querySelector('.garden-picture img'),
     };
@@ -176,7 +201,7 @@ function draw() {
     const top = timeline.getBoundingClientRect().top;
     const artBoxes = arts.map((art) => art.getBoundingClientRect());
     const gardenTop = places.year ? places.year.parentElement.getBoundingClientRect().top : 0;
-    const { icons, iconRadius, sunRadius, start, end } = places;
+    const { icons, items, iconRadius, sunRadius, start, end } = places;
 
     const wanted = innerHeight * .64 - top;
     const target = Math.min(end, Math.max(start, wanted));
@@ -198,6 +223,14 @@ function draw() {
         if (near !== Boolean(entry.isNear)) { entry.isNear = near; entry.classList.toggle('is-near', near); }
         if (before === null || Math.abs(before - y) < touching - 10) return;
         if (Math.abs(at - y) < touching - 10 || (before < y) !== (at < y)) meet(entry);
+    });
+    let turn = 0;
+    items.forEach((y, i) => {
+        if (at < y || listItems[i].isReached) return;
+        listItems[i].isReached = true;
+        listItems[i].classList.add('is-reached');
+        // Not for the ones that were already above the sun when the page opened, or are off the screen.
+        if (before !== null && top + y > 0) meetItem(listItems[i], turn++);
     });
     before = at;
 

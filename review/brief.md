@@ -33,7 +33,10 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The questions on About read as a chat.
 - Social links are LinkedIn, GitHub, Bluesky and YouTube only.
 - The notes in the header of the Notes page are long enough that their bottoms never show above the hills, even when raised.
+- The Notes page is titled "My notes from tech conferences".
 - Choosing an event on Notes is a staged move: the new event rolls over the old one with a curved edge. Never a fade.
+- In blog posts, each item of a list reacts once as the sun draws level with it: its bullet hops, fills in and throws sparks.
+- A video never sits bare on the page. It shows one still cover in the hand-drawn paper frame, and the player only loads when someone presses play. A talk with a video shows it on the home timeline too.
 - The main pages have a doodle in the header. On Links it is the chain.
 
 ## How it is built
