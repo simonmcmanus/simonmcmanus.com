@@ -36,6 +36,8 @@ if (filters) {
     const waveOf = (band) => (band ? band.querySelector('.wave') : opening);
     let settle = () => {};
     let current;
+    let resized = false;
+    addEventListener('resize', () => { resized = true; });
 
     // Moves the page from the bands it was showing to the ones it shows now. The event that was picked rolls up over the
     // others with a curved edge, or slides down to let them back in. Only whole bands move, which Safari can keep up with.
@@ -66,6 +68,7 @@ if (filters) {
         // What arrives is already drawn. Drawing it on the way in as well is too much for Safari to do smoothly.
         arriving.forEach((node) => node.classList.add('is-seen'));
         const undo = [];
+        resized = false;
         const moves = [];
         const glide = (node, [from, to]) => moves.push(node.animate(
             [{ transform: `translateY(${from}px)` }, { transform: `translateY(${to}px)` }], { duration: 560, easing: 'cubic-bezier(.3, .1, .15, 1)', fill: 'both' },
@@ -100,6 +103,8 @@ if (filters) {
             moves.forEach((one) => one.cancel());
             undo.forEach((one) => one());
             document.documentElement.classList.remove('is-filtering');
+            // The timeline measured itself while things were out of place.
+            if (resized) document.dispatchEvent(new Event('timeline'));
         };
         const mine = settle;
         Promise.all(moves.map((one) => one.finished)).then(() => { if (settle === mine) settle(); }, () => {});
