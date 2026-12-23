@@ -115,6 +115,11 @@ function handOver() {
             clicked.style.viewTransitionName = 'title';
         }
     });
+    addEventListener('pagereveal', (event) => {
+        if (!event.viewTransition || hero.getBoundingClientRect().bottom >= 0) return;
+        root.classList.add('hero-gone');
+        event.viewTransition.finished.finally(() => root.classList.remove('hero-gone'));
+    });
     addEventListener('pageshow', () => {
         root.classList.remove('hero-gone');
         document.querySelectorAll('[style*="view-transition-name"]').forEach((node) => { node.style.viewTransitionName = ''; });
