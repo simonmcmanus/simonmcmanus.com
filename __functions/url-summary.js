@@ -15,6 +15,7 @@ const INSTRUCTIONS = `You help Simon McManus save links to their personal websit
 
 - summary: one or two short, whole sentences on what the page says, 45 words at most. Use plain British English. Name the author if the page does. Leave out praise and advice on who should read it.
 - tags: up to 6 of the most relevant tags, in lower case with UK spelling. Use tags from the known list where they fit. Prefer single words, and use a hyphen where two are needed.
+- strongTags: the few of those tags that are a strong fit, best first: what the page is mainly about, not things it mentions in passing. Usually 1 to 3, and none if nothing clearly fits.
 - author: the author's name, or an empty string if the page doesn't give one.
 
 Use only what the page text says. Never guess from the address. If the text is an error, a login page or a bot check, or is only a placeholder, or says too little to summarise, return an empty summary and no tags.
@@ -26,9 +27,10 @@ const FORMAT = jsonSchemaOutputFormat({
     properties: {
         summary: { type: 'string' },
         tags: { type: 'array', items: { type: 'string' } },
+        strongTags: { type: 'array', items: { type: 'string' } },
         author: { type: 'string' }
     },
-    required: ['summary', 'tags', 'author'],
+    required: ['summary', 'tags', 'strongTags', 'author'],
     additionalProperties: false
 });
 
@@ -71,6 +73,8 @@ const mostUsed = (tags) => {
     return [...counts].sort((a, b) => b[1] - a[1]).slice(0, MAX_KNOWN_TAGS).map(([tag]) => tag);
 };
 
+const tidyTag = (tag) => tag.trim().toLowerCase().replace(/\s+/g, '-');
+
 export const getMeta = async(url, markup, allTags) => {
     const html = await readPage(url, markup);
     const text = stripHtml(html).slice(0, MAX_TEXT_CHARS);
@@ -86,13 +90,15 @@ export const getMeta = async(url, markup, allTags) => {
     if (message.stop_reason !== 'end_turn' || !message.parsed_output) {
         throw new Error(`Claude gave no usable answer: ${message.stop_reason}`);
     }
-    const { summary, tags: found, author } = message.parsed_output;
-    const tags = found.map((tag) => tag.trim().toLowerCase().replace(/\s+/g, '-'));
+    const { summary, tags: found, strongTags: strong, author } = message.parsed_output;
+    const tags = found.map(tidyTag);
     return {
         summary,
         tags,
         // Shortcuts written for the old AI may read "tag", which its prompt asked for.
         tag: tags,
+        // The extension fills these in, and offers the rest of the tags as suggestions.
+        strongTags: [...new Set(strong.map(tidyTag))].filter((tag) => tags.includes(tag)),
         author,
         image: findImage(html)
     };
