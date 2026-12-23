@@ -28,13 +28,6 @@
     &[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #17123d; }
 }
 .note-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; padding-top: 4px; }
-.note-card.is-tall {
-    aspect-ratio: 5/6.6; padding: 4%;
-    // The picture keeps clear of the pen line and fades out, to show that there is more.
-    .note-picture { position: absolute; left: 11.5%; top: 10.5%; width: 77%; height: calc(78.5% - 48px); object-fit: cover; object-position: top; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
-    .whole-note { position: absolute; left: 11.5%; right: 11.5%; bottom: 11%; height: 38px; padding: 0 4px; border-radius: 999px; background: var(--pen); color: #fff; font-size: 15px; font-weight: 600; line-height: 38px; text-align: center; white-space: nowrap; transition: transform .3s var(--spring); }
-}
-.note-tile-link:hover .whole-note { transform: scale(1.04); }
 // While a filter is changing what is shown (notes.js): what stays or arrives rolls over what is leaving.
 .page-notes .bands { position: relative; }
 .wave.is-edge { position: absolute; z-index: 1; left: 0; right: 0; margin: 0; background: none; }

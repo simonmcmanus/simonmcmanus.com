@@ -83,14 +83,7 @@ function note({ note: current }) {
             selectors: { h3: heading ? { innerText: heading } : false, p: lines.length ? lines.map((line) => ({ innerText: line })) : false },
         })),
         '.open-original': { href: current.original },
-        '.more-notes li': others.map((other) => ({
-            selectors: {
-                a: { href: other.url },
-                img: { src: other.cover, srcset: `${other.smallCover} 210w, ${other.cover} 420w` },
-                strong: { innerText: other.title },
-                span: { innerText: other.by },
-            },
-        })),
+        '.more-notes li': others.map((other, i) => noteTile({ ...other, speaker: other.by }, i)),
     }
 }
 
