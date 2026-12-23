@@ -1,0 +1,63 @@
+---
+permalink: post-link/settings/index.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <base href="/post-link/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Post a link: settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="web.css">
+    <script type="module" src="options.js"></script>
+    <script type="module" src="bookmark.js"></script>
+</head>
+<body class="settings web" data-next="Now add the button below.">
+    <header class="hero">
+        <h1 id="heading" tabindex="-1">Settings</h1>
+        <img class="sun" src="art/sun.webp" alt="">
+        <svg class="hills" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <path class="back" d="M0 150C260 60 520 40 800 110S1240 170 1440 60V262H0Z"/>
+            <path class="front" d="M0 90C200 20 420 60 700 150S1200 170 1440 110V262H0Z"/>
+        </svg>
+    </header>
+    <main>
+    <form id="form">
+        <div class="card">
+            <label><span>Your key</span> <input id="key" type="password" autocomplete="off" required></label>
+            <p>This is the <code>API_KEY</code> value from the site's environment variables in Netlify. It is stored only in this browser.</p>
+        </div>
+        <div class="actions">
+            <button class="button" id="save">Check and save</button>
+            <p id="status" role="status"></p>
+        </div>
+    </form>
+    <section class="steps">
+        <h2>Add the button</h2>
+        <p>Drag this to your bookmarks bar. Press Ctrl+Shift+B first if you can't see the bar, or ⌘+Shift+B on a Mac.</p>
+        <p><a class="button" id="bookmark" href="javascript:void(open('https://simonmcmanus.com/post-link/#'+new URLSearchParams({url:location.href,title:document.title}),'_blank','noreferrer,width=480,height=720'))"><img src="art/link.webp" alt="" draggable="false">Post link</a></p>
+        <p id="bookmark-status" role="status"></p>
+        <p>Then press it on any page you want to post. It opens the form with the page's address and title filled in. Nothing is sent until you press <b>Ask AI</b> or <b>Post link</b>.</p>
+        <h3>If dragging doesn't work, or on a phone</h3>
+        <ol>
+            <li>Copy the code below.</li>
+            <li>Bookmark any page and call it Post link.</li>
+            <li>Edit the bookmark and swap its address for the code.</li>
+            <li>On the page you want to post, choose the bookmark. If that does nothing on a phone, type Post link in the address bar and pick it from the list.</li>
+        </ol>
+        <div class="card">
+            <label><span>Code for the bookmark</span> <textarea id="code" rows="4" readonly spellcheck="false">javascript:void(open('https://simonmcmanus.com/post-link/#'+new URLSearchParams({url:location.href,title:document.title}),'_blank','noreferrer,width=480,height=720'))</textarea></label>
+        </div>
+        <div class="copy">
+            <button class="button" id="copy" type="button">Copy the code</button>
+            <p id="copy-status" role="status"></p>
+        </div>
+        <p>You can also open <a href="/post-link/">the form</a> on its own and paste an address in.</p>
+    </section>
+    </main>
+    <noscript><p class="note">This page needs JavaScript to post a link.</p></noscript>
+</body>
+</html>

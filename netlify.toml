@@ -8,6 +8,15 @@
   [headers.values]
     Cache-Control = "public, max-age=300"
 
+# The page Simon posts links from. It holds a key, so nothing from elsewhere may run in it, frame it or reach it.
+[[headers]]
+  for = "/post-link/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+
 # Sketch note images
 [[redirects]]
   from = "/note/*"

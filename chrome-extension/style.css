@@ -189,6 +189,7 @@ textarea { resize: none; field-sizing: content; }
 .button:disabled { background: var(--muted); cursor: default; transform: none; }
 .actions { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 9px 16px 10px; }
 /* Chrome cuts popups off at 600px, so keep the button in view when a long title makes the card taller */
+html { scroll-padding-bottom: 84px; }
 .popup .actions { position: sticky; bottom: 0; z-index: 2; background: linear-gradient(transparent, var(--land) 9px); }
 .robot { flex: none; width: 44px; height: 44px; object-fit: contain; transform-origin: 50% 100%; }
 .actions p { font-size: 14px; font-weight: 500; line-height: 1.35; }
@@ -246,7 +247,12 @@ textarea { resize: none; field-sizing: content; }
     .is-posted h1 { animation: settle .6s var(--settle) both; }
     .posted .card { animation: deal .8s var(--settle) .1s both; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    :root { --lean: 0 !important; }
+    :is(.ai, .button, .suggestions button):hover, :is(.ai, .button):hover img, .card:hover .site-icon { transform: none; }
+    .posted .card:hover { transform: rotate(-2deg); }
+}
 @keyframes sun-up { from { translate: 0 90px; } }
 @keyframes tickle { 25% { translate: 0 -14px; rotate: 90deg; } 60% { translate: 0 3px; rotate: 330deg; } 100% { rotate: 360deg; } }
 @keyframes draw { from { stroke-dashoffset: 1; } }

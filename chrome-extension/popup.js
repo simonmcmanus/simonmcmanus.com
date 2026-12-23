@@ -1,5 +1,6 @@
 import { addLink, askAi, listLinks } from './api.js';
-import { cleanUrl, countTags, findSaved, readPage, splitTags, suggestTags } from './page.js';
+import * as browser from './browser.js';
+import { cleanUrl, countTags, findSaved, splitTags, suggestTags } from './page.js';
 import { burst, play, raiseSun } from './scene.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,6 +14,18 @@ const warn = (message) => {
     play($('robot'), 'is-waving');
 };
 
+const warnIfSaved = () => {
+    const saved = findSaved(links, $('url').value);
+    if (saved) warn(`You already posted this on ${new Date(saved.created).toLocaleDateString('en-GB', { dateStyle: 'long' })}.`);
+    return Boolean(saved);
+};
+
+// A button loses the keyboard's place when it is switched off, so give it back.
+const switchOn = (button) => {
+    button.disabled = false;
+    if (document.activeElement === document.body) button.focus();
+};
+
 // The sun climbs as the link gets its title, summary and tags.
 const showProgress = () => {
     const filled = ['title', 'summary', 'tags'].filter((id) => $(id).value.trim()).length;
@@ -24,11 +37,10 @@ let draftKey;
 let siteTags = [];
 let aiTags = [];
 let beforeAi = null;
+let links = [];
 
 // Chrome closes the popup when you click away, so keep what was typed.
-const saveDraft = () => chrome.storage.session.set({
-    [draftKey]: Object.fromEntries(fields.map((id) => [id, $(id).value]))
-});
+const saveDraft = () => browser.saveDraft(draftKey, Object.fromEntries(fields.map((id) => [id, $(id).value])));
 
 const showSuggestions = () => {
     const tags = [...new Set([...aiTags, ...siteTags])].slice(0, aiTags.length ? 8 : 6);
@@ -70,6 +82,7 @@ const hostOf = (address) => {
 // The site's own icon, or its first letter, like the cards on the links page.
 const showSiteIcon = (address) => {
     const box = $('site-icon');
+    box.classList.remove('has-image');
     box.textContent = hostOf($('url').value).charAt(0).toUpperCase();
     if (!address) return;
     const image = new Image();
@@ -95,31 +108,22 @@ const showPosted = (link) => {
 };
 
 const start = async () => {
-    const { apiKey } = await chrome.storage.local.get('apiKey');
+    const apiKey = await browser.getKey();
     if (!apiKey) {
         $('no-key').hidden = false;
         $('settings').hidden = true;
+        raiseSun(.5);
         return;
     }
 
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    const isWebPage = /^https?:/.test(tab.url || '');
-    draftKey = `draft:${tab.url}`;
+    const opened = await browser.openPage();
+    page = { ...page, ...opened.page };
+    draftKey = `draft:${opened.address}`;
 
-    if (isWebPage) {
-        page.title = tab.title || '';
-        try {
-            const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readPage });
-            page = result || page;
-        } catch (e) {
-            // Chrome doesn't let extensions read some pages. The tab's own title still works.
-        }
-    }
-
-    const { [draftKey]: draft } = await chrome.storage.session.get(draftKey);
-    const values = draft || { url: isWebPage ? cleanUrl(tab.url) : '', title: page.title, summary: page.summary, tags: '' };
+    const draft = await browser.getDraft(draftKey);
+    const values = draft || { url: opened.address && cleanUrl(opened.address), title: page.title, summary: page.summary, tags: '' };
     fields.forEach((id) => { $(id).value = values[id]; });
-    showSiteIcon(tab.favIconUrl);
+    showSiteIcon(opened.icon);
     $('form').hidden = false;
     showProgress();
 
@@ -127,17 +131,20 @@ const start = async () => {
     $('form').addEventListener('input', saveDraft);
     $('form').addEventListener('input', showProgress);
     $('tags').addEventListener('input', markChosen);
+    $('url').addEventListener('change', () => {
+        showSiteIcon();
+        if (!warnIfSaved()) say('This also posts it to Bluesky.');
+    });
     $('form').addEventListener('submit', (event) => {
         event.preventDefault();
         post(apiKey);
     });
 
     try {
-        const links = await listLinks();
+        links = await listLinks();
         siteTags = suggestTags(page, countTags(links));
         showSuggestions();
-        const saved = findSaved(links, $('url').value);
-        if (saved) warn(`You already posted this on ${new Date(saved.created).toLocaleDateString('en-GB', { dateStyle: 'long' })}.`);
+        warnIfSaved();
     } catch (e) {
         warn('Could not load your existing links, so there are no tag suggestions. You can still post.');
     }
@@ -170,6 +177,7 @@ const addTags = (tags) => {
 };
 
 const useAi = async () => {
+    if (!$('url').reportValidity()) return;
     const before = $('summary').value;
     $('ai').disabled = true;
     $('post').disabled = true;
@@ -178,7 +186,7 @@ const useAi = async () => {
     $('ai-label').textContent = 'Reading the page';
     say('This can take a few seconds.');
     try {
-        const markup = [page.title, page.summary, page.text].join('\n').replace(/</g, ' ');
+        const markup = page.text ? [page.title, page.summary, page.text].join('\n').replace(/</g, ' ') : undefined;
         const answer = await askAi($('url').value.trim(), markup);
         const strong = splitTags(answer.strongTags.join(','));
         aiTags = [...strong, ...splitTags(answer.tags.join(','))];
@@ -187,7 +195,7 @@ const useAi = async () => {
         await writeOut(answer.summary);
         beforeAi = { summary: before, added };
         $('ai-label').textContent = 'Undo the AI changes';
-        warn('Check the summary and tags before you post.');
+        if (!warnIfSaved()) warn('Check the summary and tags before you post.');
     } catch (e) {
         $('ai-label').textContent = 'Ask AI again';
         play($('card'), 'is-shaken');
@@ -195,8 +203,8 @@ const useAi = async () => {
             : e instanceof TypeError ? 'Could not reach the site. Check your connection.' : e.message);
     }
     $('summary').readOnly = false;
-    $('ai').disabled = false;
     $('post').disabled = false;
+    switchOn($('ai'));
 };
 
 const undoAi = () => {
@@ -222,10 +230,10 @@ const post = async (apiKey) => {
             image: page.image
         };
         await addLink(apiKey, link);
-        await chrome.storage.session.remove(draftKey);
+        await browser.removeDraft(draftKey);
         showPosted(link);
     } catch (e) {
-        $('post').disabled = false;
+        switchOn($('post'));
         $('form').classList.remove('is-posting');
         play($('card'), 'is-shaken');
         warn(e instanceof TypeError ? 'Could not reach the site. Check your connection, or whether your network blocks it.' : e.message);

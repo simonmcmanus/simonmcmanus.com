@@ -12,6 +12,12 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addPlugin(pluginRss)
     eleventyConfig.addPassthroughCopy({ static: '/' })
 
+    // The posting page is the Chrome extension's form, with its own browser.js
+    const shared = ['api.js', 'options.js', 'page.js', 'popup.js', 'scene.js', 'style.css', 'art']
+    shared.forEach((file) => eleventyConfig.addPassthroughCopy({ [`chrome-extension/${file}`]: `post-link/${file}` }))
+    const own = ['bookmark.js', 'browser.js', 'web.css']
+    own.forEach((file) => eleventyConfig.addPassthroughCopy({ [`post-link/${file}`]: `post-link/${file}` }))
+
     eleventyConfig.addCollection('blog', posts)
     eleventyConfig.addCollection('notes', () => allNotes)
     eleventyConfig.addCollection('linkYears', () => byYear(allLinks))

@@ -1,5 +1,6 @@
-// Talks to the Netlify functions that store the links.
-const API = 'https://simonmcmanus.netlify.app/.netlify/functions';
+// Talks to the Netlify functions that store the links. The posting page is on the same site as them.
+const SITE = window.location.protocol === 'chrome-extension:' ? 'https://simonmcmanus.netlify.app' : '';
+const API = `${SITE}/.netlify/functions`;
 
 const sendLink = (apiKey, link) => fetch(`${API}/add-link`, {
     method: 'POST',
@@ -14,7 +15,7 @@ export const listLinks = async () => {
 };
 
 // Asks the site's url-summary function to read a page. Sending the page's text as "markup"
-// means pages behind a login or a bot check still work.
+// means pages behind a login or a bot check still work. Without it, the function fetches the page.
 export const askAi = async (url, markup) => {
     const response = await fetch(`${API}/url-summary`, {
         method: 'POST',
