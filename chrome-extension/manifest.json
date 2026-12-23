@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "Post to simonmcmanus.com",
+    "version": "1.3.1",
+    "description": "Save the page you are reading to the links on simonmcmanus.com.",
+    "icons": {
+        "16": "icons/16.png",
+        "32": "icons/32.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Post this page to simonmcmanus.com"
+    },
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": true
+    },
+    "commands": {
+        "_execute_action": {
+            "suggested_key": { "default": "Alt+Shift+L" }
+        }
+    },
+    "permissions": ["activeTab", "scripting", "storage"],
+    "host_permissions": ["https://simonmcmanus.netlify.app/*"]
+}
