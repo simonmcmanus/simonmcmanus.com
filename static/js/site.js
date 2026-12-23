@@ -1,9 +1,6 @@
 // Extras for every page. The pages are complete without this file: it adds the menu that slides
 // back in, moving hills and the hand-over between pages.
 const root = document.documentElement;
-// While the page is sliding in, leave the processor to it. The other scripts import this one, so they wait too.
-if (!history.state?.scroll) await window.arrival;
-
 const wantsLess = matchMedia('(prefers-reduced-motion: reduce)');
 
 // True when the device asks for less movement.
@@ -86,6 +83,9 @@ function handOver() {
     addEventListener('pageswap', ({ viewTransition, activation }) => {
         if (viewTransition && card && /^\/notes\/.+/.test(new URL(activation.entry.url).pathname)) card.style.viewTransitionName = 'paper';
     });
+    // The page being left holds still, so the browser can give its time to the move.
+    addEventListener('pageswap', () => root.classList.add('is-leaving'));
+    addEventListener('pageshow', () => root.classList.remove('is-leaving'));
     addEventListener('pageshow', () => { if (card) card.style.viewTransitionName = ''; });
 }
 
@@ -123,16 +123,25 @@ let wasLive = false;
 addEventListener('beforeprint', () => { wasLive = root.classList.contains('is-live'); root.classList.remove('is-live'); });
 addEventListener('afterprint', () => root.classList.toggle('is-live', wasLive));
 
-new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
-addEventListener('scroll', addQuickMenu, { once: true, passive: true });
-moveHills();
-handOver();
-fetchAhead();
-swingSigns();
+async function start() {
+    // While the page is sliding in, leave the processor to it.
+    if (!kept.scroll) await window.arrival;
+    new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
+    addEventListener('scroll', addQuickMenu, { once: true, passive: true });
+    moveHills();
+    handOver();
+    fetchAhead();
+    swingSigns();
 
-// Pages without a timeline can go live straight away. timeline.js decides for the others.
-if (!document.querySelector('.timeline')) {
-    const live = () => root.classList.toggle('is-live', !calm());
-    document.addEventListener('movement', live);
-    live();
+    // Pages without a timeline can go live straight away. timeline.js decides for the others.
+    if (!document.querySelector('.timeline')) {
+        const live = () => root.classList.toggle('is-live', !calm());
+        document.addEventListener('movement', live);
+        live();
+    }
+
+    // The page's own scripts, in order. They import this file, so it must never wait at its top level: Safari then
+    // runs them before this one is ready, and they stop with an error.
+    for (const { href } of document.querySelectorAll('link[rel="modulepreload"]')) await import(href).catch(console.error);
 }
+start();

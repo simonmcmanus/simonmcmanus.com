@@ -35,10 +35,13 @@
             const { classList } = document.documentElement;
             const done = () => classList.remove('is-arriving');
             classList.add('is-arriving', 'has-arrived');
-            window.arrival = viewTransition.finished.then(done, done);
+            // Never wait long: the scripts start after this.
+            const enough = new Promise((resolve) => setTimeout(resolve, 2000));
+            window.arrival = Promise.race([viewTransition.finished, enough]).then(done, done);
         });
     </script>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="modulepreload" href="">
     <script type="module" src="/js/site.js"></script>
     <script type="application/ld+json"></script>
 </head>

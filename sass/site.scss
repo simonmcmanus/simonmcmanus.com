@@ -263,6 +263,7 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     .bands > .band:nth-child(n+4) { visibility: hidden; } // too far down to be seen, so not worth drawing
     *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
 }
+.is-leaving { *, *::before, *::after { animation-play-state: paused !important; } }
 // The move brings these in, so they skip their own entrance.
 :root.has-arrived :is(.fan-note, .portrait) { animation: none; }
 $roll: cubic-bezier(.15, .75, .25, 1);
