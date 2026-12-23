@@ -23,7 +23,7 @@
 [hidden] { display: none !important; }
 
 body { margin: 0; color: var(--ink); background: var(--land); font: 16px/1.4 'Hanken Grotesk', system-ui, sans-serif; }
-body.popup { width: 420px; }
+body.popup { width: 460px; }
 h1, p { margin: 0; }
 h1 { font-size: 50px; font-weight: 300; line-height: 1; letter-spacing: -.055em; }
 h1:focus { outline: none; }
@@ -31,7 +31,7 @@ a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
 :is(a, button, input, textarea):focus-visible { outline: 3px solid #0b1512; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 
 /* The sky, with the sun behind the hills */
-.hero { position: relative; overflow: hidden; height: 110px; padding: 12px 20px; background: var(--sky); transition: height .7s var(--settle); }
+.hero { position: relative; overflow: hidden; height: 102px; padding: 10px 20px; background: var(--sky); transition: height .7s var(--settle); }
 .hero h1 { position: relative; z-index: 2; }
 .settings-link { position: absolute; z-index: 2; top: 14px; right: 20px; font-size: 14px; }
 .hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 50px; }
@@ -62,8 +62,48 @@ a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
     box-shadow: 0 10px 22px -8px rgba(20, 8, 24, .45);
 }
 
-.card label { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.card label { display: block; margin-top: 7px; font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--muted); }
 .card .from label, .settings .card label { margin-top: 0; }
+
+/* scene.js draws the edges of the card and its fields as pen lines */
+.card, .card label { position: relative; isolation: isolate; }
+.is-inked .card { background: none; border-color: transparent; box-shadow: none; }
+.is-inked .card :is(input, textarea) { background: none; border-color: transparent; }
+.pen { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
+.pen path { fill: none; stroke: #a5745a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pen .pen-a { fill: #fff8ec; }
+.pen .pen-b { display: none; }
+.card > .pen { top: 0; left: 0; filter: drop-shadow(0 9px 9px rgba(20, 8, 24, .28)); }
+.card > .pen path { stroke: var(--ink); stroke-width: 3.2; }
+.card > .pen .pen-a { fill: #fff; }
+.card > .pen .pen-b { display: inline; stroke-width: 1.5; }
+.card :is(input, textarea):focus-visible + .pen path { stroke: var(--ink); stroke-width: 2.6; }
+
+/* The AI button shares the line with the summary's label */
+.with-ai { position: relative; }
+.ai {
+    position: absolute;
+    top: -2px;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 12px 0 6px;
+    color: #fff;
+    background: #5b2f9e;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .3s var(--spring);
+}
+.ai img { width: 24px; height: 24px; margin: -5px 0 -1px; object-fit: contain; transform-origin: 50% 100%; transition: transform .3s var(--spring); }
+.ai:hover { transform: translateY(-2px) rotate(-1deg); }
+.ai:hover img { transform: scale(1.35) rotate(-6deg); }
+.ai:disabled { cursor: default; transform: none; }
 
 /* A pen stroke marks the field you are in, as it marks the page in the site's menu */
 .card label span { position: relative; z-index: 1; }
@@ -72,8 +112,8 @@ a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
     position: absolute;
     left: -2px;
     right: -2px;
-    bottom: -5px;
-    height: 7px;
+    bottom: -6px;
+    height: 6px;
     background: #d9512c;
     -webkit-mask: var(--pen-line) 0 0/100% 100% no-repeat;
     mask: var(--pen-line) 0 0/100% 100% no-repeat;
@@ -91,8 +131,8 @@ a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
 input, textarea {
     display: block;
     width: 100%;
-    margin-top: 2px;
-    padding: 5px 9px;
+    margin-top: 9px;
+    padding: 4px 9px;
     color: var(--ink);
     background: #fff8ec;
     border: 1.5px solid #a5745a;
@@ -101,8 +141,10 @@ input, textarea {
     line-height: 1.35;
 }
 
-textarea { resize: none; }
-.card :is(input, textarea):focus-visible { outline: 2.5px solid var(--ink); outline-offset: -1px; box-shadow: none; }
+textarea { resize: none; field-sizing: content; }
+#title { min-height: 1lh; max-height: calc(4lh + 11px); }
+#summary { min-height: calc(2lh + 11px); max-height: calc(4lh + 11px); }
+.card :is(input, textarea):focus-visible { outline: 2px solid transparent; box-shadow: none; }
 #url { color: #9a3324; font-size: 15px; font-weight: 600; }
 #title { font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.012em; }
 
@@ -145,7 +187,9 @@ textarea { resize: none; }
 .button:hover { transform: translateY(-3px) rotate(-1.2deg); }
 .button:hover img { transform: rotate(-14deg) scale(1.12); }
 .button:disabled { background: var(--muted); cursor: default; transform: none; }
-.actions { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 16px 12px; }
+.actions { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 9px 16px 10px; }
+/* Chrome cuts popups off at 600px, so keep the button in view when a long title makes the card taller */
+.popup .actions { position: sticky; bottom: 0; z-index: 2; background: linear-gradient(transparent, var(--land) 9px); }
 .robot { flex: none; width: 44px; height: 44px; object-fit: contain; transform-origin: 50% 100%; }
 .actions p { font-size: 14px; font-weight: 500; line-height: 1.35; }
 
@@ -166,7 +210,7 @@ textarea { resize: none; }
 .burst i:nth-child(4n + 2) { background: #7a4fc0; }
 .burst i:nth-child(4n + 3) { background: #f58d3d; }
 .posted { padding: 0 20px 22px; }
-.posted .card { margin: -14px 6px 18px; position: relative; z-index: 3; transform: rotate(-2deg); }
+.posted .card { margin: -14px 6px 18px; z-index: 3; transform: rotate(-2deg); }
 .posted .card p { overflow-wrap: anywhere; }
 .posted-host { color: #9a3324; font-size: 14px; font-weight: 600; }
 .posted-title { font-size: 19px; font-weight: 600; line-height: 1.28; }
@@ -187,10 +231,13 @@ textarea { resize: none; }
 @media (prefers-reduced-motion: no-preference) {
     .sun { animation: sun-up .9s var(--settle) both; }
     .sun.is-tickled { animation: tickle .9s cubic-bezier(.3, .6, .4, 1); }
+    .card > .pen path { stroke-dasharray: 1; animation: draw .9s ease-in-out .15s both; }
+    .card > .pen .pen-b { animation-duration: .8s; animation-delay: .55s; }
     form .card { animation: lay .6s var(--settle) both; }
     .card.is-shaken { animation: shake .5s ease-in-out; }
     .suggestions button { animation: pop .45s var(--settle) calc(var(--i) * 60ms) both; }
     .suggestions button.is-picked { animation: hop .45s cubic-bezier(.3, .6, .4, 1); }
+    .ai:disabled img { animation: rattle .7s ease-in-out infinite; }
     .is-posting .button img { animation: rattle .5s ease-in-out infinite; }
     .is-posting .card { transform: scale(.985) rotate(-.6deg); transition: transform .4s var(--spring); }
     .robot.is-waving { animation: peek .6s var(--settle), rock .5s ease-in-out .6s 3; }
@@ -202,6 +249,7 @@ textarea { resize: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @keyframes sun-up { from { translate: 0 90px; } }
 @keyframes tickle { 25% { translate: 0 -14px; rotate: 90deg; } 60% { translate: 0 3px; rotate: 330deg; } 100% { rotate: 360deg; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes lay { from { translate: 0 70px; rotate: 3deg; } }
 @keyframes shake { 20%, 60% { translate: -7px 0; rotate: -.6deg; } 40%, 80% { translate: 7px 0; rotate: .6deg; } }
 @keyframes pop { from { scale: 0; } }

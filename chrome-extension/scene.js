@@ -41,3 +41,73 @@ export const burst = () => {
     box.append(...rays);
     document.querySelector('.hero').append(box);
 };
+
+// A wobbly pen line round a box, like the frames round the notes on the site. It is drawn at
+// the box's real size, so the wobble stays the same however tall the box gets. "pass" picks
+// a different wobble, and "loose" is how far the pen strays.
+const penLine = (width, height, pass, loose) => {
+    let step = pass * 7;
+    const stray = () => Math.sin(++step * 2.4 + pass) * loose;
+    const corner = Math.min(13, height / 3);
+    const side = (fromX, fromY, toX, toY) => {
+        const pieces = Math.max(1, Math.round(Math.hypot(toX - fromX, toY - fromY) / 75));
+        return Array.from({ length: pieces + 1 }, (_, index) => [
+            fromX + (toX - fromX) * index / pieces + (fromX === toX ? stray() : 0),
+            fromY + (toY - fromY) * index / pieces + (fromY === toY ? stray() : 0)
+        ]);
+    };
+    const points = [
+        ...side(corner, 0, width - corner * 1.3, 0),
+        ...side(width, corner * 1.1, width, height - corner * .8),
+        ...side(width - corner, height, corner * 1.2, height),
+        ...side(0, height - corner, 0, corner * .8)
+    ];
+    // The pen runs on past where it started, as a hand would.
+    points.push([corner * .7, loose * 1.2], [corner * 2.6, -loose * .9]);
+
+    const at = (index) => points[Math.max(0, Math.min(points.length - 1, index))];
+    const round = (number) => number.toFixed(1);
+    return points.slice(1).reduce((line, [x, y], index) => {
+        const [startX, startY] = at(index);
+        const [beforeX, beforeY] = at(index - 1);
+        const [afterX, afterY] = at(index + 2);
+        return `${line}C${[
+            startX + (x - beforeX) / 6, startY + (y - beforeY) / 6,
+            x - (afterX - startX) / 6, y - (afterY - startY) / 6,
+            x, y
+        ].map(round).join(' ')}`;
+    }, `M${points[0].map(round).join(' ')}`);
+};
+
+const svg = (name) => document.createElementNS('http://www.w3.org/2000/svg', name);
+
+const frame = (box, pass) => {
+    const isCard = box.classList.contains('card');
+    const picture = svg('svg');
+    picture.setAttribute('class', 'pen');
+    picture.setAttribute('aria-hidden', 'true');
+    const lines = [pass, pass + 1].map((_, index) => {
+        const line = svg('path');
+        line.setAttribute('class', index ? 'pen-b' : 'pen-a');
+        line.setAttribute('pathLength', 1);
+        return line;
+    });
+    picture.append(...lines);
+    if (isCard) box.prepend(picture);
+    else box.after(picture);
+
+    new ResizeObserver(() => {
+        const { offsetWidth: width, offsetHeight: height } = box;
+        if (!width) return;
+        Object.assign(picture.style, {
+            left: isCard ? 0 : `${box.offsetLeft}px`,
+            top: isCard ? 0 : `${box.offsetTop}px`,
+            width: `${width}px`,
+            height: `${height}px`
+        });
+        lines.forEach((line, index) => line.setAttribute('d', penLine(width, height, pass + index, isCard ? 1.9 : .9)));
+    }).observe(box);
+};
+
+document.querySelectorAll('.card, .card input, .card textarea').forEach((box, index) => frame(box, index + 1));
+root.classList.add('is-inked');

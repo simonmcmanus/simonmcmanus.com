@@ -22,8 +22,11 @@
                 <span class="site-icon" id="site-icon" aria-hidden="true"></span>
                 <label><span>Address</span> <input id="url" type="url" required></label>
             </div>
-            <label><span>Title</span> <textarea id="title" rows="2" required></textarea></label>
-            <label><span>Summary</span> <textarea id="summary" rows="3"></textarea></label>
+            <label><span>Title</span> <textarea id="title" rows="1" required></textarea></label>
+            <div class="with-ai">
+                <label><span>Summary</span> <textarea id="summary" rows="2"></textarea></label>
+                <button class="ai" id="ai" type="button"><img src="art/robot.webp" alt=""><span id="ai-label">Ask AI for a summary and tags</span></button>
+            </div>
             <label><span>Tags, separated by commas</span> <input id="tags" autocomplete="off" spellcheck="false"></label>
             <div class="suggestions" id="suggestions" role="group" aria-label="Suggested tags"></div>
         </div>

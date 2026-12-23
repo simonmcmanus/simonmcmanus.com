@@ -14,7 +14,8 @@ Some employers block Developer mode. If yours does, the extension has to come fr
 
 - The title and summary come from the page's own title and description.
 - Suggested tags are ones the site already uses that appear in the page.
-- The page is read inside Chrome. Nothing about it is sent until you press **Post link**, and then only the address, title, summary, tags, author and image address.
+- **Ask AI** sends the page's address and text to the site's `url-summary` function, which passes them to OpenAI. The summary it writes can be edited or undone, and its tags are offered as suggestions. It needs credit on the OpenAI account.
+- Otherwise the page stays inside Chrome until you press **Post link**, which sends the address, title, summary, tags, author and image address.
 - Posting rebuilds the site, and the site then posts the link to Bluesky.
 
 ## How it should feel
