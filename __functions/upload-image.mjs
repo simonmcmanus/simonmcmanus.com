@@ -1,7 +1,7 @@
 import { Buffer } from "buffer";
 import * as storage from './storage.js';
 import slugify from 'slugify';
-import build from './build.js';
+import build from '../lib/start-build.js';
 import sharp from 'sharp';
 const upload = storage.upload
 
