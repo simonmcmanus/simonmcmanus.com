@@ -83,8 +83,8 @@
                 318,
                 440
             ],
-            "width": 440,
-            "height": 225
+            "width": 720,
+            "height": 358
         },
         {
             "image": "amplifies",
@@ -115,9 +115,23 @@
             "height": 212
         },
         {
+            "image": "trust",
+            "note": "matej-pfajfar-building-for-reliability-05-06-2026",
+            "words": "The anatomy of trust: competence, integrity, reliability",
+            "ink": "#7a5af0",
+            "box": [
+                60,
+                160,
+                276,
+                250
+            ],
+            "width": 720,
+            "height": 305
+        },
+        {
             "image": "biggie",
             "note": "charles-duncan-how-to-grow-engineers-into-great-leaders-05-06-2026",
-            "words": "The more money, the more problems",
+            "words": "It’s like the more money we come across, the more problems we face. Biggie Smalls",
             "ink": "#7d6be0",
             "box": [
                 28,
@@ -125,8 +139,8 @@
                 302,
                 1104
             ],
-            "width": 494,
-            "height": 394,
+            "width": 1200,
+            "height": 963,
             "big": true
         },
         {
@@ -144,6 +158,20 @@
             "height": 211
         },
         {
+            "image": "why",
+            "note": "priya-athipalti-escaping-the-feature-factory-03-06-2026",
+            "words": "You need to know why: product engineering",
+            "ink": "#b35bd0",
+            "box": [
+                8,
+                770,
+                328,
+                920
+            ],
+            "width": 720,
+            "height": 347
+        },
+        {
             "image": "linear",
             "note": "priya-athipalti-escaping-the-feature-factory-03-06-2026",
             "words": "Progress will not always be linear",
@@ -154,8 +182,22 @@
                 326,
                 1250
             ],
-            "width": 621,
-            "height": 280
+            "width": 720,
+            "height": 341
+        },
+        {
+            "image": "early",
+            "note": "charles-duncan-how-to-grow-engineers-into-great-leaders-05-06-2026",
+            "words": "Invest early in leadership",
+            "ink": "#1d1d28",
+            "box": [
+                45,
+                695,
+                280,
+                840
+            ],
+            "width": 720,
+            "height": 414
         }
     ],
     "tech-show-london": [
@@ -170,8 +212,8 @@
                 322,
                 1060
             ],
-            "width": 517,
-            "height": 273
+            "width": 720,
+            "height": 414
         },
         {
             "image": "asset",
@@ -184,8 +226,8 @@
                 324,
                 3056
             ],
-            "width": 598,
-            "height": 292
+            "width": 720,
+            "height": 336
         },
         {
             "image": "crumble",
@@ -248,16 +290,16 @@
         {
             "image": "web2",
             "note": "sacha-judd-the-good-internet-1763239680809",
-            "words": "Web 2.0",
+            "words": "Then along came Web 2.0: user generated content, corporates making money from our content, via ads",
             "ink": "#4f4acb",
             "box": [
                 10,
-                773,
+                748,
                 318,
                 1002
             ],
-            "width": 427,
-            "height": 318
+            "width": 720,
+            "height": 590
         },
         {
             "image": "product",
@@ -314,8 +356,8 @@
                 322,
                 1102
             ],
-            "width": 720,
-            "height": 284
+            "width": 1000,
+            "height": 416
         },
         {
             "image": "launch",
