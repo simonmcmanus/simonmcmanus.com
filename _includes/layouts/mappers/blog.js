@@ -1,5 +1,5 @@
 const { count, dayOf, describePost, isMe, opening, byYear } = require('../../../lib/catalogue')
-const { doodle, jsonLd, tagLink, turn, wave } = require('./shared')
+const { doodle, frameVideos, jsonLd, tagLink, turn, wave } = require('./shared')
 
 const SHOWN = 5
 const UNDERLINES = ['M2 9C60 3 130 12 200 6S300 4 318 8', 'M2 6C70 12 120 2 190 8S290 11 318 5', 'M3 8C50 2 90 11 160 7S280 3 317 9']
@@ -35,7 +35,7 @@ function blog(data) {
 
 // Splits a post at its headings, so that each part can sit on the timeline.
 function partsOf(content) {
-    let html = content.replace(/<(\/?)h1\b/g, '<$1h2')
+    let html = frameVideos(content).replace(/<(\/?)h1\b/g, '<$1h2')
     if (!/<h2\b/.test(html)) html = html.replace(/<(\/?)h[34]\b/g, '<$1h2')
     html = html
         .replace(/<img(?![^>]*\balt=)/g, '<img alt=""')
@@ -97,13 +97,14 @@ function post(data) {
 function postHead(data) {
     const hasCode = /class="language-/.test(data.content)
     const date = data.page.date.toISOString()
+    const hasVideo = data.content.includes('video-card')
     const article = data.content.slice(data.content.indexOf('<article'), data.content.indexOf('</article>'))
     const description = data.summary && data.summary.length <= 160 ? data.summary : opening(data.summary || article.replace(/<b>\d+<\/b>/g, ''))
     return {
         description,
         ogType: 'article',
-        styles: [...data.styles, ...(hasCode ? ['code'] : [])],
-        scripts: [...data.scripts, ...(hasCode ? ['code'] : [])],
+        styles: [...data.styles, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : [])],
+        scripts: [...data.scripts, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : [])],
         structuredData: jsonLd({
             '@type': 'BlogPosting',
             headline: data.title,

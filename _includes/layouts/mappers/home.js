@@ -1,5 +1,5 @@
 const { allLinks, allNotes, count, dayOf, describePost, events, noteById } = require('../../../lib/catalogue')
-const { doodle, extractCard, jsonLd, letters, wave } = require('./shared')
+const { doodle, extractCard, jsonLd, letters, videoCard, videoIn, wave } = require('./shared')
 
 const KIND = { note: 'Sketch notes', link: 'Link', post: 'Post', talk: 'Talk' }
 const NUMBERS = 'No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split(' ')
@@ -19,9 +19,9 @@ function entriesFor(year, data) {
     const links = allLinks.filter((link) => link.date.startsWith(year.year)).slice(0, year.links || 0)
         .map((link) => ({ kind: 'link', date: link.date, title: link.title, note: link.host, url: link.url }))
     const chosen = year.posts || {}
-    const posts = data.collections.blog.map(describePost)
+    const posts = data.collections.blog.map((item) => ({ ...describePost(item), item }))
         .filter((post) => post.date.startsWith(year.year) && (!year.posts || chosen[lastPart(post.url)]))
-        .map((post) => ({ kind: post.tags.includes('talks') ? 'talk' : 'post', date: post.date, title: post.title, note: chosen[lastPart(post.url)] || post.summary, url: post.url }))
+        .map((post) => ({ kind: post.tags.includes('talks') ? 'talk' : 'post', date: post.date, title: post.title, note: chosen[lastPart(post.url)] || post.summary, url: post.url, video: videoIn(post.item.templateContent) }))
     return [...drawn, ...links, ...posts].sort((a, b) => (a.date < b.date ? 1 : -1))
 }
 
@@ -36,6 +36,7 @@ const entry = (item, picture) => ({
             className: item.extracts.some((extract) => extract.big) ? 'has-big' : [3, 5, 6].includes(item.extracts.length) ? 'in-threes' : false,
             selectors: { '.extract': item.extracts.map((extract, i) => extractCard(extract, noteById.get(extract.note), i)) },
         } : false,
+        '.entry-video': item.video ? videoCard(item.video) : false,
         '.entry-picture': picture ? {} : false,
     },
 })

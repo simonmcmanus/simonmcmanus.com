@@ -1,5 +1,6 @@
 // Selectors for the pieces that more than one page uses.
 const { LEFT, RIGHT, WIDE_FRAMES, TALL_FRAMES } = require('./drawings')
+const videos = require('../../../_data/videos.json')
 const { hasPage, isMe, labelOf, byMonth } = require('../../../lib/catalogue')
 
 const turn = (list, i) => list[i % list.length]
@@ -34,6 +35,20 @@ const extractCard = (extract, note, i) => ({
         '.note-title': { innerText: note.title },
         '.note-speaker': { innerText: note.speaker },
     },
+})
+
+// Finds the YouTube video in a post, if _data/videos.json has a cover for it.
+const EMBED = /<iframe\b[^>]*youtube(?:-nocookie)?\.com\/embed\/([\w-]+)[^>]*><\/iframe>/
+const videoIn = (html) => {
+    const [, id] = EMBED.exec(html) || []
+    return videos[id] && { id, ...videos[id] }
+}
+const videoCard = ({ id, title, cover, width, height, ink }) => `<a class="recording video-card" style="--pen: ${ink}" href="https://www.youtube.com/watch?v=${id}" data-youtube="${id}" data-title="${title}">`
+    + `<span class="cover"><img src="${cover}" alt="Play the video: ${title}" width="${width}" height="${height}" loading="lazy"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span>`
+    + `<svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="${WIDE_FRAMES[0]}"></path><path class="pen-b" d="${WIDE_FRAMES[1]}"></path></svg></a>`
+const frameVideos = (html) => html.replace(new RegExp(EMBED, 'g'), (embed) => {
+    const video = videoIn(embed)
+    return video ? videoCard(video) : embed
 })
 
 const TILE_TILT = [-1.1, 0.8, -0.5, 1.2, -0.7, 0.6]
@@ -86,4 +101,4 @@ const savedMonths = (items, subject) => byMonth(items).map((month) => ({
 
 const jsonLd = (data) => JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')
 
-module.exports = { doodle, extractCard, jsonLd, letters, noteTile, savedCard, savedMonths, tagLink, turn, wave }
+module.exports = { doodle, extractCard, frameVideos, jsonLd, letters, noteTile, savedCard, savedMonths, tagLink, turn, videoCard, videoIn, wave }

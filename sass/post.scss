@@ -49,7 +49,24 @@
     span { font-size: 17px; color: #b9cdc1; }
     strong { font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -.02em; }
 }
+// timeline.js draws these over the ordinary bullets and numbers, which stay for everyone else.
+.bullet { display: none; }
 .is-live {
+    :is(.post-opening, .post-body, .post-ending) li {
+        --dot: #e39a2d; --dot-ink: #0e2a22; position: relative;
+        &::marker { color: transparent; }
+        &:nth-child(4n + 2) { --dot: #c4402f; --dot-ink: #fff; }
+        &:nth-child(4n + 3) { --dot: #5a4bd4; --dot-ink: #fff; }
+        &:nth-child(4n) { --dot: #3f7040; --dot-ink: #fff; }
+    }
+    .bullet {
+        position: absolute; left: -1.3em; top: calc(.8em - 8px); display: block; width: 16px; height: 16px;
+        b { display: block; height: 100%; border: 3px solid var(--dot); border-radius: 52% 48% 55% 45% / 47% 54% 46% 53%; transition: background-color .3s .1s; }
+    }
+    li.is-reached > .bullet b { background: var(--dot); }
+    ol > li > .bullet { left: -1.75em; top: calc(.8em - 13px); width: 26px; height: 26px; b { display: grid; place-items: center; border-width: 2px; font-size: 14px; line-height: 1; font-weight: 600; } }
+    ol > li.is-reached > .bullet b { color: var(--dot-ink); }
+    ol { padding-left: 1.75em; }
     .under { clip-path: inset(0 100% 0 0); transition: clip-path .9s ease-in-out .15s; }
     .entry.is-reached .under { clip-path: inset(0); }
 }
