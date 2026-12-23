@@ -37,4 +37,5 @@
     .words { padding-top: 12px; }
     .page-note .hero-doodle { top: auto; bottom: 64px; right: 8%; }
 }
-@media (min-width: 761px) and (min-height: 860px) { .words.is-short { position: sticky; top: -260px; } }
+// Short word lists stay beside the drawing: once their last line is in view, they stop there.
+@media (min-width: 761px) { .words.is-short { position: sticky; top: min(24px, calc(100vh - 1120px)); } }

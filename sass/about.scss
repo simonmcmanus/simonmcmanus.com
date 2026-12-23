@@ -9,7 +9,7 @@
 .portrait-with-rays { position: relative; justify-self: center; width: min(100%, 400px); .portrait { position: relative; transition: scale .6s cubic-bezier(.2, 1.7, .4, 1); } &:hover .portrait { scale: 1.035; } }
 .rays { position: absolute; inset: -13.5%; width: 127%; height: 127%; max-width: none; overflow: visible; fill: none; stroke: #ffe3a1; stroke-width: 7; stroke-linecap: round; path { transition: stroke-width .4s; } .portrait-with-rays:hover & path { stroke-width: 12; } }
 .contact { p { margin-top: 12px; } .button { --button: #3a1d10; } }
-.email { font-weight: 600; font-size: 19px; letter-spacing: -.015em; text-underline-offset: 6px; white-space: nowrap; }
+.email { font-weight: 600; font-size: 19px; letter-spacing: -.015em; text-underline-offset: 6px; overflow-wrap: anywhere; }
 .about-heading { margin-top: -6px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.04; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .tile {

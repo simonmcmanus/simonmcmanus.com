@@ -12,6 +12,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The spread of notes at the top of Notes, the pop-up and the event filters stay.
 - The fan of notes slides behind a wavy hill as you scroll, never a straight cut. Drawings never overlap: the sun tucks away as it reaches an icon.
 - Full notes sit in an ink frame with clear white padding, and fade out at the bottom above a full width "Whole note" button.
+- The first page of a visit opens with a sunrise: stars fade, hills roll in, the sun comes up. Later pages in the same visit use the page transitions instead.
 - Scroll animation is wanted and is part of the character. Reviewers should make it safe, fast and optional, not argue for removing it.
 
 ## Content

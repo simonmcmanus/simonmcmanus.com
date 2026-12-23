@@ -1,6 +1,7 @@
 ---
 date: 2007-11-09
 title: Latest Database design for ccTiddly
+description: The database diagram and SQL for ccTiddly, in November 2007.
 tags: ["BT","ccTiddly","database design","mysql","Osmosoft","phpmyadmin","SimonMcManus","post"]
 ---
 [![erm2.jpg](https://simonmcmanus.files.wordpress.com/2007/11/erm2.jpg)](https://simonmcmanus.files.wordpress.com/2007/11/erm2.jpg "erm2.jpg")  

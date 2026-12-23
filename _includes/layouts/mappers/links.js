@@ -90,7 +90,7 @@ function linkYear(data) {
 
 const linkYearHead = ({ linkYear: { year, items } }) => ({
     title: `Links from ${year}`,
-    description: `The ${count(items.length, 'link')} Simon McManus saved in ${year}, grouped by month, each with a short summary and its subjects.`,
+    description: `The ${count(items.length, 'link')} Simon McManus saved in ${year}, grouped by month, many with a short summary.`,
 })
 
 function subject(data) {
@@ -117,7 +117,7 @@ const bySimon = (items) => {
 
 const subjectHead = ({ subject: { tag, items, indexed } }) => ({
     title: `${nameOf(tag)}: ${tally(items)}`,
-    description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus, newest first.`,
+    description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus${items.length > 1 ? ', newest first' : ''}.`,
     hidden: !indexed,
 })
 

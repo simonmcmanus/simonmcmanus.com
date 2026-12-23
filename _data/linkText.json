@@ -156,7 +156,7 @@
  {
   "url": "https://medium.com/@vaidehijoshi/crafting-better-code-reviews-1a5fc00a9312",
   "title": "Crafting Better Code Reviews – Vaidehi Joshi",
-  "summary": "He intersection between humans and technology has never been simple or easy. This truth is particularly evident when it comes to the humans who create technology."
+  "summary": "The intersection between humans and technology has never been simple or easy. This is particularly evident when it comes to the humans who create technology."
  },
  {
   "url": "https://gist.github.com/tjoskar/2163985",
@@ -686,7 +686,7 @@
  {
   "url": "https://www.selikoff.net/2016/07/10/workspace-jenkins-pipelines/",
   "title": "where did the workspace go in jenkins pipelines",
-  "summary": "“I was encountering an odd problem and needed to see what files were in a Jenkins workspace. For a freestyle job, this is easy; you just click on ‘workspace.”"
+  "summary": "“I was encountering an odd problem and needed to see what files were in a Jenkins workspace.”"
  },
  {
   "url": "https://stackoverflow.com/questions/44657896/jenkins-pipeline-jenkinsfile-node-and-pipeline-directives",
@@ -779,7 +779,7 @@
  {
   "url": "https://collectiveidea.com/blog/archives/2013/10/21/debugging-firefox-failures-on-travis",
   "title": "Debugging Firefox Failures on Travis",
-  "summary": "“Sure enough, the test in question threw up a dialog, a dialog I had never seen before: ‘This web page is being redirected to a new location.”"
+  "summary": "“Sure enough, the test in question threw up a dialog, a dialog I had never seen before.”"
  },
  {
   "url": "https://meowni.ca/font-style-matcher/",
@@ -857,7 +857,7 @@
  },
  {
   "url": "https://wiki.jenkins.io/pages/viewpage.action?pageId=66453698",
-  "summary": "Jenkins provides machine-consumable remote access API to its functionalities. Currently it comes in three flavors: XML JSON with JSONP support Python."
+  "summary": "Jenkins provides a machine-consumable remote access API to its functionality, in three flavours: XML, JSON with JSONP support, and Python."
  },
  {
   "url": "https://github.com/Netflix/atlas/wiki/Alerting-Philosophy",
@@ -965,7 +965,7 @@
  {
   "url": "https://www.quora.com/Why-does-my-dog-prefer-to-puke-on-carpet",
   "title": "Why does my dog prefer to puke on carpet?",
-  "summary": "Tions of the esophagus which cause one to vomit can sometimes be sort of violent (it is a reflex contraction, after all), and no one has an easy time controlling their body movements gracefully when throwing up. In these situation."
+  "summary": "Vomiting can be sort of violent, as it is a reflex contraction, and no one has an easy time moving gracefully while it happens."
  },
  {
   "url": "http://devexpress.github.io/testcafe/documentation/recipes/running-tests-in-firefox-and-chrome-using-travis-ci.html",
@@ -1115,7 +1115,7 @@
  },
  {
   "url": "https://github.com/browserslist/browserslist",
-  "summary": "The config to share target browsers and Node.js versions between different front-end tools. It is used in: Autoprefixer Babel postcss-preset-env eslint-plugin-compat stylelint-no-unsupported-browser-features postcss-normalize."
+  "summary": "The config to share target browsers and Node.js versions between different front-end tools, such as Autoprefixer and Babel."
  },
  {
   "url": "https://www.deque.com/blog/creating-accessible-svgs/",
@@ -1577,12 +1577,13 @@
  },
  {
   "url": "https://blog.lichter.io/posts/sending-emails-through-nuxtjs/",
-  "title": "Sending emails through Nuxt.js"
+  "title": "Sending emails through Nuxt.js",
+  "summary": "You may know the Express app with Nuxt.js as its renderer. You can also use Express inside a serverMiddleware."
  },
  {
   "url": "https://blog.lichter.io/posts/my-take-on-using-nuxt-with-an-api/",
   "title": "My take on using Nuxt with an API",
-  "summary": "“Programmatic approach we will do the opposite and use Nuxt inside Express (or, as stated before, any other Node.js framework).If you already have an Express instance running and need Nu.”"
+  "summary": "Using Nuxt inside Express, or any other Node.js framework, when you already have an Express instance running."
  },
  {
   "url": "https://vuejsdevelopers.com/2017/09/17/vue-js-avoid-dom-templates/",
@@ -1659,7 +1660,7 @@
  {
   "url": "https://indieweb.org/Events",
   "title": "Events",
-  "summary": "Welcome to upcoming IndieWeb events, listing indieweb-related events, and events with indieweb sessions!."
+  "summary": "Upcoming IndieWeb events, and other events with IndieWeb sessions."
  },
  {
   "url": "https://plot.ly/javascript/uirevision/",
@@ -1706,7 +1707,7 @@
  {
   "url": "https://vuejs.org/v2/guide/instance.html",
   "title": "The Vue Instance",
-  "summary": "Every Vue application starts by creating a new Vue instanc."
+  "summary": "Every Vue application starts by creating a new Vue instance."
  },
  {
   "url": "https://developerhowto.com/2018/12/29/build-a-rest-api-with-node-js-and-express-js/",
@@ -1733,7 +1734,7 @@
  {
   "url": "https://bytemaster.io/use-express-with-nuxt-js",
   "title": "Use Express with Nuxt.js",
-  "summary": "If you are using Nuxt.js chances are you have had some experience with express one way or another. Maybe your planning a Nuxt.js project and are wondering how extensible it is."
+  "summary": "If you are using Nuxt.js, chances are you have had some experience with Express one way or another. Maybe you’re planning a Nuxt.js project and are wondering how extensible it is."
  },
  {
   "url": "https://bellroy.com/products/classic-backpack-plus/venture/ash",
@@ -1824,7 +1825,7 @@
  },
  {
   "url": "https://webcomponents.dev/",
-  "summary": "Reusable Web Components and Design Systems are hardBuilding, Maintaining and Sharing reusable Web Components or Design Systems are expensive tasks."
+  "summary": "Building, maintaining and sharing reusable web components or design systems are expensive tasks."
  },
  {
   "url": "https://www.voices.com/blog/planning-your-podcast/",
@@ -2232,7 +2233,7 @@
  },
  {
   "url": "http://www.thedarksideof.io/",
-  "summary": ".io is the TLD for the Chagos Archipelago.50 years ago, the UK Government deported all Chagossians."
+  "summary": ".io is the top-level domain for the Chagos Archipelago. 50 years ago, the UK Government deported all Chagossians."
  },
  {
   "url": "https://www.theatlantic.com/technology/archive/2015/11/programmers-should-not-call-themselves-engineers/414271/",
@@ -2319,7 +2320,7 @@
  {
   "url": "https://ariya.io/2016/09/anatomy-of-a-bug-report",
   "title": "Anatomy of a Bug Report",
-  "summary": "Ed in a step-by-step fashion. Each step must be clear to everyone who is familiar with the product but not necessarily aware of the problem yet."
+  "summary": "The steps in a bug report must be clear to everyone who is familiar with the product but not necessarily aware of the problem yet."
  },
  {
   "url": "https://www.lightningmaps.org/#m=oss;t=3;s=0;o=0;b=;ts=0;",
@@ -2424,7 +2425,7 @@
  {
   "url": "https://candor.co/hiring-freezes/?ref=producthunt",
   "title": "[LIVE] Who's freezing hiring from coronavirus",
-  "summary": "List of companys and their hiring status."
+  "summary": "A list of companies and their hiring status."
  },
  {
   "url": "https://www.business2community.com/strategy/there-is-no-spotify-model-for-scaling-agile-02284278",
@@ -2456,7 +2457,7 @@
  {
   "url": "https://www.essex.police.uk/tua/tell-us-about/c19/tell-us-about-possible-breach-coronavirus-measures/",
   "title": "Tell us about a possible breach of coronavirus (Covid-19) measures",
-  "summary": "“Please make sure you’ve read and understand the guidance on the 'stay at homeExternal Link' measures. Only tell us about something if you feel there is a significant issue or serious breach of the restrictions.”"
+  "summary": "“Only tell us about something if you feel there is a significant issue or serious breach of the restrictions.”"
  },
  {
   "url": "https://engineering.mixmax.com/blog/troubleshooting-npm-link/",
@@ -2474,7 +2475,7 @@
  },
  {
   "url": "https://www.ianvisits.co.uk/blog/2020/04/16/the-origins-of-graves-and-burials-being-six-feet-under/",
-  "summary": "He grave. In fact, many graves today are dug far deeper than six feet, as coffins are often stacked sometimes three deep in a single plot to save space, or reuse a plot after a suitable period of time."
+  "summary": "Many graves today are dug far deeper than six feet, as coffins are often stacked, sometimes three deep, in a single plot to save space."
  },
  {
   "url": "https://engineering.mixmax.com/blog/rollup-externals/",
@@ -2605,7 +2606,7 @@
  },
  {
   "url": "https://dependabot.com/docs/config-file/#version_requirement_updates",
-  "summary": "You can configure multiple projects and languages from a file named config.yml. The config.yml file is located in a folder named .dependabot at the root of your repository. All available configration options are documented below."
+  "summary": "How to configure multiple projects and languages from one file, config.yml, in a .dependabot folder at the root of your repository."
  },
  {
   "url": "https://success.docker.com/article/getting-started-with-kafka",
@@ -2653,7 +2654,7 @@
  {
   "url": "https://nodejs.org/api/worker_threads.html",
   "title": "Worker Threads",
-  "summary": "The worker_threads module enables the use of threads that execute JavaScript in parallel. To access it."
+  "summary": "The worker_threads module enables the use of threads that execute JavaScript in parallel."
  },
  {
   "url": "https://www.tensorflow.org/install",
@@ -2824,7 +2825,7 @@
  },
  {
   "url": "https://github.com/auduno/clmtrackr",
-  "summary": "Clmtrackr is a javascript library for fitting facial models to faces in videos or images. It currently is an implementation of constrained local models fitted by regularized landmark mean-shift, as described in Jason M."
+  "summary": "A JavaScript library for fitting facial models to faces in videos or images."
  },
  {
   "url": "https://poloclub.github.io/ganlab/",
@@ -2842,7 +2843,7 @@
  {
   "url": "https://www.forestersarmsloughton.co.uk/",
   "title": "Foresters Arms Loughton",
-  "summary": "“We are now offering takeaways throughout lockdown. Please call 02085 025 087 to order or use the button below.”"
+  "summary": "“We are now offering takeaways throughout lockdown.”"
  },
  {
   "url": "https://www.gov.uk/find-coronavirus-local-restrictions",
@@ -4353,5 +4354,17 @@
  {
   "url": "https://isellsoap.github.io/specificity-visualizer/",
   "summary": "A visual way to analyse the specificity of selectors in CSS."
+ },
+ {
+  "url": "https://drive.google.com/file/d/1TjTkgSzGQXtFxro5vdInUUIpsmJPdCiO/view",
+  "summary": "The Netflix experimentation platform was founded on two ideas: that democratising contributions lets it scale more efficiently, and that non-distributed computation of causal models leads to rapid innovation in statistics."
+ },
+ {
+  "url": "https://animxyz.com/#sandbox",
+  "summary": "The first composable CSS animation toolkit."
+ },
+ {
+  "url": "https://medium.com/flawless-app-stories/everything-you-need-to-know-about-loading-animations-10db7f9b61e",
+  "summary": "By default, users expect a fast reaction from the digital products they’re working with."
  }
 ]

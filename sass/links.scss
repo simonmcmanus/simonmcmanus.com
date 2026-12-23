@@ -10,8 +10,6 @@
 }
 .month { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
 .saved-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-// A year can hold hundreds of links, so months far off screen are only drawn when they get close.
-.page-year .saved-list { content-visibility: auto; contain-intrinsic-size: auto 900px; overflow-clip-margin: 48px; }
 .saved {
     position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 16px; background: #fff; color: #2b0d1c;
     border: 2.5px solid #2b0d1c; border-radius: 13px 17px 12px 16px/16px 12px 17px 13px; box-shadow: 0 10px 22px -8px rgba(20, 8, 24, .45); transition: transform .35s cubic-bezier(.2, 1.2, .3, 1), box-shadow .3s;
