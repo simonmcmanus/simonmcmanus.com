@@ -1,14 +1,14 @@
 .page-links {
     --hero: #ff9a62; --hero-ink: #2b0d1c; --hill-2: #f0744a; --hill-1: var(--first-bg); --dusk: #7a2d45;
     --button: var(--gold); --button-ink: #2b0d1c;
-    .hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: clamp(6px, .8vw, 12px); padding-bottom: clamp(56px, 6.8vw, 98px); }
+    .hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: clamp(16px, 1.8vw, 28px); padding-bottom: clamp(56px, 6.8vw, 98px); }
     h1 { font-size: clamp(44px, 5vw, 72px); line-height: .98; overflow-wrap: anywhere; }
     .hero .hills { height: clamp(54px, 7.4vw, 108px); }
     // On top of the words' box, so that pointing at it sets it jangling.
-    .hero-doodle { z-index: 2; right: max(12%, 50% - 548px); top: clamp(66px, 6vw, 86px); width: clamp(76px, 8.8vw, 122px); height: auto; }
+    .hero-doodle { z-index: 2; right: max(12%, 50% - 548px); top: clamp(72px, 6.6vw, 96px); width: clamp(76px, 8.8vw, 122px); height: auto; }
     // The menu has a row of its own on phones, so the chain starts lower.
     @media (max-width: 640px) {
-        .hero-doodle { right: 9%; top: 98px; width: 66px; }
+        .hero-doodle { right: 9%; top: 106px; width: 66px; }
         .hero:has(.hero-doodle) .hero-count { padding-right: 96px; }
     }
     .hero .button { --button: #2b0d1c; --button-ink: #fff; }
@@ -37,9 +37,9 @@
     .saved:hover & { transform: scale(1.18) rotate(-6deg); }
 }
 .saved-link {
-    text-decoration: none; padding-bottom: 5px; background: linear-gradient(#d9512c, #d9512c) 0 100%/0 3px no-repeat; transition: background-size .45s cubic-bezier(.3, .7, .2, 1);
+    text-decoration: none; line-height: 1.42; background: linear-gradient(#d9512c, #d9512c) 0 96%/0 2px no-repeat; transition: background-size .45s cubic-bezier(.3, .7, .2, 1);
     &::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-    .saved:hover &, &:focus-visible { background-size: 100% 3px; }
+    .saved:hover &, &:focus-visible { background-size: 100% 2px; }
 }
 .saved-summary { font-size: 17px; line-height: 1.45; color: #5b3a45; }
 .saved-tags { margin-top: 4px; }

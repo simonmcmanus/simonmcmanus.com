@@ -1,7 +1,7 @@
 .page-home {
     --hero: #ffc24b; --hero-ink: #0e2a22; --hill-4: #d99a35; --hill-3: #5d7d3c; --hill-2: #275541; --hill-1: #0e2a22; --dusk: #f0803f;
-    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 20px 40px; align-items: center; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(70px, 7.8vw, 112px); }
-    h1 { font-size: clamp(50px, 6.6vw, 92px); margin-bottom: 18px; }
+    .hero-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 20px 40px; align-items: center; padding-top: clamp(20px, 2.4vw, 38px); padding-bottom: clamp(70px, 7.8vw, 112px); }
+    h1 { font-size: clamp(50px, 6.6vw, 92px); margin-bottom: 20px; }
     .portrait { justify-self: center; width: min(100%, clamp(240px, 23vw, 330px)); }
     .opening-inner { padding-top: 8px; padding-bottom: 0; }
     .opening + .bands .band:first-child .band-inner { padding-top: 28px; }
@@ -34,12 +34,11 @@
 .over-garden { position: absolute; left: 0; right: 0; top: 100%; z-index: 1; background: none; .wave-shade { fill: var(--shade); } .wave-fill { fill: var(--bg); } }
 .page-home .line { bottom: calc(var(--wave) / -2); }
 
-// On a narrow screen the picture is small and sits beside the title.
 // On a tablet or phone the picture is small and sits beside the title.
 @media (max-width: 920px) {
     .page-home {
         .hero-inner { display: block; }
-        .portrait { position: absolute; right: 40px; top: 14px; width: 190px; }
+        .portrait { position: absolute; right: 40px; top: 20px; width: 190px; }
         .hero-words { min-height: 190px; padding-right: 210px; }
     }
 }

@@ -55,6 +55,8 @@ img { max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; }
 button, input { font: inherit; }
 h1, h2, h3, h4 { font-weight: 300; text-wrap: balance; }
+// The words in a header can link to the pages they name.
+.hero-words p a { text-decoration-thickness: 2px; &:hover { text-decoration-thickness: 3px; } }
 h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: .93; letter-spacing: -.055em; }
 h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -.035em; }
 main { position: relative; }

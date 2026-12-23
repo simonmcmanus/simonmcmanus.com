@@ -1,6 +1,6 @@
 .page-post {
     --hero: #bfe3ea; --hero-ink: #0e2a22; --hill-4: #9ccbc4; --hill-3: #79a866; --hill-2: #4b7f4a; --hill-1: #f3f6ec;
-    .hero-inner { display: flex; flex-direction: column; gap: 10px; padding-top: clamp(14px, 1.8vw, 28px); padding-bottom: clamp(64px, 8.4vw, 120px); }
+    .hero-inner { display: flex; flex-direction: column; gap: 14px; padding-top: clamp(22px, 2.8vw, 42px); padding-bottom: clamp(64px, 8.4vw, 120px); }
     h1 { font-size: clamp(38px, 5.4vw, 76px); line-height: .96; overflow-wrap: break-word; }
     .post-date { font-size: 18px; }
     .hero-doodle { right: 12%; bottom: clamp(26px, 4.4vw, 64px); width: clamp(72px, 9.4vw, 134px); }
@@ -45,9 +45,9 @@
 .other-posts {
     background: var(--forest); color: var(--pale);
     .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 56px; padding-block: 48px 64px; }
-    a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; &:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
+    a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; &:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
     span { font-size: 17px; color: #b9cdc1; }
-    strong { font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -.02em; }
+    strong { font-size: 28px; line-height: 1.25; font-weight: 400; letter-spacing: -.02em; }
 }
 // timeline.js draws these over the ordinary bullets and numbers, which stay for everyone else.
 .bullet { display: none; }
