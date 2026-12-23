@@ -19,6 +19,8 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Recent activity leads the home page. Engineering principles must not be front and centre.
 - Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row.
 - The site also has blog, blog post and links pages.
+- Link summaries stay on the links page. They need fixing: whole sentences, British spelling, and true to the page they describe.
+- 2025 is the year Simon started drawing notes at talks, so the timeline can say so.
 - Social links are LinkedIn, GitHub, Bluesky and YouTube only.
 
 ## Fix as part of the redesign
