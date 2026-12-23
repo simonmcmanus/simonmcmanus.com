@@ -15,7 +15,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Full notes sit in an ink frame with clear white padding, and fade out at the bottom above a full width "Whole note" button.
 - The first page of a visit opens with a sunrise: stars fade, hills roll in, the sun comes up. Later pages in the same visit use the page transitions instead.
 - No pause button: Simon asked for it to go (2026-12-23). The reduced motion setting on the device is what stops movement, and it must stop all of it. Don't ask for the button back.
-- Pages change with a staged move, never a fade: the old page is pulled up and away like a sheet, with a hem of hills in its own header's colours, and the new page is already there behind it, standing still. It has to work from far down a page too.
+- Pages change with a staged move, never a plain fade: the old page is pulled up and away like a sheet, with a hem of hills in its own header's colours, and the new page is already there behind it, standing still. The old page is solid as it sets off, then thins quickly as it rises and is gone well before the top. It must not fade from the very start, or it reads as a plain fade. It has to work from far down a page too.
 - Scroll animation is wanted and is part of the character. Reviewers should make it safe, fast and optional, not argue for removing it.
 
 ## Content
