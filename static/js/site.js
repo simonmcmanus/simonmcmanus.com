@@ -32,9 +32,6 @@ function addQuickMenu() {
     copy.querySelector('nav').setAttribute('aria-label', 'Quick menu');
     menu.append(copy);
     menu.inert = true;
-    const colours = getComputedStyle(hero);
-    menu.style.setProperty('--hero', colours.backgroundColor);
-    menu.style.setProperty('--hero-ink', colours.color);
     document.body.append(menu);
     let last = scrollY;
     addEventListener('scroll', () => {
@@ -45,6 +42,22 @@ function addQuickMenu() {
         menu.inert = !on;
         last = scrollY;
     }, { passive: true });
+}
+
+// Keeps the sky right on a page that is left open. layout.html decides what it should be.
+function followTheClock() {
+    let settled = 0;
+    const look = () => {
+        const sky = window.skyNow();
+        if (document.hidden || root.dataset.sky === sky) return;
+        root.classList.add('is-turning');
+        root.dataset.sky = sky;
+        clearTimeout(settled);
+        settled = setTimeout(() => root.classList.remove('is-turning'), 4500);
+    };
+    setInterval(look, 60000);
+    document.addEventListener('visibilitychange', look);
+    addEventListener('pageshow', look);
 }
 
 // Depth: the further a hill is, the more it lags behind the scroll, and each drifts sideways at its own pace.
@@ -162,6 +175,7 @@ async function start() {
     new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
     addEventListener('scroll', addQuickMenu, { once: true, passive: true });
     moveHills();
+    followTheClock();
     fetchAhead();
     swingSigns();
 
