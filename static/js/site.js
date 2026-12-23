@@ -64,7 +64,9 @@ function moveHills() {
         if (!y && !moved) return;
         moved = y > 0;
         hills.forEach((hill, i) => { if (i) hill.style.transform = y ? `translate(${(y * DRIFT[i] * innerWidth / 1440).toFixed(1)}px, ${(y * LAG[i]).toFixed(1)}px) scaleX(var(--spare))` : ''; });
-        if (art) art.style.translate = y ? `0 ${(y * (art.matches('.fan') ? .5 : .35)).toFixed(1)}px` : '';
+        // On narrow screens the portrait is beside the title, so moving it would take it under the words.
+        const still = innerWidth <= 920 && art?.matches('.portrait, .portrait-with-rays');
+        if (art) art.style.translate = y && !still ? `0 ${(y * (art.matches('.fan') ? .5 : .35)).toFixed(1)}px` : '';
         dusk.style.opacity = Math.min(.3, y / 1500).toFixed(3);
     };
     const kick = () => { waiting = waiting || requestAnimationFrame(draw); };
@@ -77,10 +79,11 @@ function moveHills() {
 function makeHem() {
     const colours = getComputedStyle(hero);
     const of = (name) => colours.getPropertyValue(name).trim();
+    const [low, high] = of('--hill-3') ? ['--hill-2', '--hill-3'] : ['--hill-1', '--hill-2'];
     const edges = [
-        ['rgba(10, 14, 30, .2)', 'M0 100H1440V196C1180 262 900 178 640 214S200 250 0 190Z'],
-        [of('--hill-2') || of('--hill-1'), 'M0 100H1440V176C1160 246 920 160 640 192S210 232 0 172Z'],
-        [of('--hill-3') || colours.backgroundColor, 'M0 100H1440V146C1200 208 960 138 660 160S220 202 0 146Z'],
+        ['rgba(10, 14, 30, .12)', 'M0 100H1440V196C1180 262 900 178 640 214S200 250 0 190Z'],
+        [of(low) || of('--hill-2'), 'M0 100H1440V176C1160 246 920 160 640 192S210 232 0 172Z'],
+        [of(high), 'M0 100H1440V146C1200 208 960 138 660 160S220 202 0 146Z'],
         [colours.backgroundColor, 'M0 46C240 2 430 76 720 40S1190 6 1440 52V112C1220 176 940 104 680 126S230 166 0 116Z'],
     ];
     return make(`<div class="hem" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="none">${edges.map(([fill, edge]) => `<path fill="${fill}" d="${edge}"/>`).join('')}</svg></div>`);
@@ -147,12 +150,12 @@ addEventListener('beforeprint', () => { wasLive = root.classList.contains('is-li
 addEventListener('afterprint', () => root.classList.toggle('is-live', wasLive));
 
 async function start() {
+    handOver(); // first, for anyone who clicks before the page has finished arriving
     // While the page is sliding in, leave the processor to it.
     if (!kept.scroll) await window.arrival;
     new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
     addEventListener('scroll', addQuickMenu, { once: true, passive: true });
     moveHills();
-    handOver();
     fetchAhead();
     swingSigns();
 
