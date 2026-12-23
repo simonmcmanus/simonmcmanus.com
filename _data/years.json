@@ -22,6 +22,7 @@
         "motion": "bob",
         "note": "The year I started drawing what I heard at talks.",
         "posts": {
+            "tracking-repository-health-at-scale": "A talk I gave at LDX3 London",
             "kiss-complexity-killed-the-cat": "A talk I gave at the Trainline Tech Summit the year before"
         }
     },
