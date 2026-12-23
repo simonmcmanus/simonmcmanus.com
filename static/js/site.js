@@ -73,20 +73,43 @@ function moveHills() {
     kick();
 }
 
-// Opening a sketch note: its card grows into the full drawing. The rest of the move is in site.scss.
+// The bottom edge of the page as it is pulled away: hills in the colours of its header, and a shadow under them.
+function makeHem() {
+    const colours = getComputedStyle(hero);
+    const of = (name) => colours.getPropertyValue(name).trim();
+    const edges = [
+        ['rgba(10, 14, 30, .2)', 'M0 100H1440V196C1180 262 900 178 640 214S200 250 0 190Z'],
+        [of('--hill-2') || of('--hill-1'), 'M0 100H1440V176C1160 246 920 160 640 192S210 232 0 172Z'],
+        [of('--hill-3') || colours.backgroundColor, 'M0 100H1440V146C1200 208 960 138 660 160S220 202 0 146Z'],
+        [colours.backgroundColor, 'M0 46C240 2 430 76 720 40S1190 6 1440 52V112C1220 176 940 104 680 126S230 166 0 116Z'],
+    ];
+    return make(`<div class="hem" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="none">${edges.map(([fill, edge]) => `<path fill="${fill}" d="${edge}"/>`).join('')}</svg></div>`);
+}
+
+// Leaving for another page of the site. Opening a sketch note: its card grows into the full drawing. The rest is in site.scss.
 function handOver() {
     let card = null;
+    let hem = null;
     document.addEventListener('click', ({ target }) => {
         const link = target.closest('a[href*="/notes/"]');
         card = link?.querySelector('.note-card, img');
     });
+    const opened = (address) => card && address && /^\/notes\/.+/.test(new URL(address).pathname);
     addEventListener('pageswap', ({ viewTransition, activation }) => {
-        if (viewTransition && card && /^\/notes\/.+/.test(new URL(activation.entry.url).pathname)) card.style.viewTransitionName = 'paper';
+        // The page being left holds still, so the browser can give its time to the move.
+        root.classList.add('is-leaving');
+        if (!viewTransition) return;
+        const lifted = opened(activation?.entry?.url);
+        if (lifted) card.style.viewTransitionName = 'paper';
+        try { sessionStorage.setItem('sm-card', lifted ? '1' : ''); } catch { /* the card stays on the page */ }
+        hem ||= makeHem();
+        document.body.append(hem);
     });
-    // The page being left holds still, so the browser can give its time to the move.
-    addEventListener('pageswap', () => root.classList.add('is-leaving'));
-    addEventListener('pageshow', () => root.classList.remove('is-leaving'));
-    addEventListener('pageshow', () => { if (card) card.style.viewTransitionName = ''; });
+    addEventListener('pageshow', () => {
+        root.classList.remove('is-leaving');
+        hem?.remove();
+        if (card) card.style.viewTransitionName = '';
+    });
 }
 
 // Fetches the next page before it is asked for, so the browser has it in its cache by the time of the click. (Safari has no
