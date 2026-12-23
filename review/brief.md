@@ -18,6 +18,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 ## Content
 
 - Simon is an Engineering Manager, not a Senior Engineering Manager.
+- The home page intro calls him an engineering leader, not his job title, and the site his playground.
 - No phone number anywhere.
 - Recent activity leads the home page. Engineering principles must not be front and centre.
 - Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row.
