@@ -247,6 +247,8 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     svg { flex: none; fill: currentColor; }
 }
 
+@media (max-width: 350px) { .sign-name { gap: 10px; font-size: 24px; } }
+
 @media (prefers-reduced-motion: no-preference) {
     .signpost:has(.sign:hover) .bird-body { animation: hop .5s cubic-bezier(.3, .6, .4, 1) 1; }
     .is-live .hero-doodle { transform-origin: 50% 90%; animation: rock 6s ease-in-out infinite; }

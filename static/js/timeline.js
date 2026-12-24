@@ -105,9 +105,11 @@ document.addEventListener('pointerover', (event) => {
 // ---- Showing things as they come on screen
 
 const seen = new IntersectionObserver((changes) => changes.forEach(({ target, isIntersecting }) => {
-    if (target.matches('.band')) target.classList.toggle('is-on', isIntersecting);
     if (isIntersecting) target.classList.add('is-seen');
 }), { rootMargin: '0px 0px -5% 0px' });
+
+// A band's drawings only move while it is on screen, and start just before, so that nobody sees them jump into place.
+const awake = new IntersectionObserver((changes) => changes.forEach(({ target, isIntersecting }) => target.classList.toggle('is-on', isIntersecting)), { rootMargin: '10% 0px' });
 
 document.addEventListener('focusin', ({ target }) => {
     for (let node = target.closest('.entry, .band'); node; node = node.parentElement.closest('.entry, .band')) node.classList.add('is-seen');
@@ -174,7 +176,7 @@ function measure() {
     done.style.height = `${places.end - start}px`;
     if (colours) line.style.setProperty('--line-colours', colours);
     entries.forEach((entry) => seen.observe(entry));
-    visible.forEach((band) => seen.observe(band));
+    visible.forEach((band) => { seen.observe(band); awake.observe(band); });
 }
 
 // ---- Every frame of a scroll
@@ -306,4 +308,11 @@ document.addEventListener('movement', start);
 document.addEventListener('timeline', refit); // another script changed what the timeline holds
 start();
 new ResizeObserver(() => { if (timeline.offsetHeight !== height) refit(); }).observe(timeline);
-addEventListener('resize', refit);
+// Phones change the height of the window whenever their address bar folds away, in the middle of a scroll. Nothing on the
+// page moves when they do, so it is only measured again for a new width.
+let width = innerWidth;
+addEventListener('resize', () => {
+    if (innerWidth === width) { kick(); return; }
+    width = innerWidth;
+    refit();
+});
