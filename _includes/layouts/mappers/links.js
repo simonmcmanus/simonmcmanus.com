@@ -1,4 +1,5 @@
 const { aboutOf, allLinks, allTopics, byYear, count, labelOf, nameOf } = require('../../../lib/catalogue')
+const { cardFor } = require('../../../lib/cards')
 const { doodle, letters, savedMonths, wave } = require('./shared')
 
 const SHOWN = 4
@@ -97,6 +98,15 @@ const near = (title, list, name = nameOf) => (list.length ? {
     },
 } : false)
 
+const linksHead = ({ page }) => cardFor(page.url, {
+    theme: 'links',
+    heading: 'Links worth keeping',
+    above: 'By year and subject',
+    below: 'Saved by Simon McManus',
+    icon: 'link',
+    alt: 'Links worth keeping, saved by Simon McManus, with a drawing of a chain',
+})
+
 const linkYearHead = ({ linkYear: { year, items } }) => ({
     title: `Links from ${year}`,
     description: `The ${count(items.length, 'link')} Simon McManus saved in ${year}, grouped by month, many with a short summary.`,
@@ -122,11 +132,24 @@ const bySimon = (items) => {
     return `${inWords(Object.keys(verbs).filter((type) => kinds.has(type)).map((type) => verbs[type]))} by`
 }
 
+// A topic shares with its newest notes in a fan. The other tags have no picture of their own.
+const topicCard = (tag, items) => {
+    const drawings = items.filter((item) => item.type === 'note').slice(0, 3)
+    return cardFor(`/tags/${tag}/`, {
+        theme: 'links',
+        heading: nameOf(tag),
+        above: tally(items),
+        below: 'Simon McManus',
+        ...(drawings.length ? { notes: drawings.map((note) => note.share), pen: '#7a2d45' } : { icon: 'link' }),
+        alt: `${nameOf(tag)}: ${tally(items)}, with a drawing of ${drawings.length ? 'notes from tech conferences' : 'a chain'}`,
+    })
+}
+
 const subjectHead = ({ subject: { tag, items, indexed, isTopic } }) => ({
-    image: isTopic ? (items.find((item) => item.share) || {}).share : undefined,
+    ...(isTopic ? topicCard(tag, items) : {}),
     title: `${nameOf(tag)}: ${tally(items)}`,
     description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus${items.length > 1 ? ', newest first' : ''}.`,
     hidden: !indexed,
 })
 
-module.exports = { links, linkYear, linkYearHead, subject, subjectHead }
+module.exports = { links, linksHead, linkYear, linkYearHead, subject, subjectHead }

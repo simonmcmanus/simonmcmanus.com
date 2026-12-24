@@ -17,6 +17,7 @@ Simon McManus's personal site. Eleventy 1 with Sizlate layouts, Sass, and Netlif
 - `/pick-notes/` is where Simon chooses the top row of Notes and the home page extracts. The `note-picks` function keeps the choices, and `scripts/update-picks.js` writes them over `_data/topNotes.json` and `_data/extracts.json` when the site builds. Once Simon has saved, those two files only supply the pictures for extracts, matched by `image`, so changing which notes or extracts they list does nothing on the live site. A deploy preview starts from the live choices but saves its own.
 - `_data/links.json` and `_data/notes.json` are older than the live site.
 - A video in a post becomes a framed cover when `_data/videos.json` has its YouTube id, or its address on this site. Without an entry it stays a plain player.
+- Each note, post and main page has its own picture for when it is shared, drawn by `lib/cards.js` at the end of every build. A page's `Head` mapper asks for it with `cardFor()`. A video's `speaker` in `_data/videos.json` is the part of its cover to show. Pages without one, such as a year of links or a tag, use Simon's photo.
 - Pictures of a site's icon live in `static/icons/sites/`. A site without one gets its first letter.
 - Sketch note images are served from the live site by a Netlify function, even in a local build. Changes to that function only show on a deploy preview.
 

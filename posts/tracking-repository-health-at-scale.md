@@ -2,7 +2,6 @@
 date: 2025-08-15
 title: Tracking repository health at scale
 summary: How we use observability dashboards at Trainline to define, see and improve the health of our repositories. A talk I gave at LDX3 London 2025.
-image: /pictures/talk-repository-health.jpg
 tags: ["trainline", "observability", "platform", "simonmcmanus", "talks", "post"]
 ---
 

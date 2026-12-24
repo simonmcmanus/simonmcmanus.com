@@ -1,5 +1,6 @@
 const { count, dayOf, describePost, isMe, opening, byYear } = require('../../../lib/catalogue')
-const { doodle, frameVideos, jsonLd, moreOn, tagLink, turn, wave } = require('./shared')
+const { cardFor } = require('../../../lib/cards')
+const { doodle, frameVideos, jsonLd, moreOn, tagLink, turn, videoIn, wave } = require('./shared')
 
 const SHOWN = 5
 const UNDERLINES = ['M2 9C60 3 130 12 200 6S300 4 318 8', 'M2 6C70 12 120 2 190 8S290 11 318 5', 'M3 8C50 2 90 11 160 7S280 3 317 9']
@@ -32,6 +33,15 @@ function blog(data) {
         '.wave:not(.ridge)': wave(3, 'sky'),
     }
 }
+
+const blogHead = ({ page }) => cardFor(page.url, {
+    theme: 'blog',
+    heading: 'Blog',
+    above: 'Every post since 2007',
+    below: 'Simon McManus',
+    icon: 'sun',
+    alt: 'Blog: every post by Simon McManus since 2007, with a drawing of a smiling sun',
+})
 
 // Splits a post at its headings, so that each part can sit on the timeline.
 function partsOf(content) {
@@ -95,7 +105,36 @@ function post(data) {
     }
 }
 
+// A talk shows Simon giving it. Any other post gets the colours and the doodle of its year on the timeline.
+function postCard({ collections, page, title, years }) {
+    const { templateContent } = collections.blog.find((item) => item.url === page.url)
+    const date = page.date.toISOString().slice(0, 10)
+    const video = videoIn(templateContent)
+    if (video) {
+        return cardFor(page.url, {
+            theme: 'talk',
+            heading: title,
+            above: `A talk at ${video.event}`,
+            below: 'Simon McManus',
+            talk: { cover: video.cover, ...video.speaker },
+            pen: '#5a2d72',
+            alt: `${title}. Simon McManus giving a talk at ${video.event}`,
+        })
+    }
+    const band = years.find((year) => year.year <= date.slice(0, 4)) || years[years.length - 1]
+    const icon = band.year === date.slice(0, 4) ? band.art : 'post'
+    return cardFor(page.url, {
+        theme: band.theme,
+        heading: title,
+        above: dayOf(date),
+        below: 'Simon McManus',
+        icon,
+        alt: `${title}, a post from ${dayOf(date)}`,
+    })
+}
+
 function postHead(data) {
+    const card = postCard(data)
     const hasCode = /class="language-/.test(data.content)
     const date = data.page.date.toISOString()
     const hasVideo = data.content.includes('video-card')
@@ -103,6 +142,7 @@ function postHead(data) {
     const description = data.summary && data.summary.length <= 160 ? data.summary : opening(data.summary || article.replace(/<b>\d+<\/b>/g, ''))
     return {
         description,
+        ...card,
         ogType: 'article',
         styles: [...data.styles, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : [])],
         scripts: [...data.scripts, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : [])],
@@ -111,10 +151,11 @@ function postHead(data) {
             headline: data.title,
             description,
             datePublished: date,
+            image: `https://simonmcmanus.com${card.image}`,
             url: `https://simonmcmanus.com${data.page.url}`,
             author: { '@type': 'Person', name: 'Simon McManus', url: 'https://simonmcmanus.com/' },
         }),
     }
 }
 
-module.exports = { blog, post, postHead }
+module.exports = { blog, blogHead, post, postHead }
