@@ -34,6 +34,15 @@ function blog(data) {
     }
 }
 
+const blogHead = ({ page }) => cardFor(page.url, {
+    theme: 'blog',
+    heading: 'Blog',
+    above: 'Every post since 2007',
+    below: 'Simon McManus',
+    icon: 'sun',
+    alt: 'Blog: every post by Simon McManus since 2007, with a drawing of a smiling sun',
+})
+
 // Splits a post at its headings, so that each part can sit on the timeline.
 function partsOf(content) {
     let html = frameVideos(content).replace(/<(\/?)h1\b/g, '<$1h2')
@@ -148,4 +157,4 @@ function postHead(data) {
     }
 }
 
-module.exports = { blog, post, postHead }
+module.exports = { blog, blogHead, post, postHead }
