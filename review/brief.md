@@ -30,6 +30,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The site also has blog, blog post, links, talks and about pages, a page for each sketch note with its words typed out, a page for each year of links, and a page for each tag.
 - Link summaries stay on the links page. They need fixing: whole sentences, British spelling, and true to the page they describe.
 - Notes can be searched by the words in the drawings, the talk, the speaker or the event. A result quotes the matching line and opens the note at that part. (The rule against search is for Links.)
+- Notes, links, posts and talks on the same topic lead to each other, so that people keep exploring (Simon's ask, 2026-12-24). Notes and posts end with "More on" their topic, and ten topics have a fuller tag page with all four kinds on it. The list of topics is at the bottom of Links, above the pile, never at the top.
 - 2025 is the year Simon started drawing notes at talks, so the timeline can say so.
 - Links are grouped by month. No search or tag row at the top: tags sit on each link. The whole pile, with a stack for each year, goes at the bottom.
 - Each talk has one still cover, and plays in place.
@@ -44,6 +45,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - On a phone the menu spreads across the full width of the page.
 - When the words in a header name another part of the site, they link to it.
 - A title that runs over two lines has room for its underline: the line sits close under its own words, clear of the next ones.
+- The picture shown when a page is shared has the title on the left, the drawing, doodle or photo of Simon on the right, and that page's or year's colours with hills along the bottom (Simon likes them, 2026-12-24).
 - The main pages have a doodle in the header. On Links it is the chain.
 
 ## How it is built
