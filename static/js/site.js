@@ -93,13 +93,21 @@ function moveHills() {
 
 // The header's hills as strips with a wavy underside, laid exactly over the real ones, so that each can fold away by itself.
 // The undersides hang a little below the header, in the colour of what is there, so nothing shows until they move.
+// Each comes with a curtain in its colour, from the same underside up to the top of the header, to hang behind the layer that
+// goes before it.
 function makeRibbons() {
-    return [...hero.querySelectorAll(':scope > .hills svg')].reverse().map((hill, i, { length }) => {
+    const hills = [...hero.querySelectorAll(':scope > .hills svg')];
+    return hills.flatMap((hill, i) => {
         const { left, top, width, height } = hill.getBoundingClientRect();
-        const edge = hill.firstElementChild.getAttribute('d').replace(/V420.*/, i ? 'V246C1160 268 940 236 660 250S230 262 0 246Z' : 'V284C1240 314 1000 304 760 278S560 262 440 262S140 298 0 286Z');
-        const ribbon = make(`<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 310" preserveAspectRatio="none"><path fill="${getComputedStyle(hill).fill}" d="${edge}"/></svg></div>`);
-        Object.assign(ribbon.style, { left: `${left}px`, top: `${top + scrollY}px`, width: `${width}px`, height: `${height * 310 / 260}px`, viewTransitionName: `hill-${length - i}` });
-        return ribbon;
+        const hem = i === hills.length - 1 ? 'V284C1240 314 1000 304 760 278S560 262 440 262S140 298 0 286Z' : 'V246C1160 268 940 236 660 250S230 262 0 246Z';
+        const rise = (top - hero.getBoundingClientRect().top) * 260 / height; // from the top of the header to the hill, in the drawing's units
+        const draw = (name, above, path) => {
+            const ribbon = make(`<div class="ribbon" aria-hidden="true"><svg viewBox="0 ${-above} 1440 ${310 + above}" preserveAspectRatio="none"><path fill="${getComputedStyle(hill).fill}" d="${path}"/></svg></div>`);
+            const unit = height / 260;
+            Object.assign(ribbon.style, { left: `${left}px`, top: `${top + scrollY - above * unit}px`, width: `${width}px`, height: `${(310 + above) * unit}px`, viewTransitionName: `${name}-${i + 1}` });
+            return ribbon;
+        };
+        return [draw('curtain', rise, `M0 ${-rise}H1440${hem}`), draw('hill', 0, hill.firstElementChild.getAttribute('d').replace(/V420.*/, hem))];
     });
 }
 

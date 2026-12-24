@@ -341,7 +341,8 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     &.is-at-top .bands > .band:nth-child(n+4) { visibility: hidden; } // too far down to be seen, so not worth drawing
     *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
 }
-// Copies of the header's hills with a wavy underside, laid over the real ones by site.js as the page is left.
+// Copies of the header's hills with a wavy underside, laid over the real ones by site.js as the page is left, and the curtains
+// that hang behind them.
 .ribbon { position: absolute; z-index: 4; pointer-events: none; svg { width: 100%; height: 100%; } }
 // The new page is found as it will stay, so these skip their own entrance.
 :root.has-arrived :is(.fan-note, .portrait) { animation: none; }
@@ -352,18 +353,19 @@ $wait: .06s;
 ::view-transition-old(root) { z-index: 1; animation: melt .24s ease-out $wait both; }
 // A soft start and a long, slow finish, so the layers are seen to settle in behind the menu. The nearer, the later and the longer.
 $fold: cubic-bezier(.5, 0, .16, 1);
-$pace: .5s, .68s, .88s;
-::view-transition-group(sky) { z-index: 2; }
-::view-transition-image-pair(sky) { animation: fold .38s $fold $wait both; }
-// Counted from the furthest. A fourth goes with the third: with more than three stripes passing, a light page behind dark
-// hills would flash more often than is safe for people with photosensitive epilepsy.
+$pace: .52s, .65s, .78s, .92s;
+// The layers lift like theatre curtains. Behind the sky hangs a curtain in the colour of each line of hills, the furthest in
+// front. Each goes up with its hills, a little after the one before, so there is never a gap: the last one shows the new page.
+::view-transition-group(sky) { z-index: 6; }
+::view-transition-image-pair(sky) { animation: fold .4s $fold $wait both; }
 @for $i from 1 through 4 {
-    ::view-transition-group(hill-#{$i}) { z-index: #{2 + $i}; }
-    ::view-transition-image-pair(hill-#{$i}) { animation: fold list.nth($pace, math.min($i, 3)) $fold $wait both; }
+    ::view-transition-group(curtain-#{$i}) { z-index: #{6 - $i}; }
+    ::view-transition-group(hill-#{$i}) { z-index: #{6 + $i}; }
+    ::view-transition-image-pair(curtain-#{$i}), ::view-transition-image-pair(hill-#{$i}) { animation: fold list.nth($pace, $i) $fold $wait both; }
 }
 
 // Safari can't leave a change of size to the graphics chip, so only the menu that slid in, which is shorter, grows.
-::view-transition-group(menu) { z-index: 8; animation: none; }
+::view-transition-group(menu) { z-index: 12; animation: none; }
 .had-quick-menu::view-transition-group(menu) { animation: -ua-view-transition-group-anim-menu .4s ease $wait both; }
 ::view-transition-image-pair(menu) { overflow: clip; }
 ::view-transition-old(menu) { inset-block: auto 0; }
@@ -376,7 +378,7 @@ $pace: .5s, .68s, .88s;
 
 // A sketch note grows from its card into the full drawing.
 .is-arriving.has-card .paper { view-transition-name: paper; }
-::view-transition-group(paper) { z-index: 7; animation-duration: .5s; animation-timing-function: cubic-bezier(.15, .75, .25, 1); }
+::view-transition-group(paper) { z-index: 11; animation-duration: .5s; animation-timing-function: cubic-bezier(.15, .75, .25, 1); }
 ::view-transition-group(paper) { border-radius: 14px; box-shadow: 0 24px 60px rgba(23, 10, 90, .28); }
 // The frame clips both drawings: the piece slides up and off, and the whole note is already underneath.
 ::view-transition-image-pair(paper) { overflow: clip; border-radius: 14px; background: #fff; }
