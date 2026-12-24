@@ -126,7 +126,7 @@ async function run() {
     let says = '';
     let failed = false;
     if (words.length) {
-        const slow = setTimeout(() => { count.textContent = 'Searching…'; }, 400);
+        const slow = setTimeout(() => { if (input.value.trim() === asked) count.textContent = 'Searching…'; }, 400);
         try {
             found = search(await load(), words);
             says = found.length ? `${found.length} ${found.length === 1 ? 'note matches' : 'notes match'} “${asked}”`
