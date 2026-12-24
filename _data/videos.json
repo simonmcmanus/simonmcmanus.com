@@ -1,6 +1,8 @@
 {
     "m4TseaEX9iA": {
         "title": "Tracking repository health at scale, Simon McManus at LDX3 London 2025",
+        "event": "LDX3 London, 2025",
+        "speaker": { "left": 0.672, "width": 0.328 },
         "cover": "/pictures/talk-repository-health-880.webp",
         "width": 880,
         "height": 495,
@@ -9,6 +11,8 @@
     },
     "/talks/Simon%20Mcmanus%20-%20KISS%20Keep%20it%20simple.mp4": {
         "title": "Keep it simple Simon: complexity killed the cat, Simon McManus at Trainline Tech Summit 2024",
+        "event": "Trainline Tech Summit, 2024",
+        "speaker": { "left": 0.085, "width": 0.4 },
         "cover": "/pictures/talk-keep-it-simple-960.webp",
         "width": 960,
         "height": 540,

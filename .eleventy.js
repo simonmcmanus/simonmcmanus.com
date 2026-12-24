@@ -1,5 +1,6 @@
 const pluginRss = require('@11ty/eleventy-plugin-rss')
 const htmlmin = require('html-minifier')
+const { drawCards } = require('./lib/cards')
 const { allLinks, allNotes, byYear, describePost, subjectPages } = require('./lib/catalogue')
 
 const posts = (collection) => collection.getFilteredByGlob('posts/*.md').sort((a, b) => b.date - a.date)
@@ -26,6 +27,8 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addCollection('notes', () => allNotes)
     eleventyConfig.addCollection('linkYears', () => byYear(allLinks))
     eleventyConfig.addCollection('subjects', (collection) => subjectPages(posts(collection).map(describePost)))
+
+    eleventyConfig.on('eleventy.after', () => drawCards('_site'))
 
     eleventyConfig.addTransform('htmlmin', function (content, outputPath) {
         if (!outputPath || !outputPath.endsWith('.html')) return content

@@ -172,6 +172,48 @@ function fetchAhead() {
     setTimeout(async () => { for (const link of document.querySelectorAll('.topbar a')) await get(link); }, 1200);
 }
 
+// A device that can't keep up skips the entrances: things are simply there, while the sun, the icons and the scenery carry on.
+// It is judged by how it scrolls, never by what it says it is, and only when both signs agree: frames arrive late, and the
+// work in them is why, twice in a row. A phone saving its battery draws half as many frames without struggling, and a fast one can be
+// working hard without missing any.
+const LATE = 20; // milliseconds between frames, which is 17 at 60 a second
+const HARD = 11; // milliseconds of work in a frame. Good phones take 3 to 6, and a budget phone 10 to 16.
+function easeOff() {
+    const ease = () => root.classList.add('is-easy');
+    try { if (sessionStorage.getItem('sm-easy')) { ease(); return; } } catch { /* it is judged again on each page */ }
+    const { port1, port2 } = new MessageChannel();
+    const finish = new AbortController();
+    const middle = (list) => list.sort((a, b) => a - b)[list.length >> 1];
+    let gaps = [];
+    let work = [];
+    let began = 0;
+    let waiting = false;
+    let strikes = 0;
+    // The message arrives once the browser has finished the frame.
+    port1.onmessage = () => {
+        waiting = false;
+        work.push(performance.now() - began);
+        if (work.length < 20) return;
+        strikes = middle(gaps) > LATE && middle(work) > HARD ? strikes + 1 : 0;
+        gaps = [];
+        work = [];
+        if (strikes < 2) return; // once can be a page still settling in
+        finish.abort();
+        ease();
+        try { sessionStorage.setItem('sm-easy', '1'); } catch { /* as above */ }
+    };
+    addEventListener('scroll', () => {
+        if (waiting || calm()) return;
+        waiting = true;
+        requestAnimationFrame(() => {
+            const now = performance.now();
+            if (now - began < 100) gaps.push(now - began); // longer is a pause, or separate turns of a wheel
+            began = now;
+            port2.postMessage('');
+        });
+    }, { passive: true, signal: finish.signal });
+}
+
 function swingSigns() {
     const footer = document.querySelector('.footer');
     new IntersectionObserver(([entry], watcher) => {
@@ -192,6 +234,7 @@ async function start() {
     // While the page is sliding in, leave the processor to it.
     if (!kept.scroll) await window.arrival;
     new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
+    easeOff();
     addEventListener('scroll', addQuickMenu, { once: true, passive: true });
     moveHills();
     followTheClock();
