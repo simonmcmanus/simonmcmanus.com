@@ -102,7 +102,7 @@ function noteHead({ note: current }) {
             below: 'Drawn by Simon McManus',
             note: current.share,
             pen: '#4a33d8',
-            alt: `${current.title}, with the top of the sketch note`,
+            alt: `${[current.title, current.by].filter(Boolean).join(', ')}. A sketch note by Simon McManus`,
         }),
         ogType: 'article',
         structuredData: jsonLd({

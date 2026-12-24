@@ -108,7 +108,7 @@ function postCard({ collections, page, title, years }) {
             below: 'Simon McManus',
             talk: { cover: video.cover, ...video.speaker },
             pen: '#5a2d72',
-            alt: `${title}, with Simon McManus giving the talk`,
+            alt: `${title}. Simon McManus giving a talk at ${video.event}`,
         })
     }
     const band = years.find((year) => year.year <= date.slice(0, 4)) || years[years.length - 1]
