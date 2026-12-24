@@ -1,4 +1,5 @@
 const { allLinks, allNotes, count, dayOf, describePost, events, noteById } = require('../../../lib/catalogue')
+const { cardFor } = require('../../../lib/cards')
 const { doodle, extractCard, jsonLd, letters, videoCard, videoIn, wave } = require('./shared')
 
 const KIND = { note: 'Sketch notes', link: 'Link', post: 'Post', talk: 'Talk' }
@@ -63,7 +64,15 @@ function home(data) {
     }
 }
 
-const homeHead = () => ({
+const homeHead = ({ page }) => ({
+    ...cardFor(page.url, {
+        theme: 'home',
+        heading: 'Keep it simple, Simon.',
+        above: 'Simon McManus',
+        below: 'Notes, posts, talks and links since 2007',
+        person: 'sun',
+        alt: 'Keep it simple, Simon. Simon McManus in a cap and sunglasses',
+    }),
     structuredData: jsonLd({
         '@type': 'Person',
         name: 'Simon McManus',

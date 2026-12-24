@@ -1,4 +1,5 @@
 const { allLinks, allNotes } = require('../../../lib/catalogue')
+const { cardFor } = require('../../../lib/cards')
 const { doodle, jsonLd, wave } = require('./shared')
 
 const TALKS = 4
@@ -28,7 +29,15 @@ const about = (data) => ({
     '.wave:not(.ridge)': wave(2, 'sky'),
 })
 
-const aboutHead = ({ questions }) => ({
+const aboutHead = ({ page, questions }) => ({
+    ...cardFor(page.url, {
+        theme: 'about',
+        heading: 'Hello, I’m Simon.',
+        above: 'About me',
+        below: 'Simon McManus',
+        person: 'rays',
+        alt: 'Hello, I’m Simon. Simon McManus in a cap and sunglasses',
+    }),
     structuredData: jsonLd({
         '@type': 'FAQPage',
         mainEntity: questions.map(({ question, answer }) => ({

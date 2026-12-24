@@ -1,4 +1,5 @@
 const { aboutOf, allLinks, byYear, count, labelOf, nameOf } = require('../../../lib/catalogue')
+const { cardFor } = require('../../../lib/cards')
 const { doodle, letters, savedMonths, wave } = require('./shared')
 
 const SHOWN = 4
@@ -89,6 +90,15 @@ function linkYear(data) {
     }
 }
 
+const linksHead = ({ page }) => cardFor(page.url, {
+    theme: 'links',
+    heading: 'Links worth keeping',
+    above: 'By year and subject',
+    below: 'Saved by Simon McManus',
+    icon: 'link',
+    alt: 'Links worth keeping, saved by Simon McManus, with a drawing of a chain',
+})
+
 const linkYearHead = ({ linkYear: { year, items } }) => ({
     title: `Links from ${year}`,
     description: `The ${count(items.length, 'link')} Simon McManus saved in ${year}, grouped by month, many with a short summary.`,
@@ -123,4 +133,4 @@ const subjectHead = ({ subject: { tag, items, indexed } }) => ({
     hidden: !indexed,
 })
 
-module.exports = { links, linkYear, linkYearHead, subject, subjectHead }
+module.exports = { links, linksHead, linkYear, linkYearHead, subject, subjectHead }

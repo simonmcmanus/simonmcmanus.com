@@ -116,4 +116,14 @@ function noteHead({ note: current }) {
     }
 }
 
-module.exports = { notes, note, noteHead }
+const notesHead = ({ page, topNotes }) => cardFor(page.url, {
+    theme: 'note',
+    heading: 'Conference notes',
+    above: 'Sketch notes from tech talks',
+    below: 'Drawn by Simon McManus',
+    notes: topNotes.map((id) => noteById.get(id)).filter(Boolean).slice(0, 3).map((top) => top.share),
+    pen: '#4a33d8',
+    alt: 'Conference notes: sketch notes from tech talks, drawn by Simon McManus',
+})
+
+module.exports = { notes, notesHead, note, noteHead }
