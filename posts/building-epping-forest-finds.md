@@ -3,12 +3,14 @@ date: 2026-12-24
 title: "Building Epping Forest Finds"
 summary: "An offline map of Epping Forest's trees, paths, pubs, history and cows. What it does, where the data comes from and how it is built."
 image: /pictures/epping-forest-finds/share.jpg
-tags: ["epping-forest", "pwa", "offline", "maps", "claude", "javascript", "simonmcmanus", "post"]
+tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
 ---
 
-[Epping Forest Finds](https://www.eppingforestfinds.uk/) is a free map of Epping Forest that works with no signal. Open it on your phone and it shows what is around you: veteran trees, paths, pubs, cafés, plaques, stories and the cows.
+I was going for a walk in Epping Forest, looking for the cows. We kept losing the signal, so we could not find them. Then we got talking about the numbered tags on the trees, what they meant, and whether I could get hold of the data.
 
-> **Draft note for Simon:** a few lines here on why you built it. What happened on a walk, or what you wanted and could not find?
+I asked the City of London for it, and once I had it I started putting this together: the cows and the trees on one map that still works deep in the forest. The result is [Epping Forest Finds](https://www.eppingforestfinds.uk/), a free map that shows what is around you: veteran trees, paths, pubs, cafés, plaques, stories and, when there is signal, the cows.
+
+This project has been about me learning how to build software with AI. At the start I was not sure AI could handle a complex application, or how well it would manage it. This has shown me that it can be done.
 
 <div style="display:flex;gap:12px;align-items:flex-start">
 <img src="/pictures/epping-forest-finds/nearby.webp" alt="The Nearby screen on a phone: a map with a walking radius around the reader, and a list starting with an English oak 59 metres away" width="600" height="1299" style="flex:1;min-width:0;height:auto">
@@ -38,6 +40,8 @@ There is also live information when you do have signal. Some of the longhorn cat
 
 I am trying out walks with a small group. Each one has a route and a handful of stops, and tells you something at each. Some have coins to collect along the way.
 
+Part of the point of the coins and badges is to get children out, walking around the forest and playing. Yes, they are using a phone, but they are outside and looking around to see what is in nature, even if they glance down at a screen now and then.
+
 <div style="display:flex;gap:12px;align-items:flex-start">
 <img src="/pictures/epping-forest-finds/walks.webp" alt="The walks list, with every route drawn on a map of the forest" width="600" height="1299" style="flex:1;min-width:0;height:auto">
 <img src="/pictures/epping-forest-finds/walk.webp" alt="A walk called A royal hunting forest: five numbered stops, 2.4 kilometres, about 28 minutes" width="600" height="1299" style="flex:1;min-width:0;height:auto">
@@ -49,7 +53,7 @@ I am trying out walks with a small group. Each one has a route and a handful of 
 
 Almost everything on the map comes from data that other people have collected and published.
 
-* **Veteran trees:** the Epping Forest Veteran Tree Register, provided by the City of London. It holds 24,906 trees, with species, girth, form and tag number.
+* **Veteran trees:** the Epping Forest Veteran Tree Register, provided by the City of London when I asked for it. It holds 24,906 trees, with species, girth, form and tag number.
 * **Street, park and protected trees:** in Chingford, Woodford, Wanstead and Leytonstone, from the Greater London Authority's [public realm trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m) (with Greenspace Information for Greater London) and the London Borough of Waltham Forest's tree preservation orders from [Planning Data](https://www.planning.data.gov.uk/dataset/tree). Both are under the Open Government Licence.
 * **Paths, roads, water, pubs, car parks and transport:** [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the Open Database Licence.
 * **Forest boundary and buffer land:** the City of London's public mapping service.
@@ -76,22 +80,45 @@ The same files are also wrapped with [Capacitor](https://capacitorjs.com/) for i
 
 Alongside the map there is the [Epping Forest Ledger](https://www.eppingforestfinds.uk/reports/), a weekly round-up of what is happening around the forest, researched by Claude from public sources.
 
-## How it is built
+## How I work with it
 
-The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code) agents, working as a small team:
+The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). Lately I have been using its projects heavily. I talk to a coordinator, mostly by voice, explaining what I want and describing what I see. It passes the work on, and I mostly only look at my phone, to test. I have barely touched a laptop.
 
-1. A lead agent plans a batch of work.
-2. Implementer agents write the code and the tests. A separate agent handles corrections to place data.
-3. Reviewer agents, who can read but not edit, check the result. There are reviewers for accessibility, design, user experience, performance, offline behaviour, history facts and more.
-4. The work arrives as a draft pull request with a preview on Netlify, which I can try on my phone before it goes in.
+## The team
 
-The rules live in the repository, so every agent reads the same ones. Tests check what a person would see, not how the code is written, and screens have screenshot tests on both mobile and desktop.
+I hand work to the coordinator. The coordinator hands each piece to a lead, and the lead has a team of implementers, with reviewers around them.
+
+<figure style="margin-inline:0;text-align:center;font-size:16px;line-height:1.4;display:flex;flex-direction:column;gap:8px">
+<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Me</strong><br>Say what I want, often by voice. Test on my phone.</div>
+<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
+<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Coordinator</strong><br>One chat for the whole project. Splits the work into threads.</div>
+<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
+<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Lead</strong><br>One in each thread, with several threads at once. Plans the work and checks it.</div>
+<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
+<div style="border:2px dashed currentColor;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px">
+<div><strong>Reviewers</strong>, who read but never edit</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">general</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">accessibility</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">design</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">user experience</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">performance</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">offline</span></div>
+<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Implementers</strong><br>Write the code and tests. A data curator fixes place facts.</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">security</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">history facts</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">search engines</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">screenshots</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">transitions</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">works without JavaScript</span></div>
+</div>
+<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
+<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Draft pull request</strong><br>With a preview I can open. My feedback goes back to the coordinator.</div>
+<figcaption style="font-size:15px">Who hands work to whom</figcaption>
+</figure>
+
+The lead picks the reviewers each change needs, and a general reviewer looks at every one. The rules live in the repository, so every agent reads the same ones.
 
 There is a [design system](https://www.eppingforestfinds.uk/design-system/) too. New screens are built from its colours, spacing and components, and a test stops new one-off values creeping in.
 
 <img src="/pictures/epping-forest-finds/design-system.webp" alt="The design system page, showing the spacing scale and a list of shared components" width="1320" height="825">
 
-> **Draft note for Simon:** what has worked about building this way, and what has not? This is the part other engineers will want.
+## Specs stop it breaking
+
+My requirements keep changing. What stopped the app constantly breaking as they did was working from specs.
+
+The repository has a written spec for each part of the app: what it does, how the data loads, how the map is drawn and so on. A change to how the app behaves updates the matching spec at the same time, and reviewers check the work against it. Tests then check what a person would see, not how the code is written, and screens have screenshot tests on both mobile and desktop.
+
+> **Draft note for Simon:** what has not worked about building this way? This is the part other engineers will want.
 
 *****
 
