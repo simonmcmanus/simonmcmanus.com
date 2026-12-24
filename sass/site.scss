@@ -1,6 +1,9 @@
 // What every page shares: type, the menu, the hero with its hills, buttons, the signpost footer.
 @use 'sass:map';
+@use 'sass:math';
+@use 'sass:list';
 @use 'themes' as *;
+@use 'skies' as *;
 
 @font-face {
     font-family: 'Hanken Grotesk';
@@ -152,6 +155,37 @@ main:focus { outline: none; }
 .hero-inner { position: relative; z-index: 2; }
 .hero-doodle { position: absolute; z-index: 1; }
 
+@each $page, $times in $skies {
+    @each $time, $colours in $times {
+        [data-sky='#{$time}'] #{$page} {
+            --hero: #{list.nth($colours, 1)};
+            @for $i from 2 through list.length($colours) { --hill-#{$i}: #{list.nth($colours, $i)}; }
+            @if $time == night { --hero-ink: #fff8ec; --dusk: #070512; }
+        }
+    }
+}
+// Unevenly placed, and none level with the menu. One drawing, as Safari is slow with a gradient for each star.
+$stars: url('/icons/stars.svg') 0 0/900px 460px;
+.hero::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: 0; pointer-events: none; background: $stars; -webkit-mask-image: var(--stars-clear); mask-image: var(--stars-clear); }
+// Faint behind the words, where a star could pass for a full stop.
+.hero { --stars-clear: linear-gradient(90deg, rgba(0, 0, 0, .25) 45%, #000 70%); }
+:is(.page-blog, .page-talks) .hero { --stars-clear: linear-gradient(90deg, rgba(0, 0, 0, .25)); }
+@media (max-width: 820px) { .hero { --stars-clear: linear-gradient(90deg, rgba(0, 0, 0, .5)) !important; } }
+[data-sky='night'] {
+    .hero::before { opacity: 1; }
+    :is(.page-blog, .page-post) .hero-doodle { content: url('/icons/doodles/moon.webp'); }
+}
+// The hour has moved on while the page was open.
+.is-turning {
+    // The words change quickly, as the sky passes the point where either colour can be read.
+    .hero { transition: background-color 4s, color .3s 1s; }
+    .quick-menu { transition: background-color 4s, color .3s 1s, transform .4s cubic-bezier(.2, .9, .3, 1.1), visibility 0s .4s; }
+    .quick-menu.is-on { transition-delay: 0s, 1s, 0s, 0s; }
+    &:is([data-sky='night'], [data-sky='dawn']) :is(.page-blog, .page-post) .hero-doodle { animation: rock 6s ease-in-out infinite, doodle-in 2s ease-out; }
+    .hero::before { transition: opacity 4s; }
+    .hero > .hills svg { transition: fill 4s; }
+}
+
 // A darker sky that site.js fades in as the page scrolls away.
 .hero-dusk { background: var(--dusk, none); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 
@@ -225,12 +259,7 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     .is-opening .hero {
         animation: first-light 1.5s ease-in-out;
         &::before {
-            content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; animation: daybreak 1.5s ease-in-out;
-            background:
-                radial-gradient(circle at 20% 30%, #fff 1.5px, transparent 2.5px) 0 0/210px 170px,
-                radial-gradient(circle at 70% 60%, #ffe3a1 2px, transparent 3px) 0 0/330px 260px,
-                radial-gradient(circle at 45% 80%, #fff 1px, transparent 2px) 0 0/150px 190px,
-                #17123d;
+            z-index: auto; animation: daybreak 1.5s ease-in-out; background: $stars, #17123d; -webkit-mask-image: none; mask-image: none;
         }
         > .hills svg { animation: roll-in 1.5s cubic-bezier(.2, .9, .3, 1.08) both; }
         > .hills svg:nth-last-child(1) { --from: 26%; }
@@ -246,6 +275,24 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
     .is-opening .hero > .hero-doodle { animation: sun-up 1.9s cubic-bezier(.2, .8, .3, 1.12) both; }
     .is-opening.is-live .hero > .hero-doodle { animation: sun-up 1.9s cubic-bezier(.2, .8, .3, 1.12) both, rock 6s ease-in-out infinite; }
 }
+// At night it runs the other way: the last of the day sinks behind the hills, taking the sun with it, and the stars are left.
+@media (prefers-reduced-motion: no-preference) {
+    .is-opening[data-sky='night'] .hero {
+        animation: last-light 1.7s ease-in-out;
+        &::before { z-index: -1; animation: none; background: $stars; -webkit-mask-image: var(--stars-clear); mask-image: var(--stars-clear); }
+        &::after {
+            content: ''; position: absolute; z-index: -1; inset: -90% 0 0; pointer-events: none; animation: nightfall 1.7s cubic-bezier(.5, 0, .6, 1) both;
+            background: var(--setting-sun, radial-gradient(circle at 72% 62%, #fff3c4 38px, rgba(255, 226, 160, .5) 41px, transparent 110px)), linear-gradient(transparent, #8f3a45 20%, #b84a3c 42%, #f58a56 58%, #ffc24b 78%);
+        }
+        .portrait:not(.portrait-with-rays *), .portrait-with-rays { animation: sun-down 1.7s cubic-bezier(.3, .1, .3, 1) both; }
+        // The portrait is the sun on these.
+        &:has(.portrait) { --setting-sun: none; }
+    }
+}
+@keyframes doodle-in { from { opacity: 0; } }
+@keyframes nightfall { to { transform: translateY(100%); } }
+@keyframes last-light { 0%, 44% { color: #2b1a00; } 47% { color: var(--hero-ink); } }
+@keyframes sun-down { from { translate: 0 clamp(-36px, -2.6vw, -12px); } }
 @keyframes daybreak { 0%, 12% { opacity: 1; } }
 @keyframes first-light { 0%, 50% { color: #fff8ec; } 64% { color: var(--hero-ink); } }
 @keyframes roll-in { from { translate: 0 var(--from); } }
@@ -256,33 +303,76 @@ main:has(> .end-curve) { position: relative; z-index: 1; }
 @keyframes hop { 35% { transform: translateY(-15px) rotate(-7deg); } 70% { transform: translateY(0) rotate(3deg); } }
 @keyframes rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 
-// The move between pages. The new page is already in place and stays still. The old page is one flat picture that is pulled
-// up off it like a sheet, trailing a hem of hills in its own header's colours. site.js hangs the hem just below the screen.
+// The move between pages. The new page is already in place and stays still. The body of the old page fades straight away, and its
+// header folds up behind the menu: the sky first, then each line of hills, the furthest going fastest. The menu is a panel that
+// stays put on top of them all while its colour fades to the new page's.
 // This has to stay smooth in Safari, which only does so when there are few layers and nothing but transform and opacity change.
-// So: no moving clip-path (one cut, made once, is fine) and no changing sizes. layout.html adds "is-arriving" while this happens.
-:root { --hem: clamp(120px, 19vw, 280px); }
-.hem {
-    position: fixed; left: 0; top: 100%; z-index: 90; width: 100%; height: var(--hem); pointer-events: none; view-transition-name: hem;
-    svg { width: 100%; height: 100%; }
+// So the wavy edges are cut before the browser takes its pictures, never during the move. While it happens the old page is
+// "is-leaving" (site.js) and the new one "is-arriving" (layout.html). "has-menu" means the top of the page is in view.
+@function wave($depth, $turns, $shift: 0) {
+    $points: 0 0, 100% 0;
+    @for $i from 0 through 24 {
+        $along: math.div(24 - $i, 24);
+        $rise: .5 + .32 * math.sin(($along * $turns + $shift) * 360deg) + .18 * math.sin(($along * $turns * 1.7 + .3) * 360deg);
+        $points: list.append($points, ($along * 100%) calc(100% - #{math.div(math.round($rise * 100), 100)} * #{$depth}), comma);
+    }
+    @return polygon($points);
+}
+:is(.is-leaving, .is-arriving) {
+    // The colour of the sky, so at rest there is no panel to see. Its wavy edge hangs below the words without moving the page.
+    &.has-menu :not(.quick-menu) > .topbar {
+        view-transition-name: menu; background: var(--hero); clip-path: wave(16px, 1.6);
+        max-width: none; padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1144px) / 2));
+        padding-bottom: 24px; margin-bottom: -24px;
+    }
+    // This one is shorter, so it carries spare colour above the screen, or the new page's would show over it as it grows.
+    .quick-menu.is-on {
+        view-transition-name: menu; top: -60px; padding-top: 60px; border-radius: 0; clip-path: wave(16px, 1.6);
+        .topbar { padding-bottom: 24px; }
+    }
+}
+// A hair shorter than the old one lying on top of it, or its colour would show round the edge.
+.is-arriving.has-menu :not(.quick-menu) > .topbar { padding-bottom: 22px; margin-bottom: -22px; }
+.is-leaving {
+    *, *::before, *::after { animation-play-state: paused !important; }
+    &.has-header .hero { view-transition-name: sky; clip-path: wave(1.4vw, 1.3, .4); > .hills { visibility: hidden; } }
 }
 .is-arriving {
     &.is-at-top .bands > .band:nth-child(n+4) { visibility: hidden; } // too far down to be seen, so not worth drawing
     *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
 }
-.is-leaving { *, *::before, *::after { animation-play-state: paused !important; } }
+// Copies of the header's hills with a wavy underside, laid over the real ones by site.js as the page is left.
+.ribbon { position: absolute; z-index: 4; pointer-events: none; svg { width: 100%; height: 100%; } }
 // The new page is found as it will stay, so these skip their own entrance.
 :root.has-arrived :is(.fan-note, .portrait) { animation: none; }
 ::view-transition-group(root) { animation: none; }
-::view-transition-group(hem) { animation: none; z-index: 6; }
 ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
-$pull: cubic-bezier(0.49, 0.05, 0.62, 0.63);
-$long: .34s;
-// The sheet and its hem fade together on the way up, as soon as they are on the move, and are gone before the top.
-// The move ends there, because a page can't be clicked until it does.
-::view-transition-old(root) { z-index: 1; animation: pull $long $pull both, thin $long linear both, trim $long both; }
-::view-transition-image-pair(hem) { animation: pull $long $pull both, thin $long linear both; }
-// The hem swells up over the bottom of the sheet as the pull begins, so the sheet never shows a straight edge.
-::view-transition-old(hem) { animation: swell .17s cubic-bezier(.2, .7, .3, 1) both; }
+// Safari starts the clock a few frames before it draws the first one, so everything waits that long, or the start is lost.
+$wait: .06s;
+::view-transition-old(root) { z-index: 1; animation: melt .24s ease-out $wait both; }
+// A soft start and a long, slow finish, so the layers are seen to settle in behind the menu. The nearer, the later and the longer.
+$fold: cubic-bezier(.5, 0, .16, 1);
+$pace: .5s, .68s, .88s;
+::view-transition-group(sky) { z-index: 2; }
+::view-transition-image-pair(sky) { animation: fold .38s $fold $wait both; }
+// Counted from the furthest. A fourth goes with the third: with more than three stripes passing, a light page behind dark
+// hills would flash more often than is safe for people with photosensitive epilepsy.
+@for $i from 1 through 4 {
+    ::view-transition-group(hill-#{$i}) { z-index: #{2 + $i}; }
+    ::view-transition-image-pair(hill-#{$i}) { animation: fold list.nth($pace, math.min($i, 3)) $fold $wait both; }
+}
+
+// Safari can't leave a change of size to the graphics chip, so only the menu that slid in, which is shorter, grows.
+::view-transition-group(menu) { z-index: 8; animation: none; }
+.had-quick-menu::view-transition-group(menu) { animation: -ua-view-transition-group-anim-menu .4s ease $wait both; }
+::view-transition-image-pair(menu) { overflow: clip; }
+::view-transition-old(menu) { inset-block: auto 0; }
+::view-transition-new(menu) { inset-block: auto 2px; }
+// Quick through the middle, where the words are hard to read.
+::view-transition-old(menu) { z-index: 1; animation: melt .5s cubic-bezier(.7, 0, .2, 1) $wait both; }
+// Left from further down, where the menu was out of sight: the new page's slides in. Going back to such a place, it slides out.
+::view-transition-new(menu):only-child { animation: tuck .26s cubic-bezier(.7, 0, .5, .4) .08s both reverse; }
+::view-transition-old(menu):only-child { animation: tuck .2s ease-in both; }
 
 // A sketch note grows from its card into the full drawing.
 .is-arriving.has-card .paper { view-transition-name: paper; }
@@ -293,11 +383,9 @@ $long: .34s;
 ::view-transition-old(paper), ::view-transition-new(paper) { width: 100%; height: auto; }
 ::view-transition-old(paper) { animation: slide-off .3s cubic-bezier(.5, .05, .4, 1) both; z-index: 1; }
 
-@keyframes pull { to { transform: translateY(calc((-100vh - var(--hem)) * 0.76)); } }
-@keyframes thin { 0%, 53% { opacity: 1; } 95%, 100% { opacity: 0; } }
-// Before it thins, the sheet is cut once to the top of the hem, or a straight edge would show through.
-@keyframes trim { 0%, 52.9% { clip-path: none; } 53%, 100% { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hem) * 0.123), 94.4% calc(100% - var(--hem) * 0.180), 89.0% calc(100% - var(--hem) * 0.224), 83.8% calc(100% - var(--hem) * 0.255), 78.6% calc(100% - var(--hem) * 0.272), 73.4% calc(100% - var(--hem) * 0.277), 68.1% calc(100% - var(--hem) * 0.270), 62.4% calc(100% - var(--hem) * 0.250), 56.4% calc(100% - var(--hem) * 0.217), 50.0% calc(100% - var(--hem) * 0.173), 43.5% calc(100% - var(--hem) * 0.139), 37.5% calc(100% - var(--hem) * 0.131), 31.8% calc(100% - var(--hem) * 0.141), 26.3% calc(100% - var(--hem) * 0.162), 21.1% calc(100% - var(--hem) * 0.185), 15.9% calc(100% - var(--hem) * 0.203), 10.7% calc(100% - var(--hem) * 0.208), 5.4% calc(100% - var(--hem) * 0.193), 0 calc(100% - var(--hem) * 0.148)); } }
-@keyframes swell { to { transform: translateY(-34%); } }
+@keyframes fold { to { transform: translateY(calc(var(--lowest, 100vh) * -1)); } }
+@keyframes melt { to { opacity: 0; } }
+@keyframes tuck { to { transform: translateY(-105%); } }
 @keyframes slide-off { to { transform: translateY(-115%); } }
 
 // The signs swing into place the first time they are seen.

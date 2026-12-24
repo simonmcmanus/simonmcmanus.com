@@ -1,0 +1,28 @@
+// The header's sky through the day. layout.html sets data-sky from the visitor's own clock, and site.js keeps it up to date.
+// Each page has a day sky in its own file, which is also what anyone without scripts gets. The nearest hill never changes,
+// as it runs into the first part of the page. The four colours are the sky and then the hills, nearest first.
+$skies: (
+    '.page-home': (
+        dawn: (#ffcfa6, #3b6b56, #7f9a5c, #f0ad6e),
+        dusk: (#f58a56, #2f4a41, #7a5a3c, #d4683a),
+        night: (#17123d, #1a3339, #2b3a55, #3d2f6b),
+    ),
+    ':is(.page-blog, .page-post)': (
+        dawn: (#f9d9c6, #55875a, #8fae72, #d3c5a4),
+        dusk: (#f0b3a0, #4a6449, #7d7f62, #c58f9a),
+        night: (#0f2440, #2c5038, #23483f, #1d3a55),
+    ),
+    '.page-links': (
+        dawn: (#ffbd92, #f58a5e),
+        dusk: (#ee7d5c, #c9533f),
+        night: (#331336, #6a2440),
+    ),
+    '.page-about': (
+        dawn: (#ffd3b5, #e07a5f, #f7a07c),
+        dusk: (#f29a7c, #b9514a, #dd7058),
+        night: (#3a1830, #8a3a48, #6d2a45),
+    ),
+    '.page-talks': (night: (#170e33, #2f1847, #3f2057)),
+    '.page-notes': (night: (#1d1457, #2a1d7a)),
+    '.page-note': (night: (#1d1457, #231a63, #2a1d7a)),
+);

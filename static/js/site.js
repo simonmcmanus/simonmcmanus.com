@@ -32,9 +32,6 @@ function addQuickMenu() {
     copy.querySelector('nav').setAttribute('aria-label', 'Quick menu');
     menu.append(copy);
     menu.inert = true;
-    const colours = getComputedStyle(hero);
-    menu.style.setProperty('--hero', colours.backgroundColor);
-    menu.style.setProperty('--hero-ink', colours.color);
     document.body.append(menu);
     let last = scrollY;
     addEventListener('scroll', () => {
@@ -45,6 +42,25 @@ function addQuickMenu() {
         menu.inert = !on;
         last = scrollY;
     }, { passive: true });
+}
+
+// Keeps the sky right on a page that is left open. layout.html decides what it should be.
+function followTheClock() {
+    let settled = 0;
+    const look = () => {
+        const sky = window.skyNow();
+        if (document.hidden || root.dataset.sky === sky) return;
+        // The opening has had its turn: left on, a new sky would set it off again.
+        root.classList.remove('is-opening');
+        root.classList.add('is-turning', 'has-arrived');
+        root.dataset.sky = sky;
+        dispatchEvent(new Event('scroll')); // timeline.js looks at the sky as well
+        clearTimeout(settled);
+        settled = setTimeout(() => root.classList.remove('is-turning'), 4500);
+    };
+    setInterval(look, 60000);
+    document.addEventListener('visibilitychange', look);
+    addEventListener('pageshow', look);
 }
 
 // Depth: the further a hill is, the more it lags behind the scroll, and each drifts sideways at its own pace.
@@ -75,24 +91,22 @@ function moveHills() {
     kick();
 }
 
-// The bottom edge of the page as it is pulled away: hills in the colours of its header, and a shadow under them.
-function makeHem() {
-    const colours = getComputedStyle(hero);
-    const of = (name) => colours.getPropertyValue(name).trim();
-    const [low, high] = of('--hill-3') ? ['--hill-2', '--hill-3'] : ['--hill-1', '--hill-2'];
-    const edges = [
-        ['rgba(10, 14, 30, .12)', 'M0 100H1440V196C1180 262 900 178 640 214S200 250 0 190Z'],
-        [of(low) || of('--hill-2'), 'M0 100H1440V176C1160 246 920 160 640 192S210 232 0 172Z'],
-        [of(high), 'M0 100H1440V146C1200 208 960 138 660 160S220 202 0 146Z'],
-        [colours.backgroundColor, 'M0 46C240 2 430 76 720 40S1190 6 1440 52V112C1220 176 940 104 680 126S230 166 0 116Z'],
-    ];
-    return make(`<div class="hem" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="none">${edges.map(([fill, edge]) => `<path fill="${fill}" d="${edge}"/>`).join('')}</svg></div>`);
+// The header's hills as strips with a wavy underside, laid exactly over the real ones, so that each can fold away by itself.
+// The undersides hang a little below the header, in the colour of what is there, so nothing shows until they move.
+function makeRibbons() {
+    return [...hero.querySelectorAll(':scope > .hills svg')].reverse().map((hill, i, { length }) => {
+        const { left, top, width, height } = hill.getBoundingClientRect();
+        const edge = hill.firstElementChild.getAttribute('d').replace(/V420.*/, i ? 'V246C1160 268 940 236 660 250S230 262 0 246Z' : 'V284C1240 314 1000 304 760 278S560 262 440 262S140 298 0 286Z');
+        const ribbon = make(`<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 310" preserveAspectRatio="none"><path fill="${getComputedStyle(hill).fill}" d="${edge}"/></svg></div>`);
+        Object.assign(ribbon.style, { left: `${left}px`, top: `${top + scrollY}px`, width: `${width}px`, height: `${height * 310 / 260}px`, viewTransitionName: `hill-${length - i}` });
+        return ribbon;
+    });
 }
 
 // Leaving for another page of the site. Opening a sketch note: its card grows into the full drawing. The rest is in site.scss.
 function handOver() {
     let card = null;
-    let hem = null;
+    let ribbons = [];
     document.addEventListener('click', ({ target }) => {
         const link = target.closest('a[href*="/notes/"]');
         card = link?.querySelector('.note-card, img');
@@ -101,16 +115,24 @@ function handOver() {
     addEventListener('pageswap', ({ viewTransition, activation }) => {
         // The page being left holds still, so the browser can give its time to the move.
         root.classList.add('is-leaving');
+        root.classList.toggle('has-menu', scrollY < 50);
         if (!viewTransition) return;
         const lifted = opened(activation?.entry?.url);
         if (lifted) card.style.viewTransitionName = 'paper';
-        try { sessionStorage.setItem('sm-card', lifted ? '1' : ''); } catch { /* the card stays on the page */ }
-        hem ||= makeHem();
-        document.body.append(hem);
+        const inView = hero.matches('.hero') && hero.getBoundingClientRect().bottom > 60;
+        root.classList.toggle('has-header', inView);
+        ribbons = inView ? makeRibbons() : [];
+        document.body.append(...ribbons);
+        // What the next page needs to know, as it runs the move.
+        // The layers go no further than out of sight behind the menu, so that they are seen to slow down.
+        const hidden = scrollY < 50 ? Math.max(0, document.querySelector(':not(.quick-menu) > .topbar').getBoundingClientRect().bottom - 26) : 0;
+        const lowest = Math.max(0, ...ribbons.map((ribbon) => ribbon.getBoundingClientRect().bottom - hidden));
+        const quick = Boolean(document.querySelector('.quick-menu.is-on'));
+        try { sessionStorage.setItem('sm-move', JSON.stringify({ lifted, lowest, quick })); } catch { /* it opens like any other page */ }
     });
     addEventListener('pageshow', () => {
         root.classList.remove('is-leaving');
-        hem?.remove();
+        ribbons.forEach((ribbon) => ribbon.remove());
         if (card) card.style.viewTransitionName = '';
     });
 }
@@ -156,6 +178,7 @@ async function start() {
     new IntersectionObserver(([entry]) => hero.classList.toggle('is-away', !entry.isIntersecting)).observe(hero);
     addEventListener('scroll', addQuickMenu, { once: true, passive: true });
     moveHills();
+    followTheClock();
     fetchAhead();
     swingSigns();
 

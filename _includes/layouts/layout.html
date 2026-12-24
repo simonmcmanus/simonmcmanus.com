@@ -23,6 +23,22 @@
         @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
     </style>
     <script>
+        // The sky in the header follows the clock: see _skies.scss. The hours are when the sun comes up and goes down in Britain,
+        // month by month. Add ?sky=night (or dawn, day, dusk) to an address to see that sky for the rest of the visit.
+        window.skyNow = () => {
+            try {
+                const asked = new URLSearchParams(location.search).get('sky');
+                if (asked) sessionStorage.setItem('sm-sky', asked);
+                const chosen = sessionStorage.getItem('sm-sky');
+                if (/^(dawn|day|dusk|night)$/.test(chosen)) return chosen;
+            } catch (error) { /* storage is blocked: go by the clock */ }
+            const now = new Date();
+            const hour = now.getHours();
+            const up = [8, 7, 6, 6, 5, 5, 5, 6, 7, 7, 7, 8][now.getMonth()];
+            const down = [16, 17, 18, 20, 21, 21, 21, 20, 19, 18, 16, 16][now.getMonth()];
+            return hour === up ? 'dawn' : hour === down ? 'dusk' : hour > up && hour < down ? 'day' : 'night';
+        };
+        document.documentElement.dataset.sky = skyNow();
         // The first page of a visit opens with a sunrise: see "The first page of a visit" in site.scss.
         try {
             if (!sessionStorage.getItem('sm-seen')) document.documentElement.classList.add('is-opening');
@@ -35,9 +51,13 @@
             const done = () => classList.remove('is-arriving');
             classList.add('is-arriving', 'has-arrived');
             classList.toggle('is-at-top', scrollY < innerHeight / 2);
+            classList.toggle('has-menu', scrollY < 50);
             try {
-                classList.toggle('has-card', Boolean(sessionStorage.getItem('sm-card')));
-                sessionStorage.removeItem('sm-card');
+                const { lifted, lowest, quick } = JSON.parse(sessionStorage.getItem('sm-move')) || {};
+                sessionStorage.removeItem('sm-move');
+                classList.toggle('has-card', Boolean(lifted));
+                classList.toggle('had-quick-menu', Boolean(quick));
+                document.documentElement.style.setProperty('--lowest', `${lowest || innerHeight}px`);
             } catch (error) { /* it opens like any other page */ }
             // Never wait long: the scripts start after this.
             const enough = new Promise((resolve) => setTimeout(resolve, 2000));
