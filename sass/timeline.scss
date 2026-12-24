@@ -134,6 +134,9 @@
     .entry-icon::after { content: ''; position: absolute; inset: 8px; z-index: -1; border-radius: 50%; border: 2px solid var(--glow); opacity: 0; }
     .entry.is-reached .entry-icon::after { animation: ping .9s ease-out 1; }
 
+}
+// The entrances, which a device that can't keep up goes without: see easeOff in site.js.
+.is-live:not(.is-easy) {
     .letters i { transform: translateY(108%); transition: transform .9s cubic-bezier(.2, .9, .2, 1) calc(var(--i) * .08s); }
     .band-note { opacity: 0; transition: opacity .5s .1s; }
     .band-art { scale: .3; opacity: 0; transition: scale .6s cubic-bezier(.2, 1.7, .4, 1) .35s, opacity .4s .35s; }
@@ -148,8 +151,9 @@
     .entry.is-reached .pen path { stroke-dashoffset: 0; }
     .entry .note-picture { clip-path: inset(0 100% 0 0); transition: clip-path .7s ease-in-out calc(.1s + var(--i) * .09s); }
     .entry.is-seen .note-picture { clip-path: inset(0); }
-
-
+}
+.is-easy .band-art:hover { scale: 1.1; transition: scale .4s; }
+.is-live {
     .band-art img { animation: 5s ease-in-out infinite; }
     [data-motion="wave"] img { animation-name: wave-hand; }
     [data-motion="bob"] img { animation-name: bob; }
