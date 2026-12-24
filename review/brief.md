@@ -43,6 +43,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - On a phone the menu spreads across the full width of the page.
 - When the words in a header name another part of the site, they link to it.
 - A title that runs over two lines has room for its underline: the line sits close under its own words, clear of the next ones.
+- The picture shown when a page is shared has the title on the left, the drawing, doodle or photo of Simon on the right, and that page's or year's colours with hills along the bottom (Simon likes them, 2026-12-24).
 - The main pages have a doodle in the header. On Links it is the chain.
 
 ## How it is built
