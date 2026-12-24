@@ -1,7 +1,5 @@
 // Every page of the built site: it opens without errors, and nothing it points to on the site is missing.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { brokenLinks } from '../review/links.js';
 import { launch, openTab } from './browser.js';
@@ -40,14 +38,20 @@ test('every page opens without errors', async () => {
     assert.deepEqual(wrong, []);
 });
 
-test('searching the notes finds one by the words in its drawing', { skip: !existsSync(join(built, 'js/note-search.js')) && 'Notes has no search yet' }, async (t) => {
+test('searching the notes finds one by the words in its drawing', async (t) => {
     const { page, problems, close } = await openTab(browser, site);
     t.after(close);
     await page.goto(`${site.url}/notes/`);
-    await page.fill('#note-search', 'pigeon');
-    await page.locator('.found-notes a:visible').first().waitFor();
-    assert.ok(await page.locator('.found-notes a:visible').count() < 27, 'only the notes that match are shown');
-    await page.fill('#note-search', 'zzzzzz');
-    await page.locator('.found-notes a:visible').first().waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: 'Search the notes' }).click();
+    const box = page.getByRole('searchbox');
+    const found = page.locator('.found-notes a');
+    await box.fill('pigeon');
+    await found.first().waitFor();
+    assert.ok(await found.count() < 10, 'only the notes that match are shown');
+    await box.fill('zzzzzz');
+    await page.getByText('No notes match').waitFor();
+    assert.equal(await found.count(), 0);
+    await page.getByRole('button', { name: 'Close the search' }).click();
+    await page.locator('.bands').waitFor();
     assert.deepEqual(problems, []);
 });
