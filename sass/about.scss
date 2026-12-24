@@ -45,10 +45,12 @@
     .button { --button: #a8443f; min-height: 54px; }
 }
 .typing { pointer-events: none; position: absolute; inset: 0; display: flex; gap: 6px; align-items: center; justify-content: center; opacity: 0; b { width: 9px; height: 9px; border-radius: 50%; background: #3a1d10; } }
-.is-live {
+.is-live:not(.is-easy) {
     .question :is(dt .bubble, dd) { opacity: 0; transform: translateY(16px) scale(.7); transition: opacity .25s, transform .55s cubic-bezier(.2, 1.7, .4, 1); }
     .question dd { transition-delay: .35s; }
     .question:is(.is-seen, :focus-within) :is(dt .bubble, dd) { opacity: 1; transform: none; }
+}
+.is-live {
     .answer { opacity: 0; transition: opacity .3s .15s; }
     .question:is(.is-reached, :focus-within, :hover) .answer { opacity: 1; }
     .typing { opacity: 1; transition: opacity .15s; b { animation: typing 1s infinite; } b:nth-child(2) { animation-delay: .15s; } b:nth-child(3) { animation-delay: .3s; } }

@@ -18,6 +18,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - No pause button: Simon asked for it to go (2026-12-23). The reduced motion setting on the device is what stops movement, and it must stop all of it. Don't ask for the button back.
 - Pages change with a staged move, never a plain fade. The body of the old page fades at once. Its header lifts behind the menu like theatre curtains: the sky first, then a curtain in the colour of each line of hills, the furthest going fastest. No gaps show between them, and only the last one reveals the new page. The menu is a panel of its own with a wavy edge: it stays still on top while its colour fades to the new page's. The new page is already in place behind and doesn't move. Left from far down a page, the body fades and the menu slides in. At rest the panel can't be seen. Each colour passes a spot once, with no more than four lines of hills, so that nothing flashes. Without scripts the page simply fades.
 - The stage lights on Talks come on, one after the other, only when the page has finished arriving.
+- A device that can't keep up while scrolling goes without the entrances (words, notes, links and chat bubbles sliding in, pictures wiping in, the pen drawing each frame), and keeps the sun, the icons and the scenery (Simon's choice, 2026-12-24). It is judged by how it scrolls. Every other device keeps everything.
 - Scroll animation is wanted and is part of the character. Reviewers should make it safe, fast and optional, not argue for removing it.
 
 ## Content
