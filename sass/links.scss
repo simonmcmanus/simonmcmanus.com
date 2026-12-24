@@ -18,6 +18,8 @@
     .hero .button { --button: #2b0d1c; --button-ink: #fff; }
     .entries { gap: 44px; }
     .entry { gap: 18px; }
+    .note-tiles + .saved-list { margin-top: 12px; }
+    .note-title { letter-spacing: normal; text-wrap: wrap; }
 }
 .month { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
 // A year can hold hundreds of links, so months far off screen are only drawn when they get close.

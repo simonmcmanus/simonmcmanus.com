@@ -105,13 +105,22 @@ const monthIcon = (items) => {
     return { 'data-icon': kind, selectors: { img: { src: doodle(kind) } } }
 }
 
-const savedMonths = (items, subject) => byMonth(items).map((month) => ({
-    selectors: {
-        '.entry-icon': monthIcon(month.items),
-        '.month': { innerText: month.label },
-        '.saved': month.items.map((item, i) => savedCard(item, i, subject)),
-    },
-}))
+// The notes of a month come first, in the same frames as on the Notes page.
+function savedMonths(items, subject) {
+    let shown = 0
+    return byMonth(items).map((month) => {
+        const notes = month.items.filter((item) => item.type === 'note')
+        const others = month.items.filter((item) => item.type !== 'note')
+        return {
+            selectors: {
+                '.entry-icon': monthIcon(month.items),
+                '.month': { innerText: month.label },
+                '.note-tiles': notes.length ? { selectors: { '.note-tile': notes.map((note) => noteTile({ ...note, speaker: note.by }, shown++)) } } : false,
+                '.saved-list': others.length ? { selectors: { '.saved': others.map((item, i) => savedCard(item, i, subject)) } } : false,
+            },
+        }
+    })
+}
 
 // "More on tech debt", at the end of a note or a post.
 const moreOn = (url) => {

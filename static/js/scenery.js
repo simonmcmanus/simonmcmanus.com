@@ -24,7 +24,7 @@ const YEARS = {
     2016: ['star', light, 16, scatter(6, 44, [3, 4, 3, 5]), [5, 5, 5, 5]],
     2007: ['star', light, 42, scatter(7, 110, [2, 3, 4, 2, 3]), [5, 5, 5, 5]],
 };
-const WORDS = '.entry-text, .month, .band-note, .band-title, .extract, .band-art, .entry-picture, .saved-list, .button';
+const WORDS = '.entry-text, .month, .band-note, .band-title, .extract, .band-art, .entry-picture, .note-tiles, .saved-list, .button';
 
 export function addScenery(band) {
     const [kind, draw, , places] = YEARS[band.dataset.scenery];

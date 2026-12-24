@@ -13,6 +13,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - The spread of notes at the top of Notes, how they pop up and the event filters stay.
 - The fan of notes stands behind the horizon, bottoms hidden by a wavy hill and never a straight cut, and sinks behind it on scroll. Drawings never overlap: the sun tucks away as it reaches an icon.
 - Full notes sit in an ink frame with clear white padding, and fade out at the bottom above a full width "Whole note" button.
+- Tag pages show notes in the same frames as the Notes page, not in the cards used for links (Simon, 2026-12-24). They come first in their month.
 - The first page of a visit opens with a sunrise: stars fade, hills roll in, the sun comes up. Later pages in the same visit use the page transitions instead.
 - The sky in the header follows the visitor's clock: dawn, day, dusk, and night with stars, using Britain's hours for each month and never asking where they are. At night the opening runs the other way, the sun going down and the stars coming out. A page left open changes slowly as the hour does. Every page keeps its own colours by day, and a dark version of them by night.
 - No pause button: Simon asked for it to go (2026-12-23). The reduced motion setting on the device is what stops movement, and it must stop all of it. Don't ask for the button back.
