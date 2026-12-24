@@ -6,6 +6,7 @@ Simon McManus's personal site. Eleventy 1 with Sizlate layouts, Sass, and Netlif
 
 - `npm run sass && npm run html` builds to `_site` with the data in the repo.
 - `npm run eleventy` also refreshes links, notes and Simon's picks from the live site first. Don't commit those data changes with other work.
+- `npm test` tests the built site and its functions, so build first. It needs `npm install --prefix tests --no-package-lock` once. GitHub runs it on every pull request, which is the only place the Safari tests run.
 - `node review/collect.js` measures the built site. See `review/README.md`.
 
 ## Things that catch people out
@@ -19,6 +20,8 @@ Simon McManus's personal site. Eleventy 1 with Sizlate layouts, Sass, and Netlif
 - Each note, post and the Talks page has its own picture for when it is shared, drawn by `lib/cards.js` at the end of every build. A page's `Head` mapper asks for it with `cardFor()`. A video's `speaker` in `_data/videos.json` is the part of its cover to show. Pages without one use Simon's photo.
 - Pictures of a site's icon live in `static/icons/sites/`. A site without one gets its first letter.
 - Sketch note images are served from the live site by a Netlify function, even in a local build. Changes to that function only show on a deploy preview.
+- Tests use pretend storage, builds and Bluesky, set up in `tests/site.js`. Never point them at the live site: posting a link there also posts it to Bluesky.
+- `npm test` used to start the local server. That is now `npm start`.
 
 ## How to build here
 

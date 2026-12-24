@@ -27,6 +27,8 @@ const TYPES = {
 };
 const COMPRESS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.svg', '.ttf']);
 
+export const contentType = (file) => TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
+
 const isFile = (path) => stat(path).then((s) => s.isFile(), () => false);
 
 // The file a URL path is served from, or null. Also used by the link check.
@@ -76,7 +78,7 @@ export async function serve(root) {
             return;
         }
         const ext = extname(file).toLowerCase();
-        const headers = { 'content-type': TYPES[ext] || 'application/octet-stream' };
+        const headers = { 'content-type': contentType(file) };
         if (!cache.has(file)) {
             const raw = await readFile(file);
             cache.set(file, COMPRESS.has(ext)

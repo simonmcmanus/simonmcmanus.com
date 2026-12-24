@@ -6,13 +6,14 @@
 //   node review/collect.js --url https://...     a deployed site, such as a Netlify deploy preview
 //   node review/collect.js --runs 3              median of three speed runs
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
-import { resolvePath, serve } from './server.js';
+import { brokenLinks } from './links.js';
+import { serve } from './server.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = join(here, '..', '_site');
@@ -275,34 +276,6 @@ async function speed(path) {
     return result;
 }
 
-// Checks every internal link in the built site, not only the pages under review.
-async function brokenLinks() {
-    const files = (await readdir(site, { recursive: true })).filter((file) => file.endsWith('.html'));
-    const seen = new Map();
-    const broken = new Map();
-    for (const file of files) {
-        const html = await readFile(join(site, file), 'utf8');
-        const from = new URL(file.replace(/index\.html$/, '').replaceAll('\\', '/'), 'https://site.invalid/');
-        for (const [, , quoted, bare] of html.matchAll(/<a\s[^>]*?href=(("[^"]*")|([^\s>"']+))/g)) {
-            const href = (quoted ? quoted.slice(1, -1) : bare).trim().replaceAll('&amp;', '&');
-            let url;
-            try {
-                url = new URL(href, from);
-            } catch {
-                continue;
-            }
-            // Notes are served by a Netlify function, so they never exist on disk.
-            if (url.origin !== from.origin || url.pathname.startsWith('/note/')) continue;
-            if (!seen.has(url.pathname)) seen.set(url.pathname, Boolean(await resolvePath(site, url.pathname)));
-            if (!seen.get(url.pathname)) {
-                if (!broken.has(url.pathname)) broken.set(url.pathname, new Set());
-                broken.get(url.pathname).add(from.pathname);
-            }
-        }
-    }
-    return [...broken].map(([target, sources]) => ({ target, linkedFrom: sources.size, examples: [...sources].slice(0, 3) })).sort((a, b) => b.linkedFrom - a.linkedFrom);
-}
-
 async function pool(jobs, size) {
     const queue = [...jobs];
     await Promise.all(Array.from({ length: size }, async () => { while (queue.length) await queue.shift()(); }));
@@ -335,7 +308,7 @@ try {
     await browser.close();
     server?.close();
 }
-const broken = args.url ? null : await brokenLinks();
+const broken = args.url ? null : await brokenLinks(site);
 
 const pick = (read) => Object.fromEntries(pages.map((path) => [path, read(evidence[path])]));
 const save = (name, data) => writeFile(join(out, name), JSON.stringify(data, null, 1));
