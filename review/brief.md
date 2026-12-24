@@ -29,6 +29,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Sketch notes are not the main content. They live at `/notes/`, and Simon chooses the ones in the top row, and the extracts on the home page, at `/pick-notes/`.
 - The site also has blog, blog post, links, talks and about pages, a page for each sketch note with its words typed out, a page for each year of links, and a page for each tag.
 - Link summaries stay on the links page. They need fixing: whole sentences, British spelling, and true to the page they describe.
+- Notes can be searched by the words in the drawings, the talk, the speaker or the event. A result quotes the matching line and opens the note at that part. (The rule against search is for Links.)
 - 2025 is the year Simon started drawing notes at talks, so the timeline can say so.
 - Links are grouped by month. No search or tag row at the top: tags sit on each link. The whole pile, with a stack for each year, goes at the bottom.
 - Each talk has one still cover, and plays in place.

@@ -77,9 +77,10 @@ function note({ note: current }) {
                 },
             },
         },
-        '.words': { className: JSON.stringify(current.words).length < 900 ? 'is-short' : null },
+        '.words': { className: JSON.stringify(current.words.map(({ heading, lines }) => [heading, ...lines])).length < 900 ? 'is-short' : null },
         '.words h2': typed ? {} : false,
-        '.word-groups section': current.words.map(([heading, ...lines]) => ({
+        '.word-groups section': current.words.map(({ heading, lines, id }) => ({
+            id,
             selectors: { h3: heading ? { innerText: heading } : false, p: lines.length ? lines.map((line) => ({ innerText: line })) : false },
         })),
         '.open-original': { href: current.original },
@@ -89,7 +90,7 @@ function note({ note: current }) {
 
 function noteHead({ note: current }) {
     const about = `${!current.speaker ? 'A talk' : /panel/i.test(current.speaker) ? 'A panel' : `${current.speaker}’s talk`}${current.event ? ` at ${current.event.name}, ${current.event.when}` : ''}, drawn by Simon McManus as it happened.`
-    const first = current.words.flatMap(([, ...lines]) => lines).join(' ')
+    const first = current.words.flatMap(({ lines }) => lines).join(' ')
     return {
         title: `${current.title}${current.speaker ? `, ${current.speaker}` : ''}: sketch note`,
         description: first ? `${about} ${first}`.slice(0, 155).replace(/\s\S*$/, '…') : about,

@@ -21,6 +21,8 @@
     p { color: #3d3769; }
 }
 .word-groups { display: flex; flex-direction: column; gap: 26px; section { display: flex; flex-direction: column; gap: 6px; } }
+// The part a search result points to.
+.word-groups section { scroll-margin-top: 90px; &:target { margin: -12px -16px; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: inset 4px 0 #4a33d8; } }
 .word-actions { --button: #17123d; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; .is-outline { color: #17123d; } }
 .more-notes {
     position: relative; background: #17123d; color: #fff; --muted: #cfc8f5;

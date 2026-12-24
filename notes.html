@@ -6,7 +6,7 @@ description: Sketch notes Simon McManus drew at FFConf, LDX3, TechLeadConf, Tech
 section: /notes/
 look: notes
 styles: [timeline, notes]
-scripts: [timeline, notes]
+scripts: [timeline, notes, note-search]
 mappers: [notes]
 ---
 <header class="hero">
@@ -29,7 +29,15 @@ mappers: [notes]
             <div class="band-top">
                 <div class="opening-inner">
                     <h2>Every note</h2>
+                    <form class="note-search" role="search" action="/notes/">
+                        <label for="note-search">Search the words, talks, speakers and events</label>
+                        <input id="note-search" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                    </form>
                     <nav class="event-links" aria-label="Notes by event"><ul><li><a href=""></a></li></ul></nav>
+                    <p class="found-count" role="status"></p>
+                    <div class="found">
+                        <ul class="found-notes"></ul>
+                    </div>
                 </div>
             </div>
             {% include parts/wave.html %}
