@@ -150,6 +150,8 @@ const subjectHead = ({ subject: { tag, items, indexed, isTopic } }) => ({
     title: `${nameOf(tag)}: ${tally(items)}`,
     description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus${items.length > 1 ? ', newest first' : ''}.`,
     hidden: !indexed,
+    // The frames around notes tip towards the pointer.
+    scripts: items.some((item) => item.type === 'note') ? ['timeline', 'notes'] : ['timeline'],
 })
 
 module.exports = { links, linksHead, linkYear, linkYearHead, subject, subjectHead }
