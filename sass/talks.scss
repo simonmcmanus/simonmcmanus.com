@@ -9,6 +9,15 @@
     .button { min-height: 44px; padding: 6px 20px; }
 }
 .beams { position: absolute; inset: 0; width: 100%; height: 100%; path { fill: #3a2470; } path + path { fill: #4b2f86; opacity: .7; } }
+// The lights stay off until the page has finished arriving, then come on one after the other.
+@media (prefers-reduced-motion: no-preference) {
+    .beams path { animation: lights-up .8s ease-out .15s both; }
+    .beams path + path { animation-delay: .5s; }
+    .is-opening .beams path { animation-delay: 1.6s; }
+    .is-opening .beams path + path { animation-delay: 1.95s; }
+    .is-arriving .beams path { animation: none; opacity: 0; }
+}
+@keyframes lights-up { from { opacity: 0; } 25% { opacity: .55; } 40% { opacity: .2; } }
 .recorded {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px;
     h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.16; font-weight: 400; letter-spacing: -.03em; }
