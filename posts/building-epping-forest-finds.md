@@ -4,6 +4,12 @@ title: "Building Epping Forest Finds"
 summary: "An offline map of Epping Forest's trees, paths, pubs, history and cows. What it does, where the data comes from and how it is built."
 image: /pictures/epping-forest-finds/share.jpg
 tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
+# Shown under the title on the home page.
+shots:
+  - { src: /pictures/epping-forest-finds/home/nearby.webp, alt: "The app showing what is nearby on a map and in a list" }
+  - { src: /pictures/epping-forest-finds/home/tree.webp, alt: "An old oak in the app, with the route to it" }
+  - { src: /pictures/epping-forest-finds/home/plaque.webp, alt: "A blue plaque in the app, with its story" }
+  - { src: /pictures/epping-forest-finds/home/town.webp, alt: "The app’s page for Loughton" }
 ---
 
 I was going for a walk in Epping Forest, looking for the cows. We kept losing the signal, so we could not find them. Then we got talking about the numbered tags on the trees, what they meant, and whether I could get hold of the data.
@@ -16,14 +22,14 @@ I asked the City of London for it, and once I had it I started putting this toge
 
 <div class="screen-fan">
 <ul aria-label="Four screens from the app, each with a short film">
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/nearby.mp4" style="--i:0;--left:2%;--down:56px;--turn:-8deg"><img src="/pictures/epping-forest-finds/screens/nearby.webp" alt="The Nearby screen: your position on the map, a circle of what is within reach and a list of the closest trees" width="585" height="2100"><span>Nearby</span></a></li>
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/tree.mp4" style="--i:1;--left:22%;--down:30px;--turn:-3deg"><img src="/pictures/epping-forest-finds/screens/tree.webp" alt="The panel for Bedford’s Oak, with a route to it across the forest" width="585" height="2100"><span>Old oak</span></a></li>
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/plaque.mp4" style="--i:2;--left:46%;--down:30px;--turn:3deg"><img src="/pictures/epping-forest-finds/screens/plaque.webp" alt="The blue plaque for Thomas Willingale, with its story and the way to it" width="585" height="2100"><span>Plaque</span></a></li>
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/town.mp4" style="--i:3;--left:68%;--down:56px;--turn:8deg"><img src="/pictures/epping-forest-finds/screens/town.webp" alt="The Loughton page: its border on the map, counts of trees and pubs, and its story" width="585" height="2100"><span>A town</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/nearby.mp4" data-poster="/pictures/epping-forest-finds/screens/nearby-film.webp" style="--i:0;--left:1%;--down:56px;--turn:-5deg"><img src="/pictures/epping-forest-finds/screens/nearby.webp" alt="The Nearby screen: your position on the map, a circle of what is within reach and a list of the closest trees" width="480" height="1794"><span>Nearby</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/tree.mp4" data-poster="/pictures/epping-forest-finds/screens/tree-film.webp" style="--i:1;--left:25%;--down:30px;--turn:-3deg"><img src="/pictures/epping-forest-finds/screens/tree.webp" alt="The panel for Bedford’s Oak, with a route to it across the forest" width="480" height="2825"><span>Old oak</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/plaque.mp4" data-poster="/pictures/epping-forest-finds/screens/plaque-film.webp" style="--i:2;--left:49%;--down:30px;--turn:3deg"><img src="/pictures/epping-forest-finds/screens/plaque.webp" alt="The blue plaque for Thomas Willingale, with its story and the way to it" width="480" height="2423"><span>Plaque</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/town.mp4" data-poster="/pictures/epping-forest-finds/screens/town-film.webp" style="--i:3;--left:73%;--down:56px;--turn:5deg"><img src="/pictures/epping-forest-finds/screens/town.webp" alt="The Loughton page: its border on the map, counts of trees and pubs, and its story" width="480" height="1657"><span>A town</span></a></li>
 </ul>
 </div>
 
-*Tap a screen to bring it to life.*
+*Each one is a whole panel from the app. Tap one to see it move.*
 
 ## See it in action
 
@@ -94,13 +100,15 @@ Epping Forest Finds is not associated with the City of London.
 
 The app is plain HTML, CSS and JavaScript. No framework and no bundler.
 
+**One codebase runs it all.** The web app, the pages search engines read and the iPhone and Android apps use the same HTML, CSS and JavaScript. The search pages are built from the app's own page, so what you find on Google looks and works like the app. Only what a web page cannot do on a phone, such as the home screen widget, the lock screen card and the Apple Watch app, is written separately in Swift.
+
 There are no map tiles. The map is drawn on a canvas, in the browser, from data files of paths, roads, water, buildings and boundaries. A service worker saves the app and its data to your phone, so after the first visit the map works with no signal at all, which is useful in a forest.
 
 It is hosted on [Netlify](https://www.netlify.com/). A few small functions fetch the cows and the departures, and take reports. Their answers are cached for a short while, so Nofence sees about one request a minute however many people are looking at the cows.
 
-The pages for places, towns and categories are generated when the site is built, so they can be read without JavaScript and found by search engines.
+The pages for places, towns and categories are generated when the site is built, so they can be read without JavaScript.
 
-The same files are also wrapped with [Capacitor](https://capacitorjs.com/) for iOS and Android apps, which are not in the stores yet.
+The phone apps are made with [Capacitor](https://capacitorjs.com/), and are not in the stores yet.
 
 Alongside the map there is the [Epping Forest Ledger](https://www.eppingforestfinds.uk/reports/), a weekly round-up of what is happening around the forest, researched by Claude from public sources.
 
