@@ -1,4 +1,5 @@
 @use 'note-cards';
+@use 'saved';
 
 .page-note {
     --hero: #4a33d8; --hero-ink: #fff; --hill-3: #3d29bd; --hill-2: #2c1d92; --hill-1: #17123d; --end: #17123d;
@@ -35,5 +36,6 @@
     .page-note .hero-doodle { top: auto; bottom: 64px; right: 8%; }
     .page-note .hero-inner p:last-child { padding-right: 96px; }
 }
+.page-note .more-on { --button: #17123d; }
 // Short word lists stay beside the drawing: once their last line is in view, they stop there.
 @media (min-width: 761px) { .words.is-short { position: sticky; top: min(24px, calc(100vh - 1120px)); } }

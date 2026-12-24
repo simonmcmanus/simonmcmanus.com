@@ -21,12 +21,13 @@
 .recorded {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px;
     h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.16; font-weight: 400; letter-spacing: -.03em; }
-    p { margin-top: 12px; color: #d9cdf2; }
+    p { margin-top: 12px; color: #d9cdf2; & + p { margin-top: 4px; } }
 }
 .talk {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; padding: 40px 0; border-top: 1px solid #8a76c4;
     .recorded + & { margin-top: clamp(48px, 6vw, 80px); }
     h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.04; }
+    p { margin-top: 12px; color: #d9cdf2; }
     li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; padding: 14px 0; & + li { border-top: 1px solid #55438a; } > span { flex: 1 1 240px; font-size: 20px; font-weight: 500; } }
 }
 @media (max-width: 760px) {

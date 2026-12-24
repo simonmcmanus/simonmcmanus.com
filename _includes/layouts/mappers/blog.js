@@ -1,6 +1,6 @@
 const { count, dayOf, describePost, isMe, opening, byYear } = require('../../../lib/catalogue')
 const { cardFor } = require('../../../lib/cards')
-const { doodle, frameVideos, jsonLd, tagLink, turn, videoIn, wave } = require('./shared')
+const { doodle, frameVideos, jsonLd, moreOn, tagLink, turn, videoIn, wave } = require('./shared')
 
 const SHOWN = 5
 const UNDERLINES = ['M2 9C60 3 130 12 200 6S300 4 318 8', 'M2 6C70 12 120 2 190 8S290 11 318 5', 'M3 8C50 2 90 11 160 7S280 3 317 9']
@@ -99,6 +99,7 @@ function post(data) {
         } : false,
         '.post-ending': parts.ending.trim() || false,
         '.post-tags': tags.length ? { selectors: { li: tags.map((tag) => ({ selectors: { a: tagLink(tag) } })) } } : false,
+        '.more-on': moreOn(data.page.url),
         '.previous': beside(all[at + 1]),
         '.next': beside(all[at - 1]),
     }

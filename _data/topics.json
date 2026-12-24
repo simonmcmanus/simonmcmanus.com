@@ -1,0 +1,129 @@
+{
+    "topics": [
+        {
+            "key": "ai",
+            "name": "AI",
+            "about": "What AI changes about writing software, and about everything else.",
+            "tags": ["mcp-server", "window-openai-api"],
+            "words": ["ai", "artificial-intelligence", "machine-learning", "deep-learning", "neural-networks", "llm", "agentic", "gan"]
+        },
+        {
+            "key": "lead",
+            "name": "Leading teams",
+            "about": "Leading engineers, and helping teams do good work.",
+            "tags": ["teams", "team-work", "teamwork", "hiring", "meetings", "coaching", "cycle-time", "team-charter", "team-productivity", "team-performance", "team-collaboration", "engineering-tenets"],
+            "words": ["lead", "leadership", "management", "culture", "engineering-leaders"],
+            "not": ["data-management", "change-management"]
+        },
+        {
+            "key": "tech-debt",
+            "name": "Tech debt and complexity",
+            "about": "Keeping software simple enough to change.",
+            "tags": ["technical-debt", "tech-debt", "complexity", "software-architecture", "software-modernisation", "refactoring", "code-reviews", "failure"],
+            "words": []
+        },
+        {
+            "key": "platform",
+            "name": "Platforms and reliability",
+            "about": "Shipping often, knowing when something breaks, and making it easy for other teams to do the same.",
+            "tags": ["platform", "monitoring", "newrelic", "dora", "ci", "metrics", "resilience", "developer-experience"],
+            "words": ["devops", "pipeline", "platform-engineering", "observability", "dora-report"]
+        },
+        {
+            "key": "product",
+            "name": "Product and customers",
+            "about": "Working out what is worth building, and whether it helped.",
+            "tags": ["product", "customer", "cro", "gist"],
+            "words": ["experimentation", "hypothesis-driven-development", "abtesting", "customer-experience", "user-testing", "product-design"]
+        },
+        {
+            "key": "creativity",
+            "name": "Creativity",
+            "about": "Having ideas, telling stories and making room for both at work.",
+            "tags": ["innovation", "creative-conference-talk", "presentation-tips", "storytelling"],
+            "words": ["creativity"]
+        },
+        {
+            "key": "internet",
+            "name": "The internet and people",
+            "about": "What the web does to people, and who it belongs to.",
+            "tags": ["internet", "indieweb", "democracy", "diversity", "politics"],
+            "words": []
+        },
+        {
+            "key": "progressive-enhancement",
+            "name": "Progressive enhancement",
+            "about": "Start with HTML, let the browser do the work, and add the rest on top.",
+            "tags": ["html", "html5", "offline", "service-workers", "pwa", "pwas", "custom-elements", "customelements", "enhanceconf"],
+            "words": ["web-components", "progressive-web-apps", "offline-first"]
+        },
+        {
+            "key": "performance",
+            "name": "Web performance",
+            "about": "Making pages quick to load and quick to use.",
+            "tags": ["perf", "speed", "loading", "lazy-loading"],
+            "words": ["performance"],
+            "not": ["team-performance", "performance-evaluation", "performance-metrics"]
+        },
+        {
+            "key": "accessibility",
+            "name": "Accessibility",
+            "about": "Building things that everyone can use.",
+            "tags": ["accessible", "inclusive", "a11y", "wcag", "europeanaccessibilityact"],
+            "words": ["accessibility", "inclusive-design"]
+        }
+    ],
+    "notes": {
+        "new-era-new-structures-same-old-story": ["ai", "lead"],
+        "how-to-build-ai-native-engineering-teams": ["ai", "lead"],
+        "why-software-fundamentals-still-matter": ["ai", "tech-debt"],
+        "building-for-reliability": ["platform", "tech-debt"],
+        "engineering-at-scale": ["platform", "ai"],
+        "how-to-grow-engineers-into-great-leaders": ["lead"],
+        "escaping-the-feature-factory": ["product"],
+        "the-story-box": ["creativity", "lead"],
+        "the-mechanics-of-scaling": ["tech-debt", "lead"],
+        "where-technology-meets-humanity": ["internet", "ai"],
+        "stories-from-the-edge-of-technology-and-science": ["ai"],
+        "powerless-by-design": ["internet"],
+        "a-childs-programming-journey": [],
+        "the-good-internet": ["internet"],
+        "forgetting-machines": ["ai"],
+        "dont-be-an-idiot": ["internet", "ai"],
+        "an-uncomfortable-place": ["progressive-enhancement"],
+        "youre-in-a-code-cult": ["lead", "internet"],
+        "bias-in-our-products": ["internet", "product"],
+        "the-creative-technologist": ["creativity"],
+        "time-management-in-an-ai-era": ["lead"],
+        "unlocking-creativity-in-your-role": ["creativity"],
+        "how-do-you-know-your-customers-are-happy": ["platform", "product"],
+        "the-browser-already-does-it": ["progressive-enhancement"],
+        "who-is-your-customer": ["product"],
+        "web-performance-in-2025": ["performance"],
+        "building-apps-in-an-ai-native-world": ["ai", "product"]
+    },
+    "posts": {
+        "politics-twitter-and-accessibility-(politically-speaking)": ["internet"],
+        "innovating-with-small-pieces-loosely-joined": [],
+        "is-facebook-the-answer-to-everything-facebook-for-the-enterprise": ["internet"],
+        "mime-types-in-for-server-side-tiddlywikis-download-a-html-file-from-a-link": [],
+        "server-side-search-for-cctiddly": [],
+        "speclate-and-service-workers": ["progressive-enhancement"]
+    },
+    "leaveOut": [
+        "https://www.accessify.com/s/simonmcmanus.com",
+        "https://stateofopencon.com/",
+        "https://leaddev.submittable.com/submit/312728/talk-submissions-for-ldx3-2025",
+        "https://zanuh.com/",
+        "https://sja.pagetiger.com/brohalk/1"
+    ],
+    "talks": [
+        {
+            "title": "Progressive enhancement strategies",
+            "date": "2015-05-22",
+            "summary": "Filmed at London Node User Group, and given again at FullStack Conference and Meteor London.",
+            "url": "/talks/#progressive-enhancement",
+            "tags": ["progressive-enhancement"]
+        }
+    ]
+}
