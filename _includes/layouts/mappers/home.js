@@ -6,7 +6,7 @@ const KIND = { note: 'Sketch notes', link: 'Link', post: 'Post', talk: 'Talk' }
 const NUMBERS = 'No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split(' ')
 
 // Screens from a post's app stand a little crooked, like things laid on a table.
-const SHOT_TILT = [-2.5, 1.5, -1, 2.5]
+const SHOT_TILT = [-2.5, 1.5, -1, 2, -1.5]
 
 const lastPart = (url) => url.split('/').filter(Boolean).pop()
 
@@ -40,7 +40,7 @@ const entry = (item, picture) => ({
             className: item.extracts.some((extract) => extract.big) ? 'has-big' : [3, 5, 6].includes(item.extracts.length) ? 'in-threes' : false,
             selectors: { '.extract': item.extracts.map((extract, i) => extractCard(extract, noteById.get(extract.note), i)) },
         } : false,
-        '.entry-shots': item.shots ? { href: item.url, selectors: { '.entry-shot': item.shots.map((shot, i) => ({ src: shot.src, alt: shot.alt, style: `--tilt: ${turn(SHOT_TILT, i)}deg` })) } } : false,
+        '.entry-shots': item.shots ? { href: item.url, selectors: { '.entry-shot': item.shots.map((shot, i) => ({ 'data-film': shot.film, style: `--tilt: ${turn(SHOT_TILT, i)}deg`, selectors: { img: { src: shot.src, alt: shot.alt } } })) } } : false,
         '.entry-video': item.video ? videoCard(item.video) : false,
         '.entry-picture': picture ? {} : false,
     },

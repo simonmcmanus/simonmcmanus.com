@@ -1,15 +1,16 @@
 ---
 date: 2026-12-24
-title: "Building Epping Forest Finds"
+title: "Epping Forest Finds"
 summary: "An offline map of Epping Forest's trees, paths, pubs, history and cows. What it does, where the data comes from and how it is built."
 image: /pictures/epping-forest-finds/share.jpg
 tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
 # Shown under the title on the home page.
 shots:
-  - { src: /pictures/epping-forest-finds/home/nearby.webp, alt: "The app showing what is nearby on a map and in a list" }
-  - { src: /pictures/epping-forest-finds/home/tree.webp, alt: "An old oak in the app, with the route to it" }
-  - { src: /pictures/epping-forest-finds/home/plaque.webp, alt: "A blue plaque in the app, with its story" }
-  - { src: /pictures/epping-forest-finds/home/town.webp, alt: "The app’s page for Loughton" }
+  - { src: /pictures/epping-forest-finds/screens/nearby-film.webp, film: /pictures/epping-forest-finds/screens/nearby.mp4, alt: "The app showing what is nearby on a map and in a list" }
+  - { src: /pictures/epping-forest-finds/screens/tree-film.webp, film: /pictures/epping-forest-finds/screens/tree.mp4, alt: "An old oak in the app, with the route to it and its age" }
+  - { src: /pictures/epping-forest-finds/screens/walk-film.webp, film: /pictures/epping-forest-finds/screens/walk.mp4, alt: "A walk in the app: five stops along a route on the map" }
+  - { src: /pictures/epping-forest-finds/screens/plaque-film.webp, film: /pictures/epping-forest-finds/screens/plaque.mp4, alt: "A blue plaque in the app, with its story" }
+  - { src: /pictures/epping-forest-finds/screens/town-film.webp, film: /pictures/epping-forest-finds/screens/town.mp4, alt: "The app’s page for Loughton" }
 ---
 
 I was going for a walk in Epping Forest, looking for the cows. We kept losing the signal, so we could not find them. Then we got talking about the numbered tags on the trees, what they meant, and whether I could get hold of the data.
@@ -22,14 +23,14 @@ I asked the City of London for it, and once I had it I started putting this toge
 
 <div class="screen-fan">
 <ul aria-label="Four screens from the app, each with a short film">
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/nearby.mp4" data-poster="/pictures/epping-forest-finds/screens/nearby-film.webp" style="--i:0;--left:1%;--down:56px;--turn:-5deg"><img src="/pictures/epping-forest-finds/screens/nearby.webp" alt="The Nearby screen: your position on the map, a circle of what is within reach and a list of the closest trees" width="480" height="1794"><span>Nearby</span></a></li>
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/tree.mp4" data-poster="/pictures/epping-forest-finds/screens/tree-film.webp" style="--i:1;--left:25%;--down:30px;--turn:-3deg"><img src="/pictures/epping-forest-finds/screens/tree.webp" alt="The panel for Bedford’s Oak, with a route to it across the forest" width="480" height="2825"><span>Old oak</span></a></li>
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/plaque.mp4" data-poster="/pictures/epping-forest-finds/screens/plaque-film.webp" style="--i:2;--left:49%;--down:30px;--turn:3deg"><img src="/pictures/epping-forest-finds/screens/plaque.webp" alt="The blue plaque for Thomas Willingale, with its story and the way to it" width="480" height="2423"><span>Plaque</span></a></li>
-<li><a class="screen" href="/pictures/epping-forest-finds/screens/town.mp4" data-poster="/pictures/epping-forest-finds/screens/town-film.webp" style="--i:3;--left:73%;--down:56px;--turn:5deg"><img src="/pictures/epping-forest-finds/screens/town.webp" alt="The Loughton page: its border on the map, counts of trees and pubs, and its story" width="480" height="1657"><span>A town</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/nearby.mp4" data-poster="/pictures/epping-forest-finds/screens/nearby-film.webp" style="--i:0;--left:1%;--down:56px;--turn:-5deg"><img src="/pictures/epping-forest-finds/screens/nearby.webp" alt="The Nearby screen: your position on the map, a circle of what is within reach and a list of the closest trees" width="480" height="2196"><span>Nearby</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/tree.mp4" data-poster="/pictures/epping-forest-finds/screens/tree-film.webp" style="--i:1;--left:25%;--down:30px;--turn:-3deg"><img src="/pictures/epping-forest-finds/screens/tree.webp" alt="A veteran oak, tag 20863: the route to it, its age and the king on the throne when it took root" width="480" height="1975"><span>Old oak</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/plaque.mp4" data-poster="/pictures/epping-forest-finds/screens/plaque-film.webp" style="--i:2;--left:49%;--down:30px;--turn:3deg"><img src="/pictures/epping-forest-finds/screens/plaque.webp" alt="The blue plaque for Thomas Willingale, with its story and the way to it" width="480" height="2825"><span>Plaque</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/town.mp4" data-poster="/pictures/epping-forest-finds/screens/town-film.webp" style="--i:3;--left:73%;--down:56px;--turn:5deg"><img src="/pictures/epping-forest-finds/screens/town.webp" alt="The Loughton page: its border on the map, counts of trees and pubs, and its story" width="480" height="2058"><span>A town</span></a></li>
 </ul>
 </div>
 
-*Each one is a whole panel from the app. Tap one to see it move.*
+*Each one is a whole screen from the app. Tap one to see it move.*
 
 ## See it in action
 
@@ -115,6 +116,10 @@ Alongside the map there is the [Epping Forest Ledger](https://www.eppingforestfi
 ## How I work with it
 
 The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). Lately I have been using its projects heavily. I talk to a coordinator, mostly by voice, explaining what I want and describing what I see. It passes the work on, and I mostly only look at my phone, to test. I have barely touched a laptop.
+
+## Fast feedback
+
+The whole thing is set up to get something in front of me quickly. All the work happens in remote environments, so nothing waits on my laptop. As soon as there is something to try, it is deployed to a preview I can open on my phone, while the tests carry on running in CI. That way I can test and steer early, before a wrong idea has been built all the way out.
 
 ## The team
 

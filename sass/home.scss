@@ -20,12 +20,24 @@
     .note-card { flex: 1 0 auto; padding: 0; }
     .note-picture { position: absolute; left: 7%; top: 8.5%; width: 86%; height: 83%; }
 }
+// Screens from an app under a post's title. shots.js plays each one while it is in view.
 .entry-shots {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 680px; padding-block: 6px;
-    img { width: 100%; height: auto; border: 4px solid #fff; border-radius: 14px; background: #fff; box-shadow: 0 2px 4px rgba(10, 14, 30, .18), 0 14px 24px -10px rgba(10, 14, 30, .42); transform: rotate(var(--tilt)); transition: transform .35s var(--spring); }
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; max-width: 800px; padding-block: 12px;
+    .entry-shot { position: relative; display: block; overflow: hidden; border: 4px solid #fff; border-radius: 14px; background: #fff; box-shadow: 0 2px 4px rgba(10, 14, 30, .18), 0 14px 24px -10px rgba(10, 14, 30, .42); transform: rotate(var(--tilt)); transition: transform .45s var(--spring); }
+    :is(img, video) { display: block; width: 100%; height: auto; }
+    video { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 }
-@media (max-width: 640px) { .entry-shots { gap: 8px; img { border-width: 2px; border-radius: 9px; } } }
-@media (prefers-reduced-motion: no-preference) { .entry-shots:is(:hover, :focus-visible) img { transform: translateY(-8px) rotate(var(--tilt)); } }
+// On a phone they are a row to swipe through, big enough to see.
+@media (max-width: 640px) {
+    .entry-shots {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 4px 18px; scrollbar-width: none;
+        .entry-shot { flex: 0 0 58%; scroll-snap-align: start; }
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .entry-shot.is-playing { transform: rotate(0) scale(1.03); }
+    .entry-shots .entry-shot:hover { transform: translateY(-10px) scale(1.08); z-index: 1; }
+}
 .entry-picture { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 10px; }
 .all-posts { --button: var(--gold); --button-ink: var(--forest); padding-top: 44px; }
 
