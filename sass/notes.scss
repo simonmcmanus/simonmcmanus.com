@@ -27,7 +27,6 @@
     &:hover { transform: translateY(-3px) rotate(-1.5deg); }
     &[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #17123d; }
 }
-.note-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; padding-top: 4px; }
 // The search, and what it finds in place of the timeline (note-search.js).
 // It waits behind the magnifying glass beside the title, and opens in the same row, so the notes never move down for it.
 .opening-title { display: flex; align-items: center; gap: 18px; min-height: 52px; h2 { flex: none; } }
@@ -79,7 +78,6 @@
 @media (max-width: 820px) {
     .page-notes .hero-inner { grid-template-columns: minmax(0, 1fr); }
     .fan-note { --length: 4.2; }
-    .note-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
     .page-notes .band-note { padding-right: 96px; }
 }
 @media (max-width: 350px) { .fan-note { --length: 5.2; } .page-notes h1 { font-size: 42px; } .found-note { gap: 12px; img { width: 56px; height: 75px; } } }
