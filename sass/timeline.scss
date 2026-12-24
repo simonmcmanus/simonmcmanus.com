@@ -150,8 +150,7 @@
     .entry.is-seen .note-picture { clip-path: inset(0); }
 
 
-    .band-art img { animation: 5s ease-in-out infinite paused; }
-    .band.is-on .band-art img { animation-play-state: running; }
+    .band-art img { animation: 5s ease-in-out infinite; }
     [data-motion="wave"] img { animation-name: wave-hand; }
     [data-motion="bob"] img { animation-name: bob; }
     [data-motion="wobble"] img { animation-name: wobble; }
@@ -159,6 +158,9 @@
     [data-motion="sway"] img { animation-name: swing; }
     [data-motion="fly"] img { animation-name: fly; }
 }
+// Off screen there is no animation at all: a paused one still costs Safari a layer, and so does everything drawn over it.
+.band:not(.is-on) :is(.band-art img, .scenery :is(i, u, b)) { animation-name: none !important; }
+.is-live .extracts.is-far { content-visibility: auto; contain-intrinsic-height: var(--tall); }
 @keyframes ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.6); } }
 @keyframes wave-hand { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: rotate(-6deg); } 82%, 94% { transform: rotate(5deg); } }
 @keyframes bob { 50% { transform: translateY(-7px) rotate(-1.5deg); } }
@@ -172,8 +174,6 @@
     i { position: absolute; display: block; }
     i[hidden] { display: none; }
     u, svg { display: block; text-decoration: none; }
-    i, u, b { animation-play-state: paused !important; }
-    .band.is-on & :is(i, u, b) { animation-play-state: running !important; }
 }
 .scenery-seed { color: #fffaf0; opacity: .8; }
 .scenery-bird { color: #7a2c17; opacity: .5; }

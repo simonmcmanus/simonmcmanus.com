@@ -75,3 +75,4 @@
     .stacks { gap: 0 5px; b, .stack-year { font-size: 14px; letter-spacing: -.03em; } }
     .stack i { height: 8px; }
 }
+@media (max-width: 350px) { .stacks { gap: 0 3px; .stack-year { font-size: 12px; } } }
