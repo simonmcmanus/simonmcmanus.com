@@ -4,6 +4,7 @@ import { make } from './site.js';
 
 const form = document.querySelector('.note-search');
 const input = form.elements.q;
+const toggle = document.querySelector('.search-toggle');
 const count = document.querySelector('.found-count');
 const list = document.querySelector('.found-notes');
 const timeline = document.querySelector('.timeline');
@@ -98,10 +99,6 @@ function row({ note, line, find }) {
     return item;
 }
 
-const clear = make('<button class="found-clear" type="button">Clear the search</button>');
-clear.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
-list.after(clear);
-
 let usual = curve.className;
 // Swaps the timeline of notes for what was found, or back.
 function searching(on) {
@@ -130,7 +127,7 @@ async function run() {
         try {
             found = search(await load(), words);
             says = found.length ? `${found.length} ${found.length === 1 ? 'note matches' : 'notes match'} “${asked}”`
-                : `No notes match “${asked}”. ${words.length > 1 ? 'Try one word, or a speaker’s name.' : 'Check the spelling, or clear the search to see every note.'}`;
+                : `No notes match “${asked}”. ${words.length > 1 ? 'Try one word, or a speaker’s name.' : 'Check the spelling, or close the search to see every note.'}`;
         } catch {
             failed = true; // the notes stay where they are
             says = 'The search didn’t load. Check your connection and try again.';
@@ -143,7 +140,26 @@ async function run() {
     searching(words.length > 0 && !failed);
 }
 
+// The box opens beside the title. Closing it brings every note back.
+function open(on) {
+    form.hidden = !on;
+    toggle.setAttribute('aria-expanded', String(on));
+    toggle.setAttribute('aria-label', on ? 'Close the search' : 'Search the notes');
+}
 let waiting = 0;
+function close() {
+    clearTimeout(waiting);
+    input.value = '';
+    open(false);
+    run();
+    toggle.focus();
+}
+toggle.addEventListener('click', () => {
+    if (!form.hidden) { close(); return; }
+    open(true);
+    input.focus();
+});
+form.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
 input.addEventListener('focus', () => load().catch(() => {}), { once: true });
 input.addEventListener('input', () => { clearTimeout(waiting); waiting = setTimeout(run, 150); });
 form.addEventListener('submit', (event) => {
@@ -153,7 +169,10 @@ form.addEventListener('submit', (event) => {
     if (matchMedia('(pointer: coarse)').matches) input.blur(); // puts the phone's keyboard away
 });
 
-// Coming back from a note, or opening a link to a search. Letters typed before this file arrived count too.
+// Coming back from a note, or opening a link to a search.
 const asked = new URLSearchParams(location.search).get('q');
-if (asked && !input.value) input.value = asked;
-if (input.value) run();
+if (asked) {
+    input.value = asked;
+    open(true);
+    run();
+}
