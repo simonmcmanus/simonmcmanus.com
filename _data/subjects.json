@@ -1,12 +1,12 @@
 {
-    "ai": {
-        "label": "AI"
-    },
     "api": {
         "label": "API"
     },
     "aws": {
         "label": "AWS"
+    },
+    "cctiddly": {
+        "label": "ccTiddly"
     },
     "css": {
         "label": "CSS"
@@ -21,22 +21,31 @@
         "name": "EnhanceConf",
         "about": "A 2016 conference dedicated to progressive enhancement."
     },
+    "facebook": {
+        "label": "Facebook"
+    },
+    "facebook-application": {
+        "label": "Facebook apps"
+    },
     "gan": {
         "name": "Generative adversarial networks"
     },
     "garden": {
         "about": "Gardening links."
     },
+    "google": {
+        "label": "Google"
+    },
     "html": {
         "label": "HTML"
+    },
+    "javascript": {
+        "label": "JavaScript"
     },
     "js": {
         "label": "JS",
         "name": "JavaScript",
         "about": "Ideas, thoughts and links about JavaScript."
-    },
-    "lead": {
-        "about": "Tech leadership."
     },
     "lnug": {
         "name": "London Node User Group",
@@ -48,7 +57,11 @@
     "nct": {
         "label": "NCT"
     },
+    "netlify": {
+        "label": "Netlify"
+    },
     "node": {
+        "label": "Node",
         "name": "Node.js",
         "about": "Ideas, thoughts and links about Node.js."
     },
@@ -61,8 +74,14 @@
     "pwa": {
         "label": "PWA"
     },
+    "sdk": {
+        "label": "SDK"
+    },
     "seo": {
         "label": "SEO"
+    },
+    "sizlate": {
+        "label": "Sizlate"
     },
     "ssr": {
         "label": "SSR"
@@ -72,6 +91,12 @@
     },
     "tech-lead": {
         "about": "Tech leadership."
+    },
+    "tiddlywiki": {
+        "label": "TiddlyWiki"
+    },
+    "twitter": {
+        "label": "Twitter"
     },
     "ui": {
         "label": "UI"
@@ -84,5 +109,8 @@
     },
     "web": {
         "about": "Ideas, thoughts and links about web development."
+    },
+    "web21c": {
+        "label": "Web21C"
     }
 }

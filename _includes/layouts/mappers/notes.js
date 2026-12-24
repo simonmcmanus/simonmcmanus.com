@@ -1,5 +1,5 @@
 const { allNotes, count, dayOf, events, noteById } = require('../../../lib/catalogue')
-const { doodle, jsonLd, noteTile, wave } = require('./shared')
+const { doodle, jsonLd, moreOn, noteTile, wave } = require('./shared')
 
 const FAN = {
     1: [[33, 10, 0]],
@@ -59,7 +59,10 @@ const whenOf = (note) => (note.event ? note.event.full || note.event.when : note
 function note({ note: current }) {
     const at = allNotes.indexOf(current)
     const same = allNotes.filter((other) => other !== current && other.event === current.event)
-    const others = [...same, ...allNotes.slice(at + 1), ...allNotes].filter((other, i, list) => other !== current && list.indexOf(other) === i).slice(0, 4)
+    // Notes on the same topics come first, then the ones from the same event.
+    const shared = (other) => other.topics.filter((topic) => current.topics.includes(topic)).length
+    const others = [...same, ...allNotes.slice(at + 1), ...allNotes].filter((other, i, list) => other !== current && list.indexOf(other) === i)
+        .sort((a, b) => shared(b) - shared(a)).slice(0, 4)
     const typed = current.words.length > 0
     return {
         '.note-event': { innerText: [current.event && current.event.name, whenOf(current)].filter(Boolean).join(', ') || 'Sketch note' },
@@ -83,6 +86,7 @@ function note({ note: current }) {
             selectors: { h3: heading ? { innerText: heading } : false, p: lines.length ? lines.map((line) => ({ innerText: line })) : false },
         })),
         '.open-original': { href: current.original },
+        '.more-on': moreOn(current.url),
         '.more-notes li': others.map((other, i) => noteTile({ ...other, speaker: other.by }, i)),
     }
 }

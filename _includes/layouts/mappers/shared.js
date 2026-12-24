@@ -1,7 +1,7 @@
 // Selectors for the pieces that more than one page uses.
 const { LEFT, RIGHT, WIDE_FRAMES, TALL_FRAMES } = require('./drawings')
 const videos = require('../../../_data/videos.json')
-const { hasPage, isMe, labelOf, byMonth } = require('../../../lib/catalogue')
+const { hasPage, isMe, labelOf, byMonth, relatedTo } = require('../../../lib/catalogue')
 
 const turn = (list, i) => list[i % list.length]
 const doodle = (name) => `/icons/doodles/${name}.webp`
@@ -75,32 +75,58 @@ const tagLink = (tag, current) => ({
 })
 
 const MAX_TAGS = 3
+const MINE = {
+    note: ({ by }) => `A talk I drew${by ? `: ${by}` : ''}`,
+    post: () => 'A post I wrote',
+    talk: () => 'A talk I gave',
+}
 
 function savedCard(item, i, subject) {
-    const mine = item.type === 'post'
-    const tags = [subject, ...item.tags.filter((tag) => tag !== subject && !isMe(tag))].filter(Boolean).slice(0, MAX_TAGS)
+    const mine = item.type !== 'link'
+    const tags = [...new Set([subject, ...item.topics, ...item.tags])].filter((tag) => tag && !isMe(tag)).slice(0, MAX_TAGS)
     return {
         className: mine ? 'is-mine' : false,
         style: `--i: ${i}`,
         selectors: {
             '.site-icon': item.icon || mine
-                ? { selectors: { img: { src: mine ? doodle('post') : item.icon }, span: false } }
+                ? { selectors: { img: { src: mine ? doodle(item.type) : item.icon }, span: false } }
                 : { className: 'is-letter', selectors: { img: false, span: { innerText: (item.host[0] || '?').toUpperCase() } } },
-            '.saved-host': { innerText: mine ? 'A post I wrote' : item.host },
+            '.saved-host': { innerText: mine ? MINE[item.type](item) : item.host },
             '.saved-link': { href: item.url, innerText: item.title },
             '.saved-summary': item.summary ? { innerText: item.summary } : false,
+            '.saved-strip': item.strip ? { selectors: { img: { src: item.strip } } } : false,
             '.saved-tags': tags.length ? { selectors: { li: tags.map((tag) => ({ selectors: { a: tagLink(tag, subject) } })) } } : false,
         },
     }
 }
 
+const monthIcon = (items) => {
+    const kind = items.some((item) => item.type === 'link') ? 'link' : items[0].type
+    return { 'data-icon': kind, selectors: { img: { src: doodle(kind) } } }
+}
+
 const savedMonths = (items, subject) => byMonth(items).map((month) => ({
     selectors: {
+        '.entry-icon': monthIcon(month.items),
         '.month': { innerText: month.label },
         '.saved': month.items.map((item, i) => savedCard(item, i, subject)),
     },
 }))
 
+// "More on tech debt", at the end of a note or a post.
+const moreOn = (url) => {
+    const related = relatedTo(url)
+    return related ? {
+        selectors: {
+            h2: { innerText: `More on ${labelOf(related.tag)}` },
+            '.saved': related.items.map((item, i) => savedCard(item, i)),
+            '.more-on-links a': [related.tag, ...related.others].map((tag, i) => ({
+                href: `/tags/${tag}/`, className: i ? 'is-outline' : null, innerText: `${i ? 'More' : 'Everything'} on ${labelOf(tag)}`,
+            })),
+        },
+    } : false
+}
+
 const jsonLd = (data) => JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')
 
-module.exports = { doodle, extractCard, frameVideos, jsonLd, letters, noteTile, savedCard, savedMonths, tagLink, turn, videoCard, videoIn, wave }
+module.exports = { doodle, extractCard, frameVideos, jsonLd, letters, moreOn, noteTile, savedCard, savedMonths, tagLink, turn, videoCard, videoIn, wave }

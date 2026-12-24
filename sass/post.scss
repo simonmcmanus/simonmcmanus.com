@@ -1,3 +1,5 @@
+@use 'saved';
+
 .page-post {
     --hero: #bfe3ea; --hero-ink: #0e2a22; --hill-4: #9ccbc4; --hill-3: #79a866; --hill-2: #4b7f4a; --hill-1: #f3f6ec;
     .hero-inner { display: flex; flex-direction: column; gap: 14px; padding-top: clamp(22px, 2.8vw, 42px); padding-bottom: clamp(64px, 8.4vw, 120px); }
@@ -42,6 +44,7 @@
 .post-ending { padding-top: 28px; border-top: 1px solid #b9c7b8; }
 .post-tags { h2 { margin-bottom: 12px; font-size: 18px; font-weight: 600; letter-spacing: 0; } a { background: #dbe6cd; color: var(--forest); } }
 .end-curve { --end: var(--forest); }
+.page-post .more-on { --button: var(--gold); --button-ink: #2b0d1c; background: var(--forest); color: var(--pale); }
 .other-posts {
     background: var(--forest); color: var(--pale);
     .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 56px; padding-block: 48px 64px; }
