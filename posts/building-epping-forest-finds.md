@@ -10,31 +10,55 @@ I was going for a walk in Epping Forest, looking for the cows. We kept losing th
 
 I asked the City of London for it, and once I had it I started putting this together: the cows and the trees on one map that still works deep in the forest. The result is [Epping Forest Finds](https://www.eppingforestfinds.uk/), a free map that shows what is around you: veteran trees, paths, pubs, cafés, plaques, stories and, when there is signal, the cows.
 
-This project has been about me learning how to build software with AI. At the start I was not sure AI could handle a complex application, or how well it would manage it. This has shown me that it can be done.
+**Stand anywhere in the forest and see what is around you.** A veteran oak a minute's walk away. The story behind a blue plaque. The nearest pub for afterwards. It is free, there is nothing to sign up for, and it keeps working when the signal goes.
 
-<div style="display:flex;gap:12px;align-items:flex-start">
-<img src="/pictures/epping-forest-finds/nearby.webp" alt="The Nearby screen on a phone: a map with a walking radius around the reader, and a list starting with an English oak 59 metres away" width="600" height="1299" style="flex:1;min-width:0;height:auto">
-<img src="/pictures/epping-forest-finds/nearby-dark.webp" alt="The same Nearby screen in dark mode" width="600" height="1299" style="flex:1;min-width:0;height:auto">
+<p class="try-it"><a href="https://www.eppingforestfinds.uk/">Open Epping Forest Finds</a></p>
+
+<div class="screen-fan">
+<ul aria-label="Four screens from the app, each with a short film">
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/nearby.mp4" style="--i:0;--left:2%;--down:56px;--turn:-8deg"><img src="/pictures/epping-forest-finds/screens/nearby.webp" alt="The Nearby screen: your position on the map, a circle of what is within reach and a list of the closest trees" width="585" height="2100"><span>Nearby</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/tree.mp4" style="--i:1;--left:22%;--down:30px;--turn:-3deg"><img src="/pictures/epping-forest-finds/screens/tree.webp" alt="The panel for Bedford’s Oak, with a route to it across the forest" width="585" height="2100"><span>Old oak</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/plaque.mp4" style="--i:2;--left:46%;--down:30px;--turn:3deg"><img src="/pictures/epping-forest-finds/screens/plaque.webp" alt="The blue plaque for Thomas Willingale, with its story and the way to it" width="585" height="2100"><span>Plaque</span></a></li>
+<li><a class="screen" href="/pictures/epping-forest-finds/screens/town.mp4" style="--i:3;--left:68%;--down:56px;--turn:8deg"><img src="/pictures/epping-forest-finds/screens/town.webp" alt="The Loughton page: its border on the map, counts of trees and pubs, and its story" width="585" height="2100"><span>A town</span></a></li>
+</ul>
 </div>
 
-## What it does
+*Tap a screen to bring it to life.*
 
-**Nearby** lists the closest things to you, with the distance, the walking time and an arrow pointing the way. You choose what goes on the map: nature, food, transport, history, stories and events.
+## See it in action
 
-Tap a tree and you get its species, its tag number, whether it is alive or dead and a route to it. The tag number matters: many of the veteran trees carry a small numbered tag, so you can stand in front of one and look it up.
+These are films of the real app, with a pretend location doing the walking.
 
-<div style="display:flex;gap:12px;align-items:flex-start">
-<img src="/pictures/epping-forest-finds/tree.webp" alt="A veteran English oak with tag number 11383, with a dashed route to it on the map" width="600" height="1299" style="flex:1;min-width:0;height:auto">
-<img src="/pictures/epping-forest-finds/search.webp" alt="Searching for pond, with matching places listed by distance" width="600" height="1299" style="flex:1;min-width:0;height:auto">
+<div class="films">
+<figure>
+<a class="recording video-card" style="--pen: #3c7d3e; --tilt: -0.6deg" href="/pictures/epping-forest-finds/films/oak.mp4" data-title="Finding a veteran oak by the number on its tag"><span class="cover"><img src="/pictures/epping-forest-finds/films/oak.webp" alt="Play the video: Finding a veteran oak by the number on its tag" width="480" height="1040"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span></a>
+<figcaption><strong>Find a tree.</strong> Type the number on its tag, follow the dotted line, and the app says you are there.</figcaption>
+</figure>
+<figure>
+<a class="recording video-card" style="--pen: #43307f; --tilt: 0.7deg" href="/pictures/epping-forest-finds/films/plaque.mp4" data-title="Walking to Thomas Willingale’s blue plaque"><span class="cover"><img src="/pictures/epping-forest-finds/films/plaque.webp" alt="Play the video: Walking to Thomas Willingale’s blue plaque" width="480" height="1040"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span></a>
+<figcaption><strong>Find a story.</strong> Walk up to the plaque for the man who fought to keep the forest open, and it remembers you came.</figcaption>
+</figure>
 </div>
 
-The forest is long and thin, with towns all down both sides, so each town has its own page: a bit of its story, and what you can find there.
+## Why you will want it in your pocket
+
+**It works when your phone does not.** The map is saved on your phone after your first visit, so deep among the trees you still have your paths, your trees and your way back.
+
+**That little number on the trunk means something.** Look up any of 24,906 veteran trees from the City of London's register, many of them by the tag you can see on it. Some are hundreds of years old. Tap one for its species, its girth and, for the famous ones, the stories.
+
+**The history is under your feet.** Blue plaques, folklore and the fight that saved the forest, placed on the map where it all happened, with sources.
+
+**It points the way.** Pick a tree, a pond, a café or a car park and a route appears, with the distance counting down as you walk.
+
+**Every town has its own page.** The forest is long and thin, with towns all down both sides, so each one has its story and what you can find there.
 
 <img src="/pictures/epping-forest-finds/desktop-places.webp" alt="A map of the towns around Epping Forest, from Epping in the north to Leytonstone in the south" width="1320" height="825">
 
-<img src="/pictures/epping-forest-finds/desktop-town.webp" alt="Loughton's page: its border on the map, counts of trees, pubs, shops and history sites, and the story of how it fought for the forest" width="1320" height="825">
+**And the cows.** Some of the longhorn cattle grazing the forest wear GPS collars, so when you have signal you can see where they are. Bus and train departures show at stops too.
 
-There is also live information when you do have signal. Some of the longhorn cattle grazing the forest wear GPS collars, so you can see where they are. Bus and train departures show at stops.
+**Nothing to install.** It opens in your browser. Add it to your home screen and it behaves like an app.
+
+This project has also been about me learning how to build software with AI. At the start I was not sure AI could handle a complex application, or how well it would manage it. This has shown me that it can be done.
 
 ## Walks, in beta
 
@@ -122,4 +146,8 @@ The repository has a written spec for each part of the app: what it does, how th
 
 *****
 
-If you walk in Epping Forest, [have a look](https://www.eppingforestfinds.uk/) and tell me what is wrong or missing. You can find me on [Bluesky](https://bsky.app/profile/simonmcmanus.com).
+Next time you walk in Epping Forest, take it with you.
+
+<p class="try-it"><a href="https://www.eppingforestfinds.uk/">Open Epping Forest Finds</a></p>
+
+Then tell me what is wrong or missing. You can find me on [Bluesky](https://bsky.app/profile/simonmcmanus.com).
