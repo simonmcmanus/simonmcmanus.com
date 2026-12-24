@@ -1,4 +1,5 @@
 const { allNotes, count, dayOf, events, noteById } = require('../../../lib/catalogue')
+const { cardFor } = require('../../../lib/cards')
 const { doodle, jsonLd, noteTile, wave } = require('./shared')
 
 const FAN = {
@@ -93,7 +94,16 @@ function noteHead({ note: current }) {
     return {
         title: `${current.title}${current.speaker ? `, ${current.speaker}` : ''}: sketch note`,
         description: first ? `${about} ${first}`.slice(0, 155).replace(/\s\S*$/, '…') : about,
-        image: current.share,
+        ...cardFor(current.url, {
+            theme: 'note',
+            heading: current.title,
+            // The name of an event stays on one line
+            above: [current.speaker, current.event && current.event.name.replace(/ /g, '\u00a0')].filter(Boolean).join(', ') || 'Sketch note',
+            below: 'Drawn by Simon McManus',
+            note: current.share,
+            pen: '#4a33d8',
+            alt: `${[current.title, current.by].filter(Boolean).join(', ')}. A sketch note by Simon McManus`,
+        }),
         ogType: 'article',
         structuredData: jsonLd({
             '@type': 'ImageObject',
