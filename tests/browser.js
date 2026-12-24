@@ -13,8 +13,11 @@ export const openTab = async (browser, site, options = {}) => {
     context.setDefaultTimeout(15000);
     const page = await context.newPage();
     const problems = [];
-    page.on('pageerror', (error) => problems.push(`${page.url()} ${error.message}`));
-    page.on('console', (message) => { if (message.type() === 'error') problems.push(`${page.url()} ${message.text()}`); });
+    // Safari says this about a file it was still fetching ahead (see fetchAhead in site.js) when the page was left. It can't be
+    // a real refusal, as every file here is from the same site. One that is missing is still caught by its response.
+    const report = (words) => { if (!words.endsWith('due to access control checks.')) problems.push(`${page.url()} ${words}`); };
+    page.on('pageerror', (error) => report(error.message));
+    page.on('console', (message) => { if (message.type() === 'error') report(message.text()); });
     page.on('response', (response) => { if (response.status() >= 400) problems.push(`${response.url()} returned ${response.status()}`); });
     return { page, problems, close: () => context.close() };
 };
