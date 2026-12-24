@@ -22,7 +22,7 @@ const sun = front.querySelector('.sun');
 const glow = front.querySelector('.sun-glow');
 const face = front.querySelector('.sun-face');
 const NIGHT = ['night', 'midnight', 'dusk', 'navy', 'indigo', 'orchid'];
-const isNight = (band) => NIGHT.some((theme) => band.classList.contains(`theme-${theme}`));
+const isNight = (band) => NIGHT.some((theme) => band?.classList.contains(`theme-${theme}`));
 
 let entries = [];
 let places = null; // where everything is, measured once and again when the page changes size
