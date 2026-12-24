@@ -95,11 +95,19 @@ function moveHills() {
 // The undersides hang a little below the header, in the colour of what is there, so nothing shows until they move.
 // Each comes with a curtain in its colour, from the same underside up to the top of the header, to hang behind the layer that
 // goes before it.
+// The underside of each line of hills, nearest first. Each stays hidden behind the next hill until the layers move, and swings
+// its own way, so that they hang like cloth and not like bars.
+const HEMS = [
+    'V284C1240 314 1000 304 760 278S560 262 440 262S140 298 0 286Z',
+    'V250C1300 250 1200 290 1040 288S760 250 620 252S380 254 250 250S70 276 0 274Z',
+    'V226C1370 226 1330 278 1180 276S960 214 800 214S520 254 400 252S130 226 0 232Z',
+    'V262C1330 262 1290 186 1130 188S860 262 700 260S430 184 270 188S80 250 0 256Z',
+];
 function makeRibbons() {
     const hills = [...hero.querySelectorAll(':scope > .hills svg')];
     return hills.flatMap((hill, i) => {
         const { left, top, width, height } = hill.getBoundingClientRect();
-        const hem = i === hills.length - 1 ? 'V284C1240 314 1000 304 760 278S560 262 440 262S140 298 0 286Z' : 'V246C1160 268 940 236 660 250S230 262 0 246Z';
+        const hem = HEMS[hills.length - 1 - i];
         const rise = (top - hero.getBoundingClientRect().top) * 260 / height; // from the top of the header to the hill, in the drawing's units
         const draw = (name, above, path) => {
             const ribbon = make(`<div class="ribbon" aria-hidden="true"><svg viewBox="0 ${-above} 1440 ${310 + above}" preserveAspectRatio="none"><path fill="${getComputedStyle(hill).fill}" d="${path}"/></svg></div>`);

@@ -356,6 +356,7 @@ $fold: cubic-bezier(.5, 0, .16, 1);
 $pace: .52s, .65s, .78s, .92s;
 // The layers lift like theatre curtains. Behind the sky hangs a curtain in the colour of each line of hills, the furthest in
 // front. Each goes up with its hills, a little after the one before, so there is never a gap: the last one shows the new page.
+// Gaps would also make the colours flicker past, which isn't safe for people with photosensitive epilepsy.
 ::view-transition-group(sky) { z-index: 6; }
 ::view-transition-image-pair(sky) { animation: fold .4s $fold $wait both; }
 @for $i from 1 through 4 {
