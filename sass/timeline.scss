@@ -160,6 +160,7 @@
 }
 // Off screen there is no animation at all: a paused one still costs Safari a layer, and so does everything drawn over it.
 .band:not(.is-on) :is(.band-art img, .scenery :is(i, u, b)) { animation-name: none !important; }
+.is-live .extracts.is-far { content-visibility: auto; contain-intrinsic-height: var(--tall); }
 @keyframes ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.6); } }
 @keyframes wave-hand { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: rotate(-6deg); } 82%, 94% { transform: rotate(5deg); } }
 @keyframes bob { 50% { transform: translateY(-7px) rotate(-1.5deg); } }

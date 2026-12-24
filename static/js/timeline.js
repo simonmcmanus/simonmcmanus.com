@@ -111,6 +111,14 @@ const seen = new IntersectionObserver((changes) => changes.forEach(({ target, is
 // A band's drawings only move while it is on screen, and start just before, so that nobody sees them jump into place.
 const awake = new IntersectionObserver((changes) => changes.forEach(({ target, isIntersecting }) => target.classList.toggle('is-on', isIntersecting)), { rootMargin: '10% 0px' });
 
+// Sketch notes more than a screen away are skipped until they come near, keeping their exact height. Safari goes over every
+// one of them on each step of a scroll otherwise, and Home has dozens.
+const extracts = all('.extracts');
+const far = new IntersectionObserver((changes) => changes.forEach(({ target, isIntersecting, boundingClientRect }) => {
+    if (!isIntersecting) target.style.setProperty('--tall', `${boundingClientRect.height}px`);
+    target.classList.toggle('is-far', !isIntersecting);
+}), { rootMargin: '100% 0px' });
+
 document.addEventListener('focusin', ({ target }) => {
     for (let node = target.closest('.entry, .band'); node; node = node.parentElement.closest('.entry, .band')) node.classList.add('is-seen');
 });
@@ -126,6 +134,8 @@ const nearby = new IntersectionObserver((changes) => changes.forEach(({ target, 
 
 // All the reading happens before any writing, so the browser only lays the page out once.
 function measure() {
+    far.disconnect();
+    extracts.forEach((group) => group.classList.remove('is-far'));
     entries = all('.entry').filter((entry) => entry.offsetHeight && !entry.closest('[inert]') && entry.querySelector('.entry-icon'));
     const top = timeline.getBoundingClientRect().top;
     const from = (node) => node.getBoundingClientRect().top - top;
@@ -176,6 +186,7 @@ function measure() {
     done.style.height = `${places.end - start}px`;
     if (colours) line.style.setProperty('--line-colours', colours);
     entries.forEach((entry) => seen.observe(entry));
+    extracts.forEach((group) => far.observe(group));
     visible.forEach((band) => { seen.observe(band); awake.observe(band); });
 }
 
