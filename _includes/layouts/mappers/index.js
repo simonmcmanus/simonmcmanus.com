@@ -6,4 +6,5 @@ module.exports = {
     ...require('./blog'),
     ...require('./links'),
     ...require('./about'),
+    ...require('./talks'),
 }

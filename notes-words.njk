@@ -1,0 +1,7 @@
+---json
+{
+  "permalink": "notes/words.json",
+  "eleventyExcludeFromCollections": true
+}
+---
+[{% for note in collections.notes %}{{ { url: note.url, title: note.title, by: note.by, cover: note.smallCover, words: note.words } | dump | safe }}{{ "," if not loop.last }}{% endfor %}]

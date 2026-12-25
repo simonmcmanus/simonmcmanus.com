@@ -1,7 +1,7 @@
 // Selectors for the pieces that more than one page uses.
 const { LEFT, RIGHT, WIDE_FRAMES, TALL_FRAMES } = require('./drawings')
 const videos = require('../../../_data/videos.json')
-const { hasPage, isMe, labelOf, byMonth } = require('../../../lib/catalogue')
+const { hasPage, isMe, labelOf, byMonth, relatedTo } = require('../../../lib/catalogue')
 
 const turn = (list, i) => list[i % list.length]
 const doodle = (name) => `/icons/doodles/${name}.webp`
@@ -54,7 +54,7 @@ const frameVideos = (html) => html.replace(new RegExp(EMBED, 'g'), (embed) => {
 })
 
 const TILE_TILT = [-1.1, 0.8, -0.5, 1.2, -0.7, 0.6]
-const PENS = ['#43307f', '#d81e58', '#3c7d3e', '#c9611c', '#4b4cc4', '#d63bb4']
+const PENS = ['#43307f', '#d81e58', '#3c7d3e', '#b95716', '#4b4cc4', '#c52fa4']
 
 const noteTile = (note, i) => ({
     style: `--i: ${i % 3}; --tilt: ${turn(TILE_TILT, i)}deg; --pen: ${turn(PENS, i)}`,
@@ -75,32 +75,67 @@ const tagLink = (tag, current) => ({
 })
 
 const MAX_TAGS = 3
+const MINE = {
+    note: ({ by }) => `A talk I drew${by ? `: ${by}` : ''}`,
+    post: () => 'A post I wrote',
+    talk: () => 'A talk I gave',
+}
 
 function savedCard(item, i, subject) {
-    const mine = item.type === 'post'
-    const tags = [subject, ...item.tags.filter((tag) => tag !== subject && !isMe(tag))].filter(Boolean).slice(0, MAX_TAGS)
+    const mine = item.type !== 'link'
+    const tags = [...new Set([subject, ...item.topics, ...item.tags])].filter((tag) => tag && !isMe(tag)).slice(0, MAX_TAGS)
     return {
         className: mine ? 'is-mine' : false,
         style: `--i: ${i}`,
         selectors: {
             '.site-icon': item.icon || mine
-                ? { selectors: { img: { src: mine ? doodle('post') : item.icon }, span: false } }
+                ? { selectors: { img: { src: mine ? doodle(item.type) : item.icon }, span: false } }
                 : { className: 'is-letter', selectors: { img: false, span: { innerText: (item.host[0] || '?').toUpperCase() } } },
-            '.saved-host': { innerText: mine ? 'A post I wrote' : item.host },
+            '.saved-host': { innerText: mine ? MINE[item.type](item) : item.host },
             '.saved-link': { href: item.url, innerText: item.title },
             '.saved-summary': item.summary ? { innerText: item.summary } : false,
+            '.saved-strip': item.strip ? { selectors: { img: { src: item.strip } } } : false,
             '.saved-tags': tags.length ? { selectors: { li: tags.map((tag) => ({ selectors: { a: tagLink(tag, subject) } })) } } : false,
         },
     }
 }
 
-const savedMonths = (items, subject) => byMonth(items).map((month) => ({
-    selectors: {
-        '.month': { innerText: month.label },
-        '.saved': month.items.map((item, i) => savedCard(item, i, subject)),
-    },
-}))
+const monthIcon = (items) => {
+    const kind = items.some((item) => item.type === 'link') ? 'link' : items[0].type
+    return { 'data-icon': kind, selectors: { img: { src: doodle(kind) } } }
+}
+
+// The notes of a month come first, in the same frames as on the Notes page.
+function savedMonths(items, subject) {
+    let shown = 0
+    return byMonth(items).map((month) => {
+        const notes = month.items.filter((item) => item.type === 'note')
+        const others = month.items.filter((item) => item.type !== 'note')
+        return {
+            selectors: {
+                '.entry-icon': monthIcon(month.items),
+                '.month': { innerText: month.label },
+                '.note-tiles': notes.length ? { selectors: { '.note-tile': notes.map((note) => noteTile({ ...note, speaker: note.by }, shown++)) } } : false,
+                '.saved-list': others.length ? { selectors: { '.saved': others.map((item, i) => savedCard(item, i, subject)) } } : false,
+            },
+        }
+    })
+}
+
+// "More on tech debt", at the end of a note or a post.
+const moreOn = (url) => {
+    const related = relatedTo(url)
+    return related ? {
+        selectors: {
+            h2: { innerText: `More on ${labelOf(related.tag)}` },
+            '.saved': related.items.map((item, i) => savedCard(item, i)),
+            '.more-on-links a': [related.tag, ...related.others].map((tag, i) => ({
+                href: `/tags/${tag}/`, className: i ? 'is-outline' : null, innerText: `${i ? 'More' : 'Everything'} on ${labelOf(tag)}`,
+            })),
+        },
+    } : false
+}
 
 const jsonLd = (data) => JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')
 
-module.exports = { doodle, extractCard, frameVideos, jsonLd, letters, noteTile, savedCard, savedMonths, tagLink, turn, videoCard, videoIn, wave }
+module.exports = { doodle, extractCard, frameVideos, jsonLd, letters, moreOn, noteTile, savedCard, savedMonths, tagLink, turn, videoCard, videoIn, wave }

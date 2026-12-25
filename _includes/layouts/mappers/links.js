@@ -1,4 +1,5 @@
-const { aboutOf, allLinks, byYear, count, labelOf, nameOf } = require('../../../lib/catalogue')
+const { aboutOf, allLinks, allTopics, byYear, count, labelOf, nameOf } = require('../../../lib/catalogue')
+const { cardFor } = require('../../../lib/cards')
 const { doodle, letters, savedMonths, wave } = require('./shared')
 
 const SHOWN = 4
@@ -11,10 +12,11 @@ const themeOf = (years, year) => {
     return style && Number(year) >= 2017 ? { ...style, art: style.linksArt || style.art } : { theme: 'night', art: 'phone', motion: 'wobble' }
 }
 
+const inWords = (list) => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0])
 const tally = (items) => {
-    const posts = items.filter((item) => item.type === 'post').length
-    const links = items.length - posts
-    return [posts && count(posts, 'post'), links && count(links, 'link')].filter(Boolean).join(' and ')
+    const parts = ['note', 'talk', 'post', 'link'].map((type) => [items.filter((item) => item.type === type).length, type])
+        .filter(([total]) => total).map(([total, type]) => count(total, type))
+    return inWords(parts)
 }
 
 const SCENERY = { 2027: 2027, 2026: 2026, 2019: 2019, 2018: 2016, 2017: 2007 }
@@ -70,7 +72,7 @@ function links(data) {
         '.hero-count': { innerText: `${count(allLinks.length, 'link')} since 2017, newest first.` },
         '.hero-back': false,
         '.bands .band': bandsFor(years, data, { after: 'pile', shown: SHOWN }),
-        '.near': false,
+        '.near': near('By topic', allTopics()),
         ...pile(years, data, true),
     }
 }
@@ -89,13 +91,29 @@ function linkYear(data) {
     }
 }
 
+const near = (title, list, name = nameOf) => (list.length ? {
+    selectors: {
+        h2: { innerText: title },
+        li: list.map(({ tag, total }) => ({ selectors: { a: { href: `/tags/${tag}/` }, '.near-name': { innerText: name(tag) }, '.near-total': String(total) } })),
+    },
+} : false)
+
+const linksHead = ({ page }) => cardFor(page.url, {
+    theme: 'links',
+    heading: 'Links worth keeping',
+    above: 'By year and subject',
+    below: 'Saved by Simon McManus',
+    icon: 'link',
+    alt: 'Links worth keeping, saved by Simon McManus, with a drawing of a chain',
+})
+
 const linkYearHead = ({ linkYear: { year, items } }) => ({
     title: `Links from ${year}`,
     description: `The ${count(items.length, 'link')} Simon McManus saved in ${year}, grouped by month, many with a short summary.`,
 })
 
 function subject(data) {
-    const { tag, items, near } = data.subject
+    const { tag, items, isTopic } = data.subject
     return {
         h1: { innerText: nameOf(tag) },
         ...openingColour(data, items[0].date.slice(0, 4)),
@@ -104,23 +122,36 @@ function subject(data) {
         '.hero-count': { innerText: `${tally(items)}.` },
         '.bands .band': bandsFor(byYear(items), data, { after: 'pile', subject: tag }),
         '.pile': false,
-        '.near': near.length ? {
-            selectors: {
-                li: near.map((other) => ({ selectors: { a: { href: `/tags/${other.tag}/` }, '.near-name': { innerText: labelOf(other.tag) }, '.near-total': String(other.total) } })),
-            },
-        } : false,
+        '.near': isTopic ? near('More topics', data.subject.near) : near('Often saved with it', data.subject.near, labelOf),
     }
 }
 
 const bySimon = (items) => {
     const kinds = new Set(items.map((item) => item.type))
-    return kinds.size > 1 ? 'written and saved by' : kinds.has('post') ? 'written by' : 'saved by'
+    const verbs = { note: 'drawn', talk: 'given', post: 'written', link: 'saved' }
+    return `${inWords(Object.keys(verbs).filter((type) => kinds.has(type)).map((type) => verbs[type]))} by`
 }
 
-const subjectHead = ({ subject: { tag, items, indexed } }) => ({
+// A topic shares with its newest notes in a fan. The other tags have no picture of their own.
+const topicCard = (tag, items) => {
+    const drawings = items.filter((item) => item.type === 'note').slice(0, 3)
+    return cardFor(`/tags/${tag}/`, {
+        theme: 'links',
+        heading: nameOf(tag),
+        above: tally(items),
+        below: 'Simon McManus',
+        ...(drawings.length ? { notes: drawings.map((note) => note.share), pen: '#7a2d45' } : { icon: 'link' }),
+        alt: `${nameOf(tag)}: ${tally(items)}, with a drawing of ${drawings.length ? 'notes from tech conferences' : 'a chain'}`,
+    })
+}
+
+const subjectHead = ({ subject: { tag, items, indexed, isTopic } }) => ({
+    ...(isTopic ? topicCard(tag, items) : {}),
     title: `${nameOf(tag)}: ${tally(items)}`,
     description: `${aboutOf(tag) ? `${aboutOf(tag)} ` : ''}${tally(items)} about ${labelOf(tag)}, ${bySimon(items)} Simon McManus${items.length > 1 ? ', newest first' : ''}.`,
     hidden: !indexed,
+    // The frames around notes tip towards the pointer.
+    scripts: items.some((item) => item.type === 'note') ? ['timeline', 'notes'] : ['timeline'],
 })
 
-module.exports = { links, linkYear, linkYearHead, subject, subjectHead }
+module.exports = { links, linksHead, linkYear, linkYearHead, subject, subjectHead }

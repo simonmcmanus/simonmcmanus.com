@@ -1,0 +1,9 @@
+{
+    "name": "site-tests",
+    "private": true,
+    "description": "The browser the tests use. Kept apart from the site's package.json so Netlify never installs it.",
+    "type": "module",
+    "dependencies": {
+        "playwright": "1.63.0"
+    }
+}

@@ -4,7 +4,8 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "test": "rm -Rf _site &&   eleventy --serve ",
+        "start": "rm -Rf _site &&   eleventy --serve ",
+        "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-reporter=spec tests/*.test.js",
         "eleventy": "npm run update:links && npm run update:notes && npm run update:picks && npm run sass && npm run html ",
         "html": "npx @11ty/eleventy",
         "sass": "npx sass --style=compressed --no-source-map sass:static/css",

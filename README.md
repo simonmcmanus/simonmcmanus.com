@@ -6,6 +6,15 @@ The code behind https://simonmcmanus.com, built with [Eleventy](https://www.11ty
 npm install
 npm run sass && npm run html   # builds to _site
 npm run eleventy               # the same, with the latest links and notes from the live site
+npm start                      # builds and serves the site while you work on it
+```
+
+The tests check the built site, so build it first. GitHub runs them on every pull request.
+
+```
+npm install --prefix tests --no-package-lock
+npx --prefix tests playwright install chromium webkit   # not needed in Claude's cloud sessions
+npm test
 ```
 
 | To change | Edit |

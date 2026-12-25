@@ -6,8 +6,9 @@ description: Sketch notes Simon McManus drew at FFConf, LDX3, TechLeadConf, Tech
 section: /notes/
 look: notes
 styles: [timeline, notes]
-scripts: [timeline, notes]
+scripts: [timeline, notes, note-search]
 mappers: [notes]
+head: notesHead
 ---
 <header class="hero">
     <div class="topbar wrap"></div>
@@ -28,8 +29,18 @@ mappers: [notes]
         <section class="opening theme-navy">
             <div class="band-top">
                 <div class="opening-inner">
-                    <h2>Every note</h2>
+                    <div class="opening-title">
+                        <h2>Every note</h2>
+                        <form class="note-search" id="note-search" role="search" action="/notes/" hidden>
+                            <input type="search" name="q" aria-label="Search the words, talks, speakers and events" placeholder="A word, talk or speaker" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                        </form>
+                        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="note-search" aria-label="Search the notes"><svg aria-hidden="true" viewBox="0 0 28 28"><path class="search-glass" d="M12 4C7 4 3.8 7.6 4 12.2C4.200 16.800 7.700 19.900 12.200 19.700C16.700 19.500 19.900 16.200 19.700 11.700C19.500 7.200 16.500 4 12 4ZM18 17.600L24.300 24.200"></path><path class="search-close" d="M6.500 6.200C11 11.500 16 16.500 21.800 21.600M21.400 6.500C16.300 11.300 11.200 16.400 6.300 21.900"></path></svg></button>
+                    </div>
                     <nav class="event-links" aria-label="Notes by event"><ul><li><a href=""></a></li></ul></nav>
+                    <p class="found-count" role="status"></p>
+                    <div class="found">
+                        <ul class="found-notes"></ul>
+                    </div>
                 </div>
             </div>
             {% include parts/wave.html %}

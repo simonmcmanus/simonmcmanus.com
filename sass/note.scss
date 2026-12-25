@@ -1,3 +1,6 @@
+@use 'note-cards';
+@use 'saved';
+
 .page-note {
     --hero: #4a33d8; --hero-ink: #fff; --hill-3: #3d29bd; --hill-2: #2c1d92; --hill-1: #17123d; --end: #17123d;
     .hero-inner { display: flex; flex-direction: column; gap: 14px; padding-top: clamp(22px, 2.6vw, 40px); padding-bottom: clamp(92px, 9.6vw, 138px); }
@@ -19,24 +22,22 @@
     p { color: #3d3769; }
 }
 .word-groups { display: flex; flex-direction: column; gap: 26px; section { display: flex; flex-direction: column; gap: 6px; } }
+// The part a search result points to.
+.word-groups section { scroll-margin-top: 90px; &:target { margin: -12px -16px; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: inset 4px 0 #4a33d8; } }
 .word-actions { --button: #17123d; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; .is-outline { color: #17123d; } }
 .more-notes {
-    position: relative; background: #17123d; color: #fff;
+    position: relative; background: #17123d; color: #fff; --muted: #cfc8f5;
     > svg { fill: #f1effb; height: clamp(44px, 7vw, 104px); }
     .wrap { position: relative; padding-top: clamp(92px, 12vw, 170px); padding-bottom: clamp(56px, 7vw, 96px); }
-    ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 44%), 1fr)); gap: 32px 24px; margin-top: 28px; }
-    a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
-    img { width: 100%; aspect-ratio: 5/6; object-fit: cover; object-position: top; background: #fff; border-radius: 12px; margin-bottom: 8px; transition: transform .35s var(--spring); }
-    a:hover img { transform: translateY(-6px) rotate(-1deg); }
-    strong { font-size: 19px; line-height: 1.34; font-weight: 600; }
-    a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-    span { font-size: 16px; color: #cfc8f5; }
+    ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 28px; }
 }
+@media (max-width: 900px) { .more-notes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
     .note-and-words { grid-template-columns: minmax(0, 1fr); }
     .words { padding-top: 12px; }
     .page-note .hero-doodle { top: auto; bottom: 64px; right: 8%; }
     .page-note .hero-inner p:last-child { padding-right: 96px; }
 }
+.page-note .more-on { --button: #17123d; }
 // Short word lists stay beside the drawing: once their last line is in view, they stop there.
 @media (min-width: 761px) { .words.is-short { position: sticky; top: min(24px, calc(100vh - 1120px)); } }

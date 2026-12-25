@@ -1,5 +1,6 @@
 const { allNotes, count, dayOf, events, noteById } = require('../../../lib/catalogue')
-const { doodle, jsonLd, noteTile, wave } = require('./shared')
+const { cardFor } = require('../../../lib/cards')
+const { doodle, jsonLd, moreOn, noteTile, wave } = require('./shared')
 
 const FAN = {
     1: [[33, 10, 0]],
@@ -59,7 +60,10 @@ const whenOf = (note) => (note.event ? note.event.full || note.event.when : note
 function note({ note: current }) {
     const at = allNotes.indexOf(current)
     const same = allNotes.filter((other) => other !== current && other.event === current.event)
-    const others = [...same, ...allNotes.slice(at + 1), ...allNotes].filter((other, i, list) => other !== current && list.indexOf(other) === i).slice(0, 4)
+    // Notes on the same topics come first, then the ones from the same event.
+    const shared = (other) => other.topics.filter((topic) => current.topics.includes(topic)).length
+    const others = [...same, ...allNotes.slice(at + 1), ...allNotes].filter((other, i, list) => other !== current && list.indexOf(other) === i)
+        .sort((a, b) => shared(b) - shared(a)).slice(0, 4)
     const typed = current.words.length > 0
     return {
         '.note-event': { innerText: [current.event && current.event.name, whenOf(current)].filter(Boolean).join(', ') || 'Sketch note' },
@@ -77,30 +81,34 @@ function note({ note: current }) {
                 },
             },
         },
-        '.words': { className: JSON.stringify(current.words).length < 900 ? 'is-short' : null },
+        '.words': { className: JSON.stringify(current.words.map(({ heading, lines }) => [heading, ...lines])).length < 900 ? 'is-short' : null },
         '.words h2': typed ? {} : false,
-        '.word-groups section': current.words.map(([heading, ...lines]) => ({
+        '.word-groups section': current.words.map(({ heading, lines, id }) => ({
+            id,
             selectors: { h3: heading ? { innerText: heading } : false, p: lines.length ? lines.map((line) => ({ innerText: line })) : false },
         })),
         '.open-original': { href: current.original },
-        '.more-notes li': others.map((other) => ({
-            selectors: {
-                a: { href: other.url },
-                img: { src: other.cover, srcset: `${other.smallCover} 210w, ${other.cover} 420w` },
-                strong: { innerText: other.title },
-                span: { innerText: other.by },
-            },
-        })),
+        '.more-on': moreOn(current.url),
+        '.more-notes li': others.map((other, i) => noteTile({ ...other, speaker: other.by }, i)),
     }
 }
 
 function noteHead({ note: current }) {
     const about = `${!current.speaker ? 'A talk' : /panel/i.test(current.speaker) ? 'A panel' : `${current.speaker}’s talk`}${current.event ? ` at ${current.event.name}, ${current.event.when}` : ''}, drawn by Simon McManus as it happened.`
-    const first = current.words.flatMap(([, ...lines]) => lines).join(' ')
+    const first = current.words.flatMap(({ lines }) => lines).join(' ')
     return {
         title: `${current.title}${current.speaker ? `, ${current.speaker}` : ''}: sketch note`,
         description: first ? `${about} ${first}`.slice(0, 155).replace(/\s\S*$/, '…') : about,
-        image: current.share,
+        ...cardFor(current.url, {
+            theme: 'note',
+            heading: current.title,
+            // The name of an event stays on one line
+            above: [current.speaker, current.event && current.event.name.replace(/ /g, '\u00a0')].filter(Boolean).join(', ') || 'Sketch note',
+            below: 'Drawn by Simon McManus',
+            note: current.share,
+            pen: '#4a33d8',
+            alt: `${[current.title, current.by].filter(Boolean).join(', ')}. A sketch note by Simon McManus`,
+        }),
         ogType: 'article',
         structuredData: jsonLd({
             '@type': 'ImageObject',
@@ -113,4 +121,14 @@ function noteHead({ note: current }) {
     }
 }
 
-module.exports = { notes, note, noteHead }
+const notesHead = ({ page, topNotes }) => cardFor(page.url, {
+    theme: 'note',
+    heading: 'Conference notes',
+    above: 'Sketch notes from tech talks',
+    below: 'Drawn by Simon McManus',
+    notes: topNotes.map((id) => noteById.get(id)).filter(Boolean).slice(0, 3).map((top) => top.share),
+    pen: '#4a33d8',
+    alt: 'Conference notes: sketch notes from tech talks, drawn by Simon McManus',
+})
+
+module.exports = { notes, notesHead, note, noteHead }
