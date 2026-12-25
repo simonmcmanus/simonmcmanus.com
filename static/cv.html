@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://simonmcmanus.com/cards/cv.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The CV of Simon McManus, in a cap and sunglasses" />
+    <meta property="og:image:alt" content="CV. Simon McManus in a cap and sunglasses" />
     <meta property="og:site_name" content="Simon McManus" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
@@ -67,6 +67,10 @@
             text-decoration: none;
         }
         
+        .column li {
+            padding-bottom: 0.4em;
+        }
+
         /* Among other words, colour alone doesn't show that something is a link. */
         h4 a {
             text-decoration: underline;
@@ -169,6 +173,7 @@
         }
         
         #contactDetails {
+            gap: 0.4em;
             font-size: 1em;
             margin: .5em 0 0;
             justify-content: space-evenly;
@@ -269,7 +274,6 @@
             #contactDetails {
                 width: auto;
                 top: 0;
-                gap: 0.4em;
             }
             #contactDetails > div {
                 margin-left: 0;
@@ -421,9 +425,7 @@ Proven track record of scaling teams and driving measurable business impact, inc
                             </ul>
                         </li>
                         <li class="experience vevent">
-                            <h3 class="summary">
-                                Earlier career
-                            </h3>
+                            <h4 class="summary">Earlier career</h4>
                             
 
                                 <p>Earlier career in senior and lead engineering roles across companies including NearForm, Domino’s, Sainsbury’s, Tesco, News UK, AKQA and BT.</p>

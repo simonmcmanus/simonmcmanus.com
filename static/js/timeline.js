@@ -309,7 +309,7 @@ function start() {
     measure();
     root.classList.add('is-live');
     // Whatever waits further down goes to its starting place at once, not with a move of its own.
-    document.getAnimations().forEach((animation) => { if (animation instanceof CSSTransition) animation.finish(); });
+    document.getAnimations?.().forEach((animation) => { if (window.CSSTransition && animation instanceof CSSTransition) animation.finish(); });
     kick();
 }
 
