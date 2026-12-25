@@ -1,0 +1,66 @@
+// Tall screens from an app, fanned out in a post like the notes at the top of the Notes page. Their feet stand behind a
+// hill. One pops out to its full height when it is pressed, and fan.js plays it. Without that, each is a link to its film.
+.screen-fan {
+    --card: 26%;
+    position: relative; height: clamp(300px, 62vw, 460px); clip-path: inset(-80px -48px 0); transition: height .45s cubic-bezier(.2, .9, .3, 1);
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { display: contents; }
+    li + li { margin: 0; }
+    .screen {
+        position: absolute; left: var(--left); top: var(--down); width: var(--card); aspect-ratio: 390/1400; overflow: hidden; display: block;
+        border-radius: 14px; background: #fff; border: 4px solid #fff; box-shadow: 0 18px 40px rgba(14, 42, 34, .34); text-decoration: none;
+        transform: rotate(var(--turn)); transform-origin: 50% 40%;
+        transition: translate .35s cubic-bezier(.2, .9, .3, 1.3), transform .45s cubic-bezier(.2, .9, .3, 1.1), left .45s cubic-bezier(.2, .9, .3, 1.1), top .45s, width .45s cubic-bezier(.2, .9, .3, 1.1);
+        :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top; border-radius: 10px; }
+        // The panel has its own title, so the name is only read out.
+        span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        &:is(:hover, :focus-visible) { translate: 0 -22px; z-index: 3; }
+    }
+    // The hill the screens stand behind.
+    &::after {
+        content: ''; position: absolute; z-index: 4; left: -4%; right: -4%; bottom: -2px; height: 74px; pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 74' preserveAspectRatio='none'%3E%3Cpath d='M0 40C70 8 150 14 220 34S380 66 450 38 560 6 600 22V74H0Z' fill='%2379a866'/%3E%3Cpath d='M0 62C90 34 190 62 300 54S500 30 600 52V74H0Z' fill='%234b7f4a'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+    }
+    &.has-one-out {
+        height: calc(var(--out) * 844 / 390 + 96px); clip-path: none;
+        &::after { opacity: 0; }
+        .screen:not(.is-out) { opacity: .35; }
+        .screen.is-out { left: calc(50% - var(--out) / 2); top: 0; width: var(--out); aspect-ratio: 390/844; transform: none; translate: none; z-index: 6; }
+    }
+}
+.screen-fan-close {
+    position: absolute; z-index: 7; left: 50%; bottom: 20px; translate: -50% 0; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #0e2a22; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+    &[hidden] { display: none; }
+}
+
+
+// On a phone they are two by two, so that each panel is big enough to read.
+@media (max-width: 640px) {
+    .screen-fan { --card: 48%; height: 640px; }
+    .screen-fan .screen { aspect-ratio: 390/760; }
+    .screen-fan li:nth-child(odd) .screen:not(.is-out) { left: 0; }
+    .screen-fan li:nth-child(even) .screen:not(.is-out) { left: 52%; }
+    .screen-fan li:nth-child(-n + 2) .screen:not(.is-out) { top: 16px; }
+    .screen-fan li:nth-child(n + 3) .screen:not(.is-out) { top: 318px; }
+    .screen-fan.has-one-out { height: calc(var(--out) * 844 / 390 + 96px); }
+}
+
+// A film of the app on a phone, in the same frame as any other video, but upright.
+.films { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+.page-post .films .video-card { flex: 1 1 220px; max-width: 300px; margin-top: 0; }
+.films .cover { aspect-ratio: 480/1040; }
+.films figcaption { font-size: 17px; line-height: 1.4; margin-top: 12px; }
+.films figure { flex: 1 1 220px; max-width: 300px; margin: 0; }
+.page-post .films figure .video-card { max-width: none; width: 100%; }
+
+// The button that sends a reader to the app.
+.page-post .try-it a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--gold); color: #2b0d1c; font-weight: 600; font-size: 19px; text-decoration: none; box-shadow: 0 8px 22px rgba(14, 42, 34, .22); &:hover { text-decoration: underline; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    .screen-fan .screen { animation: fan-deal .7s cubic-bezier(.2, .9, .3, 1.15) calc(var(--i) * 90ms) backwards; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .screen-fan .screen img { transition: object-position 1s; }
+    .screen-fan .screen:hover img { object-position: bottom; transition: object-position 9s linear .3s; }
+}
+@keyframes fan-deal { from { translate: -40px 200px; rotate: -20deg; opacity: 0; } }

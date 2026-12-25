@@ -138,14 +138,15 @@ function postHead(data) {
     const hasCode = /class="language-/.test(data.content)
     const date = data.page.date.toISOString()
     const hasVideo = data.content.includes('video-card')
+    const hasFan = data.content.includes('screen-fan')
     const article = data.content.slice(data.content.indexOf('<article'), data.content.indexOf('</article>'))
     const description = data.summary && data.summary.length <= 160 ? data.summary : opening(data.summary || article.replace(/<b>\d+<\/b>/g, ''))
     return {
         description,
         ...card,
         ogType: 'article',
-        styles: [...data.styles, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : [])],
-        scripts: [...data.scripts, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : [])],
+        styles: [...data.styles, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : []), ...(hasFan ? ['fan'] : [])],
+        scripts: [...data.scripts, ...(hasCode ? ['code'] : []), ...(hasVideo ? ['video'] : []), ...(hasFan ? ['fan'] : [])],
         structuredData: jsonLd({
             '@type': 'BlogPosting',
             headline: data.title,
