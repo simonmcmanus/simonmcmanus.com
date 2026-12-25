@@ -12,10 +12,10 @@ exports.handler = async(event) => {
 
         console.log(JSON.parse(event.body))
         const body = sizlate.render(markup, {
-            '.profile': summary || '',
-            '[data-strengths]': '<li></li>',
+            '.profile': summary || null,
+            '[data-strengths]': { innerHTML: '<li></li>' },
             '[data-strengths] li': strengths.split(',').map((a) => a.trim()) || [],
-            '[data-technology]': '<li></li>',
+            '[data-technology]': { innerHTML: '<li></li>' },
             '[data-technology] li': skills.split(',').map((a) => a.trim()) || [],
         })
         return { statusCode: 200, body }

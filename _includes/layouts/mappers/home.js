@@ -37,7 +37,7 @@ const entry = (item, picture) => ({
             className: item.extracts.some((extract) => extract.big) ? 'has-big' : [3, 5, 6].includes(item.extracts.length) ? 'in-threes' : false,
             selectors: { '.extract': item.extracts.map((extract, i) => extractCard(extract, noteById.get(extract.note), i)) },
         } : false,
-        '.entry-video': item.video ? videoCard(item.video) : false,
+        '.entry-video': item.video ? { innerHTML: videoCard(item.video) } : false,
         '.entry-picture': picture ? {} : false,
     },
 })
