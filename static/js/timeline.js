@@ -307,8 +307,9 @@ function start() {
     if (!front.isConnected) { line.append(done); line.after(front); }
     bands.filter((band) => band.dataset.scenery && !band.querySelector('.scenery')).forEach((band) => nearby.observe(band));
     measure();
-    root.classList.add('is-live', 'is-starting');
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-starting')));
+    root.classList.add('is-live');
+    // Whatever waits further down goes to its starting place at once, not with a move of its own.
+    document.getAnimations().forEach((animation) => { if (animation instanceof CSSTransition) animation.finish(); });
     kick();
 }
 

@@ -86,7 +86,8 @@ function savedCard(item, i, subject) {
     const tags = [...new Set([subject, ...item.topics, ...item.tags])].filter((tag) => tag && !isMe(tag)).slice(0, MAX_TAGS)
     return {
         className: mine ? 'is-mine' : false,
-        style: `--i: ${i}`,
+        // They arrive a few at a time, so that the end of a busy month isn't kept waiting.
+        style: `--i: ${i % 4}`,
         selectors: {
             '.site-icon': item.icon || mine
                 ? { selectors: { img: { src: mine ? doodle(item.type) : item.icon }, span: false } }

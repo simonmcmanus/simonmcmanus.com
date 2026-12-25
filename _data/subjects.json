@@ -1,21 +1,88 @@
 {
+    "animation": {
+        "also": [
+            "animations"
+        ]
+    },
     "api": {
-        "label": "API"
+        "label": "API",
+        "also": [
+            "apis"
+        ]
+    },
+    "apple": {
+        "label": "Apple"
     },
     "aws": {
         "label": "AWS"
     },
+    "azure": {
+        "label": "Azure"
+    },
+    "best-practice": {
+        "also": [
+            "best-practices"
+        ]
+    },
+    "browsers": {
+        "also": [
+            "browser"
+        ]
+    },
+    "bt": {
+        "label": "BT"
+    },
     "cctiddly": {
         "label": "ccTiddly"
     },
+    "check-list": {
+        "also": [
+            "checklist"
+        ],
+        "label": "checklist"
+    },
+    "conferences": {
+        "also": [
+            "conference"
+        ]
+    },
+    "covid": {
+        "also": [
+            "covid-19"
+        ],
+        "label": "Covid"
+    },
+    "cro": {
+        "label": "CRO"
+    },
     "css": {
         "label": "CSS"
+    },
+    "css-animation": {
+        "label": "CSS animation"
+    },
+    "design-systems": {
+        "also": [
+            "design-system"
+        ]
+    },
+    "devops": {
+        "also": [
+            "dev-ops"
+        ],
+        "label": "DevOps"
+    },
+    "docker": {
+        "label": "Docker"
     },
     "dora": {
         "label": "DORA"
     },
     "e2e": {
         "label": "E2E"
+    },
+    "eleventy": {
+        "label": "Eleventy"
     },
     "enhanceconf": {
         "name": "EnhanceConf",
@@ -27,11 +94,24 @@
     "facebook-application": {
         "label": "Facebook apps"
     },
+    "frameworks": {
+        "also": [
+            "framework"
+        ]
+    },
+    "games": {
+        "also": [
+            "game"
+        ]
+    },
     "gan": {
         "name": "Generative adversarial networks"
     },
     "garden": {
         "about": "Gardening links."
+    },
+    "github": {
+        "label": "GitHub"
     },
     "google": {
         "label": "Google"
@@ -39,26 +119,60 @@
     "html": {
         "label": "HTML"
     },
-    "javascript": {
-        "label": "JavaScript"
+    "html5": {
+        "label": "HTML5"
     },
-    "js": {
-        "label": "JS",
-        "name": "JavaScript",
-        "about": "Ideas, thoughts and links about JavaScript."
+    "images": {
+        "also": [
+            "image"
+        ]
+    },
+    "iot": {
+        "label": "IoT"
+    },
+    "javascript": {
+        "label": "JavaScript",
+        "about": "Ideas, thoughts and links about JavaScript.",
+        "also": [
+            "js"
+        ]
+    },
+    "jenkins": {
+        "label": "Jenkins"
+    },
+    "json": {
+        "label": "JSON"
     },
     "lnug": {
         "name": "London Node User Group",
         "about": "London Node User Group, a friendly monthly meetup for people using Node.js for fun or profit."
     },
+    "london": {
+        "label": "London"
+    },
     "loughton": {
-        "about": "I’m a Loughton local. Essex is where I call home."
+        "about": "I’m a Loughton local. Essex is where I call home.",
+        "label": "Loughton"
+    },
+    "maps": {
+        "also": [
+            "map"
+        ]
+    },
+    "microsoft": {
+        "label": "Microsoft"
     },
     "nct": {
         "label": "NCT"
     },
+    "netflix": {
+        "label": "Netflix"
+    },
     "netlify": {
         "label": "Netlify"
+    },
+    "newrelic": {
+        "label": "New Relic"
     },
     "node": {
         "label": "Node",
@@ -68,11 +182,32 @@
     "npm": {
         "label": "npm"
     },
+    "nuxt": {
+        "also": [
+            "nuxtjs"
+        ],
+        "label": "Nuxt"
+    },
+    "osmosoft": {
+        "also": [
+            "osmososft"
+        ],
+        "label": "Osmosoft"
+    },
+    "php": {
+        "label": "PHP"
+    },
     "pond": {
         "about": "My little pond, a work in progress."
     },
     "pwa": {
         "label": "PWA"
+    },
+    "react": {
+        "label": "React"
+    },
+    "react-native": {
+        "label": "React Native"
     },
     "sdk": {
         "label": "SDK"
@@ -92,6 +227,12 @@
     "tech-lead": {
         "about": "Tech leadership."
     },
+    "tensorflow": {
+        "also": [
+            "tensor-flow"
+        ],
+        "label": "TensorFlow"
+    },
     "tiddlywiki": {
         "label": "TiddlyWiki"
     },
@@ -104,6 +245,17 @@
     "ux": {
         "label": "UX"
     },
+    "videos": {
+        "also": [
+            "video"
+        ]
+    },
+    "vue": {
+        "also": [
+            "vuejs"
+        ],
+        "label": "Vue"
+    },
     "wcag": {
         "label": "WCAG"
     },
@@ -112,5 +264,11 @@
     },
     "web21c": {
         "label": "Web21C"
+    },
+    "xstate": {
+        "also": [
+            "x-state"
+        ],
+        "label": "XState"
     }
 }
