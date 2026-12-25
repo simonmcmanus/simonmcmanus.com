@@ -34,7 +34,7 @@ I asked the City of London for it, and once I had it I started putting this toge
 
 ## See it in action
 
-These are films of the real app, with a pretend location doing the walking.
+These are films of the real app, with a pretend location doing the walking. Hold your phone up and the map turns 3D, facing the way you are.
 
 <div class="films">
 <figure>
@@ -55,7 +55,7 @@ These are films of the real app, with a pretend location doing the walking.
 
 **The history is under your feet.** Blue plaques, folklore and the fight that saved the forest, placed on the map where it all happened, with sources.
 
-**It points the way.** Pick a tree, a pond, a café or a car park and a route appears, with the distance counting down as you walk.
+**It points the way.** Pick a tree, a pond, a café or a car park and a route appears, with the distance counting down as you walk. Lift your phone and you see it in 3D, the path running out ahead of you.
 
 **Every town has its own page.** The forest is long and thin, with towns all down both sides, so each one has its story and what you can find there.
 
