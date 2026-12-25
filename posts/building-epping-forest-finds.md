@@ -121,6 +121,20 @@ The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-fin
 
 The whole thing is set up to get something in front of me quickly. All the work happens in remote environments, so nothing waits on my laptop. As soon as there is something to try, it is deployed to a preview I can open on my phone, while the tests carry on running in CI. That way I can test and steer early, before a wrong idea has been built all the way out.
 
+## When CI became the problem
+
+Fast feedback only works if the tests keep up, and for a while they didn't. Every change ran a large browser test suite, and several agents were pushing changes at once. Between 9 and 22 December the project had 276 pull requests and more than 1,800 CI runs.
+
+- The browser tests grew from under 800 in early November to about 3,600 by 23 December, not counting the screenshot tests.
+- The machine time for one full run went from about 3 hours on 10 December to about 7 hours on 22 December.
+- GitHub's free plan runs [20 jobs at once](https://docs.github.com/en/actions/reference/limits). CI filled 18 or more of them for 16 hours on 20 December and 18 hours on 21 December.
+- The typical wait from a push to a finished result went from 34 minutes on 18 December to 7 hours on 20 December.
+- From 19 to 22 December, 56% of the CI time on pull requests was spent after they had already been merged or closed.
+
+The repository is public, so GitHub doesn't charge for those minutes. The cost was waiting, and changes being merged before the tests had reported, which broke things for everyone else's work.
+
+The fixes were not glamorous. Cancel the tests when a pull request is closed, split the suite into more parallel jobs, remove duplicate tests and combine changes into bigger batches. The first full run after the biggest of those changes took 19 minutes. Busy days still queue.
+
 ## The team
 
 I hand work to the coordinator. The coordinator hands each piece to a lead, and the lead has a team of implementers, with reviewers around them.
