@@ -9,6 +9,7 @@ document.querySelectorAll('.recording').forEach((link) => link.addEventListener(
         : make('<video controls autoplay playsinline></video>');
     player.title = link.dataset.title || link.querySelector('h2').textContent;
     if (!link.dataset.youtube) player.src = link.href;
+    if (link.dataset.captions) player.append(make(`<track kind="captions" srclang="en" label="English" src="${link.dataset.captions}">`));
     link.querySelector('.cover').replaceChildren(player);
     const holder = make(`<div class="${link.className} is-playing"></div>`);
     holder.style.cssText = link.style.cssText;

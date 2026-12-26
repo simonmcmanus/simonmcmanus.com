@@ -1,4 +1,5 @@
 // Selectors for the pieces that more than one page uses.
+const fs = require('fs')
 const { LEFT, RIGHT, WIDE_FRAMES, TALL_FRAMES } = require('./drawings')
 const videos = require('../../../_data/videos.json')
 const { hasPage, isMe, labelOf, byMonth, relatedTo } = require('../../../lib/catalogue')
@@ -45,12 +46,18 @@ const videoIn = (html) => {
     const key = youtube || file
     return videos[key] && { ...videos[key], youtube, file }
 }
-const videoCard = ({ youtube, file, title, cover, width, height, ink, tilt }) => `<a class="recording video-card" style="--pen: ${ink}; --tilt: ${tilt}deg" href="${youtube ? `https://www.youtube.com/watch?v=${youtube}` : file}"${youtube ? ` data-youtube="${youtube}"` : ''} data-title="${title}">`
+const videoCard = ({ youtube, file, captions, title, cover, width, height, ink, tilt }) => `<a class="recording video-card" style="--pen: ${ink}; --tilt: ${tilt}deg" href="${youtube ? `https://www.youtube.com/watch?v=${youtube}` : file}"${youtube ? ` data-youtube="${youtube}"` : ''}${captions ? ` data-captions="${captions}"` : ''} data-title="${title}">`
     + `<span class="cover"><img src="${cover}" alt="Play the video: ${title}" width="${width}" height="${height}" loading="lazy"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span>`
     + `<svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="${WIDE_FRAMES[0]}"></path><path class="pen-b" d="${WIDE_FRAMES[1]}"></path></svg></a>`
+// The words of a video, made from its captions so that there is one copy to correct.
+const transcript = (captions) => {
+    const paragraphs = fs.readFileSync(`./static${captions}`, 'utf8').split('\nNOTE paragraph\n').slice(1)
+        .map((part) => part.split('\n').filter((line) => !line.includes('-->')).join(' ').trim())
+    return `<details class="transcript"><summary>Read the transcript</summary>${paragraphs.map((words, i) => `<p${i ? '' : ' id="transcript"'}>${words}</p>`).join('')}</details>`
+}
 const frameVideos = (html) => html.replace(new RegExp(EMBED, 'g'), (embed) => {
     const video = videoIn(embed)
-    return video ? videoCard(video) : embed
+    return video ? videoCard(video) + (video.captions ? transcript(video.captions) : '') : embed
 })
 
 const TILE_TILT = [-1.1, 0.8, -0.5, 1.2, -0.7, 0.6]
