@@ -25,6 +25,10 @@
     .pen-b { animation: boil .42s steps(1) -.21s infinite; }
 }
 .page-post .video-card, .page-post .video-card + * { margin-top: 30px; }
+.transcript {
+    summary { width: fit-content; min-height: 44px; padding: 8px 20px; border: 1.5px solid var(--forest); border-radius: 999px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    p { margin-top: 18px; }
+}
 @media (prefers-reduced-motion: no-preference) {
     .recording:is(:hover, :focus-visible) .cover img { scale: 1.04; }
     .recording:hover .play { scale: 1.14; }

@@ -24,6 +24,7 @@ const TYPES = {
     '.woff': 'font/woff',
     '.woff2': 'font/woff2',
     '.mp4': 'video/mp4',
+    '.vtt': 'text/vtt; charset=utf-8',
 };
 const COMPRESS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.svg', '.ttf']);
 

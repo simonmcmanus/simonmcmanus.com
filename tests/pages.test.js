@@ -65,3 +65,23 @@ test('searching the notes finds one by the words in its drawing', async (t) => {
     await page.locator('.bands').waitFor();
     assert.deepEqual(problems, []);
 });
+
+test('the Keep it simple talk plays with captions, and its post has the words', async (t) => {
+    const { page, problems, close } = await openTab(browser, site);
+    t.after(close);
+    for (const path of ['/talks/', '/', '/posts/kiss-complexity-killed-the-cat/']) {
+        await page.goto(site.url + path);
+        await page.click('.recording[data-captions]');
+        const captions = await page.locator('.recording video').evaluate(async (video) => {
+            const { track } = video.querySelector('track');
+            const loaded = new Promise((resolve) => video.querySelector('track').addEventListener('load', resolve));
+            track.mode = 'showing';
+            await loaded;
+            return track.cues.length;
+        });
+        assert.ok(captions > 300, `${path} has ${captions} captions`);
+    }
+    await page.click('.transcript summary');
+    assert.match(await page.locator('.transcript p').first().innerText(), /^Lovely\. I'm Simon McManus/);
+    assert.deepEqual(problems, []);
+});

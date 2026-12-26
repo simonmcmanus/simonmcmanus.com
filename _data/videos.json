@@ -12,6 +12,7 @@
     "/talks/Simon%20Mcmanus%20-%20KISS%20Keep%20it%20simple.mp4": {
         "title": "Keep it simple Simon: complexity killed the cat, Simon McManus at Trainline Tech Summit 2024",
         "event": "Trainline Tech Summit, 2024",
+        "captions": "/talks/keep-it-simple.vtt",
         "speaker": { "left": 0.085, "width": 0.4 },
         "cover": "/pictures/talk-keep-it-simple-960.webp",
         "width": 960,
