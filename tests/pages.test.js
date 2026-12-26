@@ -1,5 +1,7 @@
 // Every page of the built site: it opens without errors, and nothing it points to on the site is missing.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { brokenLinks } from '../review/links.js';
 import { launch, openTab } from './browser.js';
@@ -17,6 +19,14 @@ after(async () => { await browser?.close(); site?.close(); });
 test('nothing is missing that a page links to or shows', async () => {
     const broken = await brokenLinks(built);
     assert.deepEqual(broken.filter(({ examples }) => !examples.every(isKnown)), []);
+});
+
+test('an old tag page leads to one that exists, and has no page of its own', async () => {
+    const rules = (await readFile(join(built, '_redirects'), 'utf8')).split('\n').filter((line) => line.startsWith('/')).map((line) => line.split(' '));
+    const pages = new Set(await everyPage());
+    assert.ok(rules.length);
+    // A page wins over a redirect on Netlify, so one that is still built would hide its redirect.
+    assert.deepEqual(rules.filter(([from, to]) => pages.has(from) || !pages.has(to)), []);
 });
 
 test('every page opens without errors', async () => {
