@@ -1,0 +1,1624 @@
+WEBVTT
+
+NOTE
+The words of the talk, which also make the transcript in the post.
+"NOTE paragraph" starts a new paragraph there, and any words under it only show there.
+
+NOTE paragraph
+
+00:00:00.300 --> 00:00:04.340
+Lovely. I'm Simon McManus, I'm an
+engineering manager in the web platform,
+
+00:00:04.340 --> 00:00:09.240
+and I'm here to talk to you about keep it
+simple Simon, complexity killed the cat.
+
+00:00:10.180 --> 00:00:14.180
+Just to start, no cats were harmed
+when preparing this presentation.
+
+00:00:14.440 --> 00:00:17.381
+I do have a cat called
+Dave. He is alive and well.
+
+00:00:17.860 --> 00:00:18.860
+Thank you.
+
+00:00:18.860 --> 00:00:20.340
+Albeit a little bit spicy,
+
+00:00:20.340 --> 00:00:24.800
+as was described at his last visit to the
+cattery. But you don't have to worry.
+
+00:00:24.800 --> 00:00:29.980
+There's no cat deaths to be discussed
+today. Oh, sorry. Bad animation.
+
+NOTE paragraph
+
+00:00:29.980 --> 00:00:32.392
+Let's start with a few basic definitions.
+
+00:00:32.700 --> 00:00:35.582
+When we say something is
+simple, what do we mean?
+
+00:00:36.020 --> 00:00:38.608
+It's easy to understand.
+It's not difficult.
+
+00:00:39.280 --> 00:00:43.319
+Sounds nice, doesn't it? If everything was
+simple, what a nice world that would be.
+
+00:00:43.319 --> 00:00:44.438
+But would we have jobs?
+
+00:00:44.438 --> 00:00:48.867
+Would we actually be able to add value
+in things if everything was that simple?
+
+NOTE paragraph
+
+00:00:51.320 --> 00:00:53.720
+Complex. What is it to be complex?
+
+00:00:54.460 --> 00:00:57.320
+A thing that's difficult to
+understand or find an answer
+
+00:00:57.320 --> 00:01:00.220
+to because of having many
+different moving parts.
+
+00:01:01.180 --> 00:01:03.750
+Not quite so easy, right?
+Starts to get more difficult.
+
+00:01:03.750 --> 00:01:07.731
+But maybe there's more opportunities to
+add value. This talk title, I mean...
+
+00:01:07.731 --> 00:01:08.300
+we'll wait.
+
+NOTE paragraph
+
+00:01:08.300 --> 00:01:24.000
+[Fire alarm]
+
+NOTE paragraph
+
+00:01:24.300 --> 00:01:25.900
+I can try.
+
+00:01:31.820 --> 00:01:33.400
+Is that better?
+
+00:01:34.300 --> 00:01:35.600
+Louder?
+
+00:01:35.840 --> 00:01:37.722
+That's at the top of the volume.
+
+NOTE paragraph
+
+00:01:38.000 --> 00:01:54.000
+[The sound is sorted out]
+
+NOTE paragraph
+
+00:01:55.320 --> 00:01:56.620
+All good?
+
+00:01:56.780 --> 00:01:58.500
+Is that any better in the back?
+
+00:01:58.500 --> 00:02:00.853
+I'll try and speak loudly if that helps.
+
+NOTE paragraph
+
+00:02:05.180 --> 00:02:08.780
+Okay, so this talk title, it
+could be argued this is a thing
+
+00:02:08.780 --> 00:02:12.446
+that is unnecessarily or overly
+complex. It's got multiple parts.
+
+00:02:12.446 --> 00:02:15.460
+It's not necessarily clear what
+my talk's going to be about.
+
+00:02:15.460 --> 00:02:19.380
+Is it about killing cats? Maybe you came
+here to hear about stories of cats dying.
+
+00:02:19.380 --> 00:02:22.665
+Maybe you just knew I'd put stupid
+pictures of cats on the screen.
+
+00:02:22.665 --> 00:02:24.008
+Maybe you know me too well.
+
+NOTE paragraph
+
+00:02:24.940 --> 00:02:26.640
+But it's an example of complexity,
+
+00:02:26.640 --> 00:02:29.840
+and it's an example of the kind
+of trade-offs we make every day.
+
+00:02:29.840 --> 00:02:32.300
+We have to decide, is
+this thing adding value?
+
+00:02:32.300 --> 00:02:36.360
+It adds complexity, it might be less easy
+to understand, but is there value in it?
+
+00:02:36.360 --> 00:02:38.580
+And these are the kind
+of constant trade-offs
+
+00:02:38.580 --> 00:02:40.507
+that we're making every day in what we do.
+
+00:02:40.507 --> 00:02:43.524
+Oh, it does mean there's lots
+of references to cats as well.
+
+NOTE paragraph
+
+00:02:43.524 --> 00:02:44.680
+We're not trading cats.
+
+00:02:45.200 --> 00:02:49.010
+We're trading complexity. And this is kind
+of what this talk's going to be about,
+
+00:02:49.010 --> 00:02:51.550
+the trade-offs we're making
+all the time, continuously
+
+00:02:51.550 --> 00:02:53.320
+and every day in everything we do.
+
+NOTE paragraph
+
+00:02:57.100 --> 00:02:59.537
+So we're going to talk about
+a few different theories,
+
+00:02:59.537 --> 00:03:02.200
+but complex systems theory is
+probably the one that relates
+
+00:03:02.200 --> 00:03:05.960
+closely to what we do every
+day. We build complex systems.
+
+00:03:07.040 --> 00:03:09.240
+So applying that definition
+of complexity onto systems,
+
+00:03:09.240 --> 00:03:11.852
+and you get something like this,
+which is a right mouthful,
+
+00:03:11.852 --> 00:03:13.180
+but I'm going to give it a go.
+
+00:03:13.180 --> 00:03:16.480
+Complex systems are systems whose
+behaviour is intrinsically difficult
+
+00:03:16.480 --> 00:03:19.275
+to model due to dependencies,
+competitions, relationships,
+
+00:03:19.275 --> 00:03:22.815
+or other types of interactions between
+their parts or between a given
+
+00:03:22.815 --> 00:03:24.200
+system and its environment.
+
+NOTE paragraph
+
+00:03:24.860 --> 00:03:26.463
+Sounds really difficult
+to work with, right?
+
+00:03:26.463 --> 00:03:27.884
+But this is what we're doing every day.
+
+00:03:27.884 --> 00:03:30.132
+We're dealing with these things
+that are really difficult
+
+00:03:30.132 --> 00:03:31.958
+to predict, model and understand.
+
+00:03:31.958 --> 00:03:33.507
+Dave's not too keen on them.
+
+NOTE paragraph
+
+00:03:34.100 --> 00:03:35.552
+So I'm going to give, I think,
+
+00:03:35.552 --> 00:03:38.213
+the next five or six slides
+all from the same document.
+
+00:03:38.213 --> 00:03:39.937
+It's sad that I have one of these,
+
+00:03:39.937 --> 00:03:42.980
+but this is from my favourite
+bits of writing on complexity.
+
+00:03:42.980 --> 00:03:47.040
+I'll give you the quote at the end, but
+yeah, this is talking about complex
+
+00:03:47.040 --> 00:03:49.402
+systems and some of the
+emergent behaviours
+
+00:03:49.402 --> 00:03:51.160
+that you see in complex systems.
+
+NOTE paragraph
+
+00:03:53.980 --> 00:03:56.740
+Complex systems run in degraded mode.
+
+00:03:57.720 --> 00:04:00.480
+The complexity of these
+systems makes it impossible
+
+00:04:00.480 --> 00:04:03.680
+for them to run without
+multiple flaws being present.
+
+00:04:04.280 --> 00:04:07.360
+Because these are individually
+insufficient to cause failure,
+
+00:04:07.360 --> 00:04:10.060
+they are regarded as minor
+factors during operation.
+
+00:04:10.580 --> 00:04:14.200
+Eradication of all latent failure is
+limited primarily by economic costs,
+
+00:04:14.200 --> 00:04:16.773
+but also because it's
+difficult before the fact
+
+00:04:16.773 --> 00:04:19.893
+to see how such failures might
+contribute to an accident.
+
+NOTE paragraph
+
+00:04:20.360 --> 00:04:23.987
+So you get this idea in complex systems
+where it's never working properly,
+
+00:04:23.987 --> 00:04:26.780
+it's always in this degraded
+mode, and it's actually okay
+
+00:04:26.780 --> 00:04:28.360
+because it continues to function,
+
+00:04:28.360 --> 00:04:31.029
+and you start to get this
+idea of tolerable performance
+
+00:04:31.029 --> 00:04:32.485
+that we'll talk about shortly.
+
+NOTE paragraph
+
+00:04:35.680 --> 00:04:37.080
+These are the original quotes.
+
+00:04:37.080 --> 00:04:40.580
+I might have changed the format ever
+so slightly to add the cat references.
+
+00:04:40.580 --> 00:04:44.632
+Catastrophe requires multiple failures.
+Single points of failure are not enough.
+
+00:04:44.632 --> 00:04:46.809
+Milena touched on this
+a little bit, right?
+
+00:04:47.500 --> 00:04:50.060
+We usually guard quite
+well against failures.
+
+00:04:50.060 --> 00:04:53.653
+We see unique failures and we defend
+against them when they've happened.
+
+00:04:53.653 --> 00:04:55.400
+And it's usually multiple failures,
+
+00:04:55.400 --> 00:04:58.460
+multiple unique failures
+happening together that actually
+
+00:04:58.460 --> 00:05:01.740
+produce catastrophic failures
+that will bring a system down.
+
+NOTE paragraph
+
+00:05:04.440 --> 00:05:07.940
+Complex systems are
+intrinsically hazardous systems.
+
+00:05:07.940 --> 00:05:12.040
+All of the interesting systems,
+transport, healthcare, power generation,
+
+00:05:12.040 --> 00:05:15.373
+are inherently and unavoidably
+hazardous by their own nature.
+
+00:05:15.373 --> 00:05:18.441
+The frequency of the hazard
+exposure can sometimes be changed,
+
+00:05:18.441 --> 00:05:20.621
+but the processes involved in the system
+
+00:05:20.621 --> 00:05:23.220
+are themselves intrinsically
+and irreducibly hazardous.
+
+00:05:23.220 --> 00:05:26.060
+It's the presence of these
+hazards that drive the creation
+
+00:05:26.060 --> 00:05:28.828
+of defences against hazards that
+characterise these systems.
+
+NOTE paragraph
+
+00:05:28.828 --> 00:05:32.380
+So we're constantly building defences.
+These defences add complexity as well.
+
+00:05:32.380 --> 00:05:34.400
+It compounds the complexity
+that we're building,
+
+00:05:34.400 --> 00:05:36.501
+but we have to, to try
+and get a stable system.
+
+00:05:36.501 --> 00:05:40.120
+You could often say it's a miracle
+these things work in the first place,
+
+00:05:40.120 --> 00:05:43.014
+but it's through this continuous
+improvement that we do.
+
+NOTE paragraph
+
+00:05:45.180 --> 00:05:48.664
+So the high consequence of failure
+over time leads to defences.
+
+00:05:48.664 --> 00:05:51.448
+So we put in place things like
+backup systems, training,
+
+00:05:51.448 --> 00:05:55.080
+knowledge bases, policies, procedures,
+certification, work rules,
+
+00:05:55.080 --> 00:05:58.040
+checklists, team training, all
+of these things to build up.
+
+00:05:58.040 --> 00:06:01.055
+As we learn about failures, we
+learn to defend against them,
+
+00:06:01.055 --> 00:06:03.014
+but it all adds more complexity on top.
+
+NOTE paragraph
+
+00:06:03.900 --> 00:06:06.841
+The end result of all this
+compounding complexity:
+
+00:06:07.760 --> 00:06:10.020
+all practitioner actions are gambles.
+
+00:06:10.640 --> 00:06:13.980
+That is, acts that take place in
+the face of uncertain outcomes.
+
+00:06:13.980 --> 00:06:17.278
+You don't know what the result of
+making a change is going to be,
+
+00:06:17.278 --> 00:06:18.800
+because it's a complex system.
+
+NOTE paragraph
+
+00:06:21.560 --> 00:06:24.341
+Result: catastrophe is always
+just around the corner.
+
+00:06:24.341 --> 00:06:26.219
+The potential for a catastrophic outcome
+
+00:06:26.219 --> 00:06:28.332
+is actually the hallmark
+of a complex system.
+
+00:06:28.332 --> 00:06:32.160
+The fact that it can go that wrong,
+and it's this compounded complexity.
+
+NOTE paragraph
+
+00:06:32.160 --> 00:06:36.040
+So, the next slide is the last
+quote from this document,
+
+00:06:36.360 --> 00:06:38.007
+but it's kind of a nice one.
+
+00:06:39.600 --> 00:06:42.448
+People continuously create
+safety in complex systems.
+
+00:06:42.448 --> 00:06:44.920
+You are the people that
+understand the system,
+
+00:06:44.920 --> 00:06:48.400
+can understand the gaps, see
+the flaws, and maintain.
+
+00:06:49.320 --> 00:06:52.220
+So, the quote here is, failure-free
+operations are the result
+
+00:06:52.220 --> 00:06:54.860
+of activities of people who
+work to keep the system
+
+00:06:54.860 --> 00:06:58.640
+within the boundaries of tolerable
+performance. It's constantly degraded.
+
+00:06:58.640 --> 00:07:00.640
+It's constantly not working right,
+
+00:07:00.640 --> 00:07:04.720
+but we keep it to a tolerable level
+because of you, you, the people.
+
+NOTE paragraph
+
+00:07:06.000 --> 00:07:10.529
+Does anyone know where these quotes came
+from? Has anyone heard these before?
+
+00:07:10.840 --> 00:07:12.140
+Okay.
+
+NOTE paragraph
+
+00:07:14.160 --> 00:07:18.100
+This is from a document, How Failure
+is Attributed to Proximate Cause
+
+00:07:18.100 --> 00:07:21.380
+and the Resulting New
+Understanding of Patient Safety.
+
+00:07:22.900 --> 00:07:25.860
+A catastrophe in this
+case is not a P1 outage.
+
+00:07:26.140 --> 00:07:29.200
+It's not a website going
+down. It's a person dying.
+
+00:07:30.460 --> 00:07:35.380
+Richard Cook, he was a medical
+practitioner, he did critical care,
+
+00:07:35.380 --> 00:07:38.700
+so he'd be in an operating
+theatre administering the drugs
+
+00:07:38.700 --> 00:07:40.260
+that decide if you live or die.
+
+00:07:40.260 --> 00:07:45.142
+If it goes wrong for him, he's got to tell
+your family that you're no longer alive.
+
+00:07:47.400 --> 00:07:50.620
+Worth just remembering this one
+when you're at the doctor's.
+
+00:07:50.620 --> 00:07:52.160
+It's essentially a gamble.
+
+NOTE paragraph
+
+00:07:54.020 --> 00:07:57.272
+So, this document is available
+at How Complex Systems Fail.
+
+00:07:57.272 --> 00:07:58.760
+It is about patient safety,
+
+00:07:58.760 --> 00:08:02.088
+but it applies to any field
+where there's complex systems.
+
+00:08:02.088 --> 00:08:04.180
+So, Richard Cook was a safety researcher.
+
+00:08:04.180 --> 00:08:07.140
+He looked at surgical operating
+theatres, emergency rooms,
+
+00:08:07.140 --> 00:08:10.608
+intensive care units, commercial
+airline cockpits, military cockpits,
+
+00:08:10.608 --> 00:08:12.920
+air traffic control
+systems, power generation,
+
+00:08:12.920 --> 00:08:16.861
+power distribution, all the places
+where this stuff really matters.
+
+00:08:17.280 --> 00:08:19.229
+And it's really interesting
+to see the behaviours
+
+00:08:19.229 --> 00:08:20.983
+that emerge from these complex systems.
+
+00:08:20.983 --> 00:08:23.923
+And they're fairly consistent
+regardless of where you look.
+
+NOTE paragraph
+
+00:08:23.923 --> 00:08:27.960
+So one great thing to take away from this
+talk is that you go away and read this.
+
+00:08:27.960 --> 00:08:30.832
+I think it gives 18 modes of
+failure in complex systems.
+
+00:08:30.832 --> 00:08:33.960
+Every single one of them is
+relevant to what we do every day.
+
+00:08:33.960 --> 00:08:37.183
+And you'll read it and you'll be
+sitting there nodding your head,
+
+00:08:37.183 --> 00:08:40.853
+and I find myself regularly going back
+to it. So it's well worth the read.
+
+NOTE paragraph
+
+00:08:43.000 --> 00:08:47.400
+So that's complex systems,
+but complexity is everywhere.
+
+00:08:47.400 --> 00:08:49.560
+They come from all sorts of places.
+
+00:08:50.720 --> 00:08:52.320
+I asked my friend, ChatGPT,
+
+00:08:52.320 --> 00:08:55.260
+for a few examples of where
+there are complexity theories.
+
+00:08:55.260 --> 00:08:56.940
+And it listed these as just a few.
+
+00:08:56.940 --> 00:08:59.800
+So in economics, politics,
+ecology, social, mathematics,
+
+00:08:59.800 --> 00:09:02.060
+environment, linguistics, organisations,
+
+00:09:02.060 --> 00:09:04.860
+each of these areas has
+sub-theories around complexity,
+
+00:09:04.860 --> 00:09:09.860
+providing different ways to model, manage,
+understand, interact with that complexity.
+
+NOTE paragraph
+
+00:09:10.900 --> 00:09:14.740
+Has anyone studied complexity in any
+of these fields at all in the room?
+
+00:09:14.740 --> 00:09:17.180
+Oh, what did you study?
+
+NOTE paragraph
+
+00:09:17.200 --> 00:09:19.300
+[Someone answers]
+
+NOTE paragraph
+
+00:09:20.620 --> 00:09:24.180
+I love it. Any questions?
+Talk to this man afterwards.
+
+NOTE paragraph
+
+00:09:25.480 --> 00:09:28.000
+So I haven't studied any
+of these, to be clear,
+
+00:09:28.000 --> 00:09:30.980
+but I did get some information
+around them from ChatGPT.
+
+00:09:30.980 --> 00:09:32.682
+But what I think is interesting,
+
+00:09:33.120 --> 00:09:36.120
+all of these things feed
+into what we do every day.
+
+00:09:36.720 --> 00:09:39.980
+Product engineering, the
+complexity from these
+
+00:09:39.980 --> 00:09:42.920
+areas feeds into everything
+that we do every day.
+
+NOTE paragraph
+[On screen: a diagram headed “Where does complexity come from?”. Three thin layers, Social, Organisation and Product, sit above a much bigger one, Technical. Social holds government, legal and trends. Organisation holds industry, OKRs, team taxonomy, architecture, procurement policy and politics.]
+
+00:09:44.240 --> 00:09:47.340
+This is a very simple diagram,
+and don't read too much into it,
+
+00:09:47.340 --> 00:09:51.566
+but I was just trying to get people to
+think about where complexity comes from.
+
+00:09:51.566 --> 00:09:53.920
+We normally talk about
+technical complexity,
+
+00:09:53.920 --> 00:09:56.860
+this bit at the bottom,
+and it's fairly big here.
+
+00:10:00.440 --> 00:10:03.420
+I think complexity rests in your code.
+
+00:10:03.420 --> 00:10:07.479
+It's where it ends up, but it's usually
+not the source of the complexity.
+
+00:10:07.479 --> 00:10:10.716
+And what I'm trying to show here is
+that it's the layers above, often.
+
+00:10:10.716 --> 00:10:13.306
+And if your product's full of
+just technical complexity,
+
+00:10:13.306 --> 00:10:15.540
+I suspect you might actually
+be doing something wrong.
+
+00:10:15.540 --> 00:10:17.472
+The technologies might
+be not the appropriate
+
+00:10:17.472 --> 00:10:19.275
+technologies for what you're trying to do.
+
+NOTE paragraph
+
+00:10:19.275 --> 00:10:22.940
+Probably where the complexity is going to
+come from is the product requirements.
+
+00:10:22.940 --> 00:10:26.680
+How you're trying to build it, does it
+align with the technical strategy as well?
+
+00:10:26.680 --> 00:10:29.800
+Organisationally, the industry that
+you're in will introduce complexity.
+
+00:10:29.800 --> 00:10:32.160
+How you choose to measure
+success, how you choose
+
+00:10:32.160 --> 00:10:35.080
+to distribute work amongst
+your team and different teams.
+
+00:10:35.080 --> 00:10:36.313
+So you've got Conway's Law.
+
+00:10:36.313 --> 00:10:38.460
+Organisations are constrained
+to design systems
+
+00:10:38.460 --> 00:10:40.809
+that reflect the internal
+communication structure.
+
+00:10:40.809 --> 00:10:43.438
+So the way we abstract our
+business into different parts
+
+00:10:43.438 --> 00:10:46.280
+of the organisation and the
+way we choose to measure
+
+00:10:46.280 --> 00:10:50.100
+that value will impact the complexity
+we introduce into our product.
+
+NOTE paragraph
+
+00:10:50.540 --> 00:10:54.549
+Architectural constraints that are
+put on by an organisation also apply,
+
+00:10:54.549 --> 00:10:56.203
+sometimes good, sometimes bad.
+
+00:10:56.203 --> 00:10:57.360
+Procurement policies.
+
+00:10:57.360 --> 00:11:00.895
+Do you buy it? Do you try and reuse
+the same thing over and over again?
+
+00:11:00.895 --> 00:11:03.640
+Do you use open source? Do you
+try and build things in-house?
+
+00:11:03.640 --> 00:11:05.888
+All of these things will have
+an impact on complexity.
+
+00:11:05.888 --> 00:11:08.480
+Even the internal politics, if
+everyone said we're not going to do it
+
+00:11:08.480 --> 00:11:11.531
+that way because we've got to talk to
+this team and it will slow us down.
+
+00:11:11.531 --> 00:11:12.200
+That's politics.
+
+00:11:12.200 --> 00:11:15.431
+That's politics that will impact
+technical complexity that you have.
+
+NOTE paragraph
+
+00:11:15.431 --> 00:11:18.875
+And even above that, socially, we
+have governments, legal things,
+
+00:11:18.875 --> 00:11:21.313
+things like cookie consent
+that come down from
+
+00:11:21.313 --> 00:11:23.527
+the government and end up in our code.
+
+00:11:23.527 --> 00:11:24.227
+Even trends.
+
+00:11:24.227 --> 00:11:27.160
+Things like COVID, they've
+affected the way people travel.
+
+00:11:27.160 --> 00:11:31.525
+They've affected the way we have to build
+our product and the way we do business.
+
+NOTE paragraph
+[On screen: the Trainline and Trainline Business logos, above columns of dozens of tiny company logos.]
+
+00:11:32.600 --> 00:11:35.884
+So you might be looking at this and
+thinking, oh, that's Trainline.
+
+00:11:35.884 --> 00:11:37.599
+That's what I'm trying to describe.
+
+00:11:38.080 --> 00:11:39.380
+I'm not sure it is.
+
+00:11:41.020 --> 00:11:44.700
+So, I think this diagram is
+each one of these little dots.
+
+00:11:44.700 --> 00:11:47.000
+Trainline's an aggregator.
+
+00:11:48.120 --> 00:11:50.528
+Essentially, we're aggregating
+the complexity from all
+
+00:11:50.528 --> 00:11:53.560
+of these different companies
+and trying to provide a single
+
+00:11:53.560 --> 00:11:57.220
+unified aggregated interface instead,
+be it for users or via an API.
+
+00:11:58.260 --> 00:12:03.025
+It's part of our product, is combining all
+of these different bits of complexity.
+
+NOTE paragraph
+
+00:12:03.700 --> 00:12:06.940
+So, what if complexity isn't the enemy?
+
+00:12:07.600 --> 00:12:10.835
+We often think from a technical
+perspective that it is.
+
+00:12:11.080 --> 00:12:13.609
+What if complexity is
+actually the product?
+
+00:12:14.600 --> 00:12:16.892
+Now, I think it's important in
+every slide deck to have a slide
+
+00:12:16.892 --> 00:12:19.481
+that's slightly controversial and
+could be taken out of context.
+
+00:12:19.481 --> 00:12:21.280
+And I think this is probably this slide.
+
+00:12:21.280 --> 00:12:24.841
+I'm not saying we take a simple thing
+and make it complicated or complex.
+
+00:12:24.841 --> 00:12:28.110
+Essentially, we're taking a complex
+thing and making it simplified,
+
+00:12:28.110 --> 00:12:31.260
+providing an aggregated unified
+interface onto that complexity.
+
+00:12:31.260 --> 00:12:34.260
+If you take away that complexity,
+there's less of a product.
+
+00:12:34.260 --> 00:12:38.025
+You don't have as much of an
+advantage against your competitors.
+
+NOTE paragraph
+
+00:12:39.340 --> 00:12:40.869
+And it comes back to this.
+
+00:12:41.600 --> 00:12:43.380
+We're trading complexity.
+
+00:12:43.720 --> 00:12:45.540
+We're saying our ability to manage
+
+00:12:45.540 --> 00:12:49.480
+that complexity costs less
+than our ability to sell it.
+
+00:12:49.800 --> 00:12:52.035
+That's essentially our business model.
+
+00:12:53.360 --> 00:12:54.660
+Give or take.
+
+NOTE paragraph
+[On screen: a pair of scales, with cat food on one side and a heart and a sleeping cat on the other.]
+
+00:12:55.820 --> 00:12:57.909
+I said this wasn't about killing cats.
+
+00:12:57.909 --> 00:13:02.032
+This is the slide that's going to come
+closest to being about killing cats.
+
+00:13:04.340 --> 00:13:08.760
+In having a cat, you are doing a kind
+of trade, right? You feed them food.
+
+00:13:09.080 --> 00:13:13.260
+In return, you get love and affection
+and occasionally a mouse on your pillow.
+
+00:13:13.260 --> 00:13:15.142
+And that's kind of how it works.
+
+00:13:15.960 --> 00:13:19.137
+But you can get that measure
+wrong. You can overfeed a cat.
+
+00:13:19.137 --> 00:13:21.560
+If you consistently
+overfeed a cat over time,
+
+00:13:21.560 --> 00:13:26.180
+it will eventually die of some
+oversized, overweight kind of illness.
+
+00:13:27.000 --> 00:13:30.059
+So it's about balance and
+getting the balance right.
+
+NOTE paragraph
+
+00:13:31.480 --> 00:13:33.230
+And this probably isn't
+about killing cats.
+
+00:13:33.230 --> 00:13:35.144
+This is actually about killing businesses.
+
+00:13:35.144 --> 00:13:38.060
+Because it's the same with that
+measure of complexity and value.
+
+00:13:38.060 --> 00:13:40.574
+If the complexity that you're
+introducing costs more
+
+00:13:40.574 --> 00:13:43.315
+to maintain than the value
+you can sell the service
+
+00:13:43.315 --> 00:13:46.216
+for at the end, you don't
+have a sustainable business.
+
+00:13:46.640 --> 00:13:51.060
+If the organisational overhead of that
+complexity means you can't move fast,
+
+00:13:51.060 --> 00:13:53.920
+you're going to be outdone by
+your competitor every turn,
+
+00:13:53.920 --> 00:13:56.744
+you're not going to have
+a sustainable business.
+
+NOTE paragraph
+
+00:13:59.180 --> 00:14:00.700
+Okay.
+
+00:14:01.800 --> 00:14:04.880
+Can anyone tell me the
+difference between something
+
+00:14:04.880 --> 00:14:08.220
+that's complicated and
+something that's complex?
+
+00:14:13.060 --> 00:14:14.580
+Anyone?
+
+00:14:15.200 --> 00:14:17.560
+Okay, good.
+
+00:14:18.920 --> 00:14:23.400
+I learnt a new word watching Richard
+Cook. So I'm going to use that word now.
+
+00:14:23.400 --> 00:14:25.047
+I hope I use this correctly.
+
+00:14:25.640 --> 00:14:28.340
+So, deterministic. I think
+most engineers are familiar
+
+00:14:28.340 --> 00:14:30.640
+with the idea of something
+that's deterministic.
+
+00:14:30.640 --> 00:14:33.740
+So given an input, it will return
+the same output consistently.
+
+00:14:33.740 --> 00:14:37.780
+Every time you call it, with that
+input, it will give the same output.
+
+NOTE paragraph
+
+00:14:37.780 --> 00:14:39.957
+So Richard Cook uses the word stochastic.
+
+00:14:39.957 --> 00:14:41.994
+And I think this is
+kind of a medical term.
+
+00:14:41.994 --> 00:14:44.897
+The actual definition is a
+pattern that may be analysed
+
+00:14:44.897 --> 00:14:47.482
+statistically but may not
+be predicted precisely.
+
+00:14:48.600 --> 00:14:52.241
+It's essentially predictability.
+There's an element of randomness in it.
+
+00:14:52.241 --> 00:14:55.268
+The definition to me almost implies
+that 99% you'll get one thing
+
+00:14:55.268 --> 00:14:57.782
+and the one other time you'll
+get something different,
+
+00:14:57.782 --> 00:15:00.507
+which is like the worst thing
+to be dealing with, right?
+
+00:15:00.507 --> 00:15:01.772
+Complete unpredictability.
+
+NOTE paragraph
+
+00:15:01.772 --> 00:15:04.266
+So the word I was looking
+for was predictable.
+
+00:15:04.600 --> 00:15:08.380
+Complicated things are difficult to
+understand, but they are predictable.
+
+00:15:08.380 --> 00:15:10.935
+Complex things are unpredictable
+because you've got
+
+00:15:10.935 --> 00:15:13.440
+this element of randomness
+that you can't predict.
+
+NOTE paragraph
+
+00:15:18.000 --> 00:15:20.435
+Does anyone want to have a guess at what
+
+00:15:20.435 --> 00:15:23.100
+the most unpredictable
+part of any system is?
+
+00:15:26.860 --> 00:15:27.920
+People.
+
+00:15:27.920 --> 00:15:32.567
+I gave it away slightly on the slide, but
+I'll assume you'd have got it anyway.
+
+00:15:33.340 --> 00:15:35.160
+People are unpredictable.
+
+00:15:35.680 --> 00:15:37.200
+You are unpredictable.
+
+00:15:37.840 --> 00:15:39.786
+So while it's good that
+you're the last line
+
+00:15:39.786 --> 00:15:43.052
+of defence against complexity, you
+are probably the biggest point
+
+00:15:43.052 --> 00:15:46.411
+of producing complexity in the whole
+system, right? So it goes both ways.
+
+00:15:46.411 --> 00:15:49.369
+You're solving the problem,
+you're preventing the problem,
+
+00:15:49.369 --> 00:15:51.068
+but you're also creating the problem.
+
+NOTE paragraph
+
+00:15:51.068 --> 00:15:52.858
+And remember that balancing act, right?
+
+00:15:52.858 --> 00:15:55.800
+If we have too much complexity, we
+don't have a sustainable business.
+
+00:15:55.800 --> 00:15:58.495
+So we need to be constantly
+fighting against that complexity,
+
+00:15:58.495 --> 00:16:00.395
+trying to minimise it,
+trying to reduce it,
+
+00:16:00.395 --> 00:16:02.824
+meaning that we can move
+as quickly as possible.
+
+NOTE paragraph
+
+00:16:03.800 --> 00:16:08.740
+So now I'm going to go through a
+few tips and things that hopefully
+
+00:16:08.740 --> 00:16:12.622
+might help you minimise complexity
+in the way that you're working.
+
+NOTE paragraph
+
+00:16:15.100 --> 00:16:16.400
+Know your problem.
+
+00:16:17.120 --> 00:16:18.840
+It's really important in
+everything that you do
+
+00:16:18.840 --> 00:16:21.400
+that you're clear on what the
+problem is and that you write down,
+
+00:16:21.400 --> 00:16:23.820
+this is the problem, and are
+explicit and have a shared
+
+00:16:23.820 --> 00:16:26.547
+understanding around the problem
+that you're trying to solve.
+
+00:16:26.547 --> 00:16:28.334
+I think this happens at multiple levels.
+
+00:16:28.334 --> 00:16:30.693
+You can have a very small
+problem that you're dealing
+
+00:16:30.693 --> 00:16:33.007
+with in isolation and you
+can have a bigger problem,
+
+00:16:33.007 --> 00:16:35.948
+and it's good to be clear at
+every level what the problem is.
+
+NOTE paragraph
+
+00:16:36.960 --> 00:16:40.700
+When I asked ChatGPT about those
+different theories around complexity
+
+00:16:40.700 --> 00:16:43.860
+and what the consistent
+lessons were, interestingly,
+
+00:16:46.080 --> 00:16:48.297
+there was kind of a
+consistency around two things,
+
+00:16:48.297 --> 00:16:51.475
+and they seem slightly contradictory,
+but I don't think they are.
+
+00:16:51.475 --> 00:16:55.700
+And it's about being able to isolate
+things and being able to integrate things.
+
+00:16:55.700 --> 00:16:58.000
+So be able to work with
+things in isolation
+
+00:16:58.000 --> 00:17:01.901
+so you can understand very clearly
+how that small part works.
+
+00:17:01.901 --> 00:17:03.225
+But you can't trust that.
+
+00:17:03.225 --> 00:17:06.720
+You need to do it in its environment
+as well to see how it behaves
+
+00:17:06.720 --> 00:17:10.464
+in the environment, because that's
+where these emergent behaviours,
+
+00:17:10.464 --> 00:17:12.420
+the unpredictability comes into it.
+
+00:17:13.820 --> 00:17:15.601
+Solving one thing at a time, again,
+
+00:17:15.601 --> 00:17:19.314
+and it's being clear about the problem,
+solving that one thing at a time.
+
+NOTE paragraph
+
+00:17:20.100 --> 00:17:24.980
+Five whys. This is something we often
+use in like post-incident analysis,
+
+00:17:25.640 --> 00:17:27.451
+but it's also a really
+good thing to make sure
+
+00:17:27.451 --> 00:17:29.569
+that you're really clear,
+even with the problem.
+
+00:17:29.569 --> 00:17:33.012
+Like, what's the problem we're solving?
+Why is that the problem we're solving?
+
+00:17:33.012 --> 00:17:34.000
+Why does that matter?
+
+00:17:34.420 --> 00:17:36.155
+What are all the different nested problems
+
+00:17:36.155 --> 00:17:38.179
+that we're solving, going
+all the way to the top?
+
+00:17:38.179 --> 00:17:41.400
+Like, what's our business mission as
+a company? Is the top level problem.
+
+00:17:41.400 --> 00:17:43.620
+But then there's lots of
+sub-problems to that.
+
+00:17:43.620 --> 00:17:47.240
+And keep asking why, make sure you
+understand the small thing you're trying
+
+00:17:47.240 --> 00:17:50.605
+to do, but you understand the
+bigger context and how it fits in.
+
+NOTE paragraph
+
+00:17:53.740 --> 00:17:56.120
+Addition is not the same as innovation.
+
+00:17:57.140 --> 00:18:00.669
+To make things better, we don't
+just have to add more stuff.
+
+00:18:00.840 --> 00:18:03.311
+Can actually make an experience far worse.
+
+00:18:03.460 --> 00:18:07.220
+So there's lots of other things we can
+do when trying to improve a product.
+
+00:18:07.220 --> 00:18:11.000
+Evolution can take the form of
+unification, separation, abstraction,
+
+00:18:11.000 --> 00:18:14.940
+simplification, consolidation, but
+best of all, we can remove stuff.
+
+00:18:14.940 --> 00:18:19.020
+You don't have to add more stuff. You can
+remove things that aren't adding value.
+
+00:18:19.020 --> 00:18:21.500
+We need to be always
+ensuring we're providing
+
+00:18:21.500 --> 00:18:24.840
+the maximum value for
+the minimum complexity.
+
+NOTE paragraph
+
+00:18:27.780 --> 00:18:30.840
+Boy scouting is a thing that we
+quite often talk about in coding.
+
+00:18:30.840 --> 00:18:33.720
+It's like where you leave it in a
+better place to how you found it.
+
+00:18:33.720 --> 00:18:37.252
+You might be here to do one thing, but you
+try and make a few improvements around it.
+
+00:18:37.252 --> 00:18:40.266
+And this is something we can all
+do. It's not a code specific thing.
+
+00:18:40.266 --> 00:18:41.425
+In product development,
+
+00:18:41.425 --> 00:18:44.700
+and company organisation work, you
+can do exactly the same thing.
+
+00:18:44.700 --> 00:18:47.340
+Just try and understand the
+problems that are there
+
+00:18:47.340 --> 00:18:49.693
+and leave it in a slightly better place.
+
+NOTE paragraph
+
+00:18:52.120 --> 00:18:56.240
+Validation is key. Getting early
+validation, again, it's being able
+
+00:18:56.240 --> 00:18:59.245
+to take the thing in
+isolation, validate it early.
+
+00:18:59.245 --> 00:19:03.500
+We do it in engineering perspective
+with unit tests and integration tests,
+
+00:19:03.500 --> 00:19:06.818
+and a product perspective in
+terms of user testing early on,
+
+00:19:06.818 --> 00:19:10.080
+A/B testing, and then observation
+in production at the end.
+
+00:19:10.080 --> 00:19:14.100
+And we have these stages of going
+through and getting validation.
+
+NOTE paragraph
+
+00:19:17.980 --> 00:19:19.280
+Abstract wisely.
+
+00:19:20.240 --> 00:19:22.172
+One of our best tools is abstraction.
+
+00:19:22.172 --> 00:19:25.740
+A good abstraction will save your business
+time and make you more efficient.
+
+00:19:25.740 --> 00:19:28.459
+You don't have to understand
+the underlying details.
+
+00:19:28.459 --> 00:19:31.335
+You can have a simple
+understanding of what's going on.
+
+00:19:31.580 --> 00:19:35.560
+But a bad abstraction will cost you more
+than the time that you'd ever make up for.
+
+00:19:35.560 --> 00:19:38.361
+You really need to take time
+to understand the problem
+
+00:19:38.361 --> 00:19:41.059
+that you're solving, what
+you're trying to abstract.
+
+NOTE paragraph
+
+00:19:41.840 --> 00:19:45.600
+And we often think about abstraction
+being a thing that we do in programming.
+
+00:19:45.600 --> 00:19:49.340
+But again, it happens at every level. At
+a business level, we're making teams,
+
+00:19:49.340 --> 00:19:52.760
+we're deciding how to abstract our
+company, the way we deliver value,
+
+00:19:52.760 --> 00:19:55.125
+the way we calculate how
+we deliver that value.
+
+00:19:55.540 --> 00:19:59.660
+So do abstract, but take
+the time, do it wisely,
+
+00:19:59.660 --> 00:20:02.248
+make sure you know what
+you're trying to do.
+
+NOTE paragraph
+
+00:20:04.480 --> 00:20:07.068
+So we're constantly
+making these trade-offs.
+
+00:20:08.420 --> 00:20:12.040
+What we want to make is so that people
+understand why we made those trade-offs.
+
+00:20:12.040 --> 00:20:14.063
+So we've become a little
+bit more predictable
+
+00:20:14.063 --> 00:20:16.760
+so people can understand why
+things were done a certain way.
+
+00:20:16.760 --> 00:20:19.500
+So it's really important to be
+explicit about those trade-offs.
+
+00:20:19.500 --> 00:20:22.599
+At the time when you're deciding where
+you're going to make the trade-offs,
+
+00:20:22.599 --> 00:20:25.160
+make sure everyone's clear on
+them, but equally document them,
+
+00:20:25.160 --> 00:20:28.587
+so the person that comes along in 10
+years' time and is trying to understand
+
+00:20:28.587 --> 00:20:30.932
+what the hell you were doing
+has got it written down
+
+00:20:30.932 --> 00:20:32.418
+and they can get that context.
+
+00:20:32.418 --> 00:20:36.160
+They can understand the environment
+in which you made that decision.
+
+NOTE paragraph
+
+00:20:38.160 --> 00:20:39.940
+Okay, so this is the last tip.
+
+00:20:40.360 --> 00:20:43.222
+Just because you can do something,
+it doesn't mean you should.
+
+00:20:43.222 --> 00:20:45.533
+It's the idea of you're
+not going to need it.
+
+00:20:45.533 --> 00:20:49.497
+Just do the smallest amount that you
+need to do that solves that problem.
+
+00:20:49.497 --> 00:20:50.312
+Get validation.
+
+00:20:50.312 --> 00:20:52.451
+Don't try and do loads more because that's
+
+00:20:52.451 --> 00:20:54.845
+where you can introduce
+unnecessary complexity.
+
+NOTE paragraph
+
+00:20:56.500 --> 00:20:59.120
+Okay, a little summary.
+
+00:20:59.840 --> 00:21:01.722
+Where does complexity come from?
+
+00:21:02.020 --> 00:21:03.491
+It's kind of complicated.
+
+00:21:04.560 --> 00:21:08.360
+Complexity is not the enemy, and
+it probably won't kill your cat.
+
+00:21:08.360 --> 00:21:11.400
+But it will ruin products,
+destroy Trustpilot ratings,
+
+00:21:11.400 --> 00:21:13.120
+burn out engineering teams,
+
+00:21:13.120 --> 00:21:17.020
+and ultimately create businesses that
+are unsustainable and uncompetitive.
+
+NOTE paragraph
+
+00:21:17.020 --> 00:21:20.460
+You are all the last line of defence
+against these emergent behaviours
+
+00:21:20.460 --> 00:21:24.420
+of complex systems, but the biggest
+part of your job is ensuring we don't
+
+00:21:24.420 --> 00:21:28.400
+introduce unnecessary complexity when
+we're building them in the first place.
+
+00:21:28.400 --> 00:21:30.341
+Please try to keep things simple.
+
+NOTE paragraph
+
+00:21:30.880 --> 00:21:32.654
+The last quote I want to leave you with:
+
+00:21:32.654 --> 00:21:36.380
+any intelligent fool can make things
+bigger, more complex and more violent.
+
+00:21:36.380 --> 00:21:40.753
+It takes a touch of genius and a lot of
+courage to move in the opposite direction.
+
+00:21:40.753 --> 00:21:41.820
+Thank you very much.

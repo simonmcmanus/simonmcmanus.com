@@ -72,8 +72,6 @@ main:focus { outline: none; }
 
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
 
-// Set by timeline.js while it puts things in their starting places, so that they jump there.
-.is-starting :is(*, ::before, ::after) { transition: none !important; }
 @media print { * { transition: none !important; } }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

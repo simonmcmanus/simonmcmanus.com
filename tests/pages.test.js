@@ -1,5 +1,7 @@
 // Every page of the built site: it opens without errors, and nothing it points to on the site is missing.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { brokenLinks } from '../review/links.js';
 import { launch, openTab } from './browser.js';
@@ -17,6 +19,14 @@ after(async () => { await browser?.close(); site?.close(); });
 test('nothing is missing that a page links to or shows', async () => {
     const broken = await brokenLinks(built);
     assert.deepEqual(broken.filter(({ examples }) => !examples.every(isKnown)), []);
+});
+
+test('an old tag page leads to one that exists, and has no page of its own', async () => {
+    const rules = (await readFile(join(built, '_redirects'), 'utf8')).split('\n').filter((line) => line.startsWith('/')).map((line) => line.split(' '));
+    const pages = new Set(await everyPage());
+    assert.ok(rules.length);
+    // A page wins over a redirect on Netlify, so one that is still built would hide its redirect.
+    assert.deepEqual(rules.filter(([from, to]) => pages.has(from) || !pages.has(to)), []);
 });
 
 test('every page opens without errors', async () => {
@@ -53,5 +63,25 @@ test('searching the notes finds one by the words in its drawing', async (t) => {
     assert.equal(await found.count(), 0);
     await page.getByRole('button', { name: 'Close the search' }).click();
     await page.locator('.bands').waitFor();
+    assert.deepEqual(problems, []);
+});
+
+test('the Keep it simple talk plays with captions, and its post has the words', async (t) => {
+    const { page, problems, close } = await openTab(browser, site);
+    t.after(close);
+    for (const path of ['/talks/', '/', '/posts/kiss-complexity-killed-the-cat/']) {
+        await page.goto(site.url + path);
+        await page.click('.recording[data-captions]');
+        const captions = await page.locator('.recording video').evaluate(async (video) => {
+            const { track } = video.querySelector('track');
+            const loaded = new Promise((resolve) => video.querySelector('track').addEventListener('load', resolve));
+            track.mode = 'showing';
+            await loaded;
+            return track.cues.length;
+        });
+        assert.ok(captions > 300, `${path} has ${captions} captions`);
+    }
+    await page.click('.transcript summary');
+    assert.match(await page.locator('.transcript p').first().innerText(), /^Lovely\. I'm Simon McManus/);
     assert.deepEqual(problems, []);
 });
