@@ -82,16 +82,35 @@ Part of the point of the coins and badges is to get children out, walking around
 
 ## Where the data comes from
 
-Almost everything on the map comes from data that other people have collected and published.
+Almost everything in the app comes from data that other people have collected and published. Each source is credited in the app.
+
+**Trees**
 
 * **Veteran trees:** the Epping Forest Veteran Tree Register, provided by the City of London when I asked for it. It holds 24,906 trees, with species, girth, form and tag number.
-* **Street, park and protected trees:** in Chingford, Woodford, Wanstead and Leytonstone, from the Greater London Authority's [public realm trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m) (with Greenspace Information for Greater London) and the London Borough of Waltham Forest's tree preservation orders from [Planning Data](https://www.planning.data.gov.uk/dataset/tree). Both are under the Open Government Licence.
-* **Paths, roads, water, pubs, car parks and transport:** [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the Open Database Licence.
-* **Forest boundary and buffer land:** the City of London's public mapping service.
-* **Town borders:** OpenStreetMap, and Office for National Statistics ward boundaries (Open Government Licence).
-* **Stories, folklore and plaques:** more than 150 entries, each linked to its sources, such as Loughton Town Council, Visit Epping Forest and the Epping Forest Heritage Trust.
-* **Cows:** the open data feed from [Nofence](https://www.nofence.no/), who make the collars.
-* **Departures:** Transport for London.
+* **Street and park trees:** in Chingford, Woodford, Wanstead, Leytonstone, Walthamstow and Leyton, from the Greater London Authority's [public realm trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m), collated by Greenspace Information for Greater London. Under the Open Government Licence.
+* **Protected trees:** tree preservation order records for Waltham Forest, from [Planning Data](https://www.planning.data.gov.uk/dataset/tree). Under the Open Government Licence.
+
+**Places, paths and boundaries**
+
+* **Forest and buffer land:** the City of London's public mapping service.
+* **Paths, roads, pubs, cafés, shops, gates, car parks and water:** [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the Open Database Licence.
+* **Town borders:** OpenStreetMap, and Office for National Statistics ward boundaries for some towns, under the Open Government Licence.
+* **Walk routes:** the City of London's trail layer, OpenStreetMap routes, and start points from Visit Epping Forest and other local publishers.
+
+**Stories, folklore and plaques**
+
+* **About 270 records:** folklore, blue plaques, film and television references, and notable people. Each one has a confidence level, and each links to its sources, such as council lists, Loughton Town Council, Epping Town Council, Visit Epping Forest and the Epping Forest Heritage Trust. Blue plaques are also checked against [OpenPlaques](https://openplaques.org/) and [Blue Plaques](https://www.blueplaques.net/).
+* **Events:** the forest events and walks are listed by hand, each with its source.
+
+**Live information**
+
+* **Cows:** the open data feed from [Nofence](https://www.nofence.no/), who make the collars. It refreshes every five minutes.
+* **Departures and stops:** [Transport for London](https://api.tfl.gov.uk/).
+
+**The 3D map**
+
+* **Buildings:** OpenStreetMap footprints, with hand-made models of the real buildings. The models are drawn from listing descriptions, council drawings and published photographs, used only as references.
+* **Nature areas:** Environment Agency data and the Forestry Commission's national trees outside woodland map, both under the Open Government Licence.
 
 Public data has mistakes in it. A tree has fallen, a café has closed, a gate has moved. There is a button in the app to report what is wrong, and corrections are recorded with their source so that the next data refresh does not undo them.
 
