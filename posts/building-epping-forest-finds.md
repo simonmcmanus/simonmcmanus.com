@@ -182,6 +182,14 @@ There is a [design system](https://www.eppingforestfinds.uk/design-system/) too.
 
 <img src="/pictures/epping-forest-finds/design-system.webp" alt="The design system page, showing the spacing scale and a list of shared components" width="1320" height="825">
 
+## Two AIs, handing work across
+
+The work isn't only done by Claude. ChatGPT and Claude often pick up different parts of the same job and pass it between them.
+
+For the 3D buildings on the map, ChatGPT researched each building, from its listing and published photographs and plans. It then generated the 3D models and pushed them to a branch. Claude picked the branch up and built them into the app. ChatGPT then checked that work, proposed how to make it better, and often applied the fixes itself.
+
+It works because each one checks the other's work. Neither is trusted to finish a job alone, and the branch is the handover point where both can see what was done.
+
 ## Specs stop it breaking
 
 My requirements keep changing. What stopped the app constantly breaking as they did was working from specs.
