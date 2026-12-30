@@ -132,6 +132,14 @@ The phone apps are made with [Capacitor](https://capacitorjs.com/), and are not 
 
 Alongside the map there is the [Epping Forest Ledger](https://www.eppingforestfinds.uk/reports/), a weekly round-up of what is happening around the forest, researched by Claude from public sources.
 
+## A basic version that always works
+
+The app is built with progressive enhancement at its core. The basic version comes first, and the richer version is added on top of it.
+
+The pages that describe the app, and the place and walk pages, are real HTML. All the words are there before any script runs, so they work on an old phone, on a slow connection, for someone who has turned JavaScript off, and for search engines. These pages are built ahead of time, and they use much of the same markup and styling as the live app, so nothing jumps when the app starts.
+
+The live app then adds the map and the extras. On a phone that can draw it, you get the 3D map, and everywhere else you get the flat map. Either way, the basic version is still there underneath.
+
 ## How I work with it
 
 The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). Lately I have been using its projects heavily. I talk to a coordinator, mostly by voice, explaining what I want and describing what I see. It passes the work on, and I mostly only look at my phone, to test. I have barely touched a laptop.
