@@ -138,7 +138,7 @@ The app is built with progressive enhancement at its core. The basic version com
 
 The pages that describe the app, and the place and walk pages, are real HTML. All the words are there before any script runs, so they work on an old phone, on a slow connection, for someone who has turned JavaScript off, and for search engines. These pages are built ahead of time, and they use much of the same markup and styling as the live app, so nothing jumps when the app starts.
 
-The live app then adds the map and the extras. On a phone that can draw it, you get the 3D map, and everywhere else you get the flat map. Either way, the basic version is still there underneath.
+The live app then adds the map and the extras. On a phone that can draw it, and that isn't set to save data, you get the 3D map. Everywhere else you get the flat map. Either way, the basic version is still there underneath.
 
 ## How I work with it
 
