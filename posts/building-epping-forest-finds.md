@@ -190,6 +190,12 @@ For the 3D buildings on the map, ChatGPT researched the buildings. It then gener
 
 It works because each one checks the other's work. Neither is trusted to finish a job alone, and the branch is the handover point where both can see what was done.
 
+## How trust grew
+
+At the start I checked everything myself. I looked at screenshots and tested each change by hand before I was willing to let it go.
+
+That changed over time. I would ask the coordinator to check that it had understood what I wanted, and then I let it get on with the work. Often it merged low-risk changes without me being involved at all. It even thought of new features and added them itself, with me only needing to look at the preview.
+
 ## Specs stop it breaking
 
 My requirements keep changing. What stopped the app constantly breaking as they did was working from specs.
