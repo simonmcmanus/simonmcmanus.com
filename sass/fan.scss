@@ -205,3 +205,41 @@
     from { stroke-dashoffset: 0; }
     to { stroke-dashoffset: -22; }
 }
+
+
+// Collectible coins in the Forest Finds article: one small pulse and a sweep of light.
+.community-showcase .rank-coin {
+    position: relative; display: block; isolation: isolate; border-radius: 50%;
+    &:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    &:active img { filter: brightness(1.08); }
+    &::after {
+        content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        clip-path: circle(46% at 50% 50%); mix-blend-mode: screen;
+        background: linear-gradient(115deg, transparent 38%, rgba(255,249,217,.12) 44%, rgba(255,255,237,.68) 50%, rgba(255,249,217,.12) 56%, transparent 62%) 100% 0 / 260% 100% no-repeat;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .community-showcase .rank-coin:is(:focus-visible, :active) {
+        animation: rank-coin-pulse .75s ease-in-out;
+        &::after { animation: rank-coin-glint .85s ease-in-out; }
+    }
+    @media (hover: hover) {
+        .community-showcase .rank-coin:hover {
+            animation: rank-coin-pulse .75s ease-in-out;
+            &::after { animation: rank-coin-glint .85s ease-in-out; }
+        }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .community-showcase .rank-coin:is(:focus-visible, :active) img { filter: brightness(1.08); }
+    @media (hover: hover) { .community-showcase .rank-coin:hover img { filter: brightness(1.08); } }
+}
+@keyframes rank-coin-pulse {
+    0%, 100% { transform: scale(1); }
+    48% { transform: scale(1.045); }
+}
+@keyframes rank-coin-glint {
+    0% { background-position: 100% 0; opacity: 0; }
+    12%, 80% { opacity: .85; }
+    100% { background-position: 0% 0; opacity: 0; }
+}
