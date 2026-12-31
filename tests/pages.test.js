@@ -74,7 +74,7 @@ test('the Forest Finds coins glint on interaction but respect reduced motion', a
         t.after(close);
         await page.goto(`${site.url}/posts/building-epping-forest-finds/`);
         const coins = page.locator('.community-showcase .rank-coin');
-        assert.equal(await coins.count(), 3);
+        assert.equal(await coins.count(), 7);
         const coin = coins.first();
         await coin.scrollIntoViewIfNeeded();
         await coin.hover();
