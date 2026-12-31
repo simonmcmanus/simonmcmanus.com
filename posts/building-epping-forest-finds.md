@@ -34,7 +34,7 @@ Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/places
 
 <a href="/pictures/epping-forest-finds/screens/tree.webp" style="display:block;width:min(100%,450px);margin-inline:auto"><img src="/pictures/epping-forest-finds/monarch-tree-panel.webp" alt="English oak tree detail: estimated age about 212 years, girth 5.29 metres. Probably took root in George III’s reign and was already growing when Queen Victoria came to the throne in 1837. A portrait of George III appears alongside the text." width="450" height="265"></a>
 
-Stand anywhere in Epping Forest and the app shows you what's nearby: veteran trees, blue plaques, pubs and, of course, the cows. It brings together tree data from the City of London Corporation and information from other sources. The map is free to explore without an account, even offline once the data has been downloaded. You can also [sign up for early access to the beta](https://www.eppingforestfinds.uk/#signup) to try walks, record your finds and earn coins.
+Stand anywhere in Epping Forest and the app shows you what's nearby: veteran trees, blue plaques, pubs and, of course, the cows. Pick a place that interests you and the app helps you navigate to it. It brings together tree data from the City of London Corporation and information from other sources. The map is free to explore without an account, even offline once the data has been downloaded.
 
 <p class="try-it"><a href="https://www.eppingforestfinds.uk/places/">Open Epping Forest Finds</a></p>
 
@@ -48,6 +48,10 @@ Stand anywhere in Epping Forest and the app shows you what's nearby: veteran tre
 </div>
 
 *Each one is a whole screen from the app. Tap one to see it move.*
+
+There's a community side to the app too. People who [sign up for early access to the beta](https://www.eppingforestfinds.uk/#signup) can follow walking routes and earn coins by verifying trees, adding new finds and helping correct the map. As they explore, they unlock badges and move through the ranks, from Seedling to Master of the Forest.
+
+<figure style="width:min(100%,350px);margin:24px auto"><a href="/pictures/epping-forest-finds/screens/community.webp"><img src="/pictures/epping-forest-finds/screens/community.webp" alt="The Community page with an example account showing 47 coins, Sapling rank, badges, progress and coins earned by verifying and adding trees." width="860" height="1864" loading="lazy"></a><figcaption style="font-size:16px;margin-top:6px">The Community page, showing coin balance, badges and finds (example account).</figcaption></figure>
 
 I started the project sceptical about whether AI could maintain a complex codebase as it grew. What surprised me was how much my own role changed. I spent less time thinking about how to write the code and more time thinking about how to give agents the context, constraints and feedback they needed to work reliably.
 
