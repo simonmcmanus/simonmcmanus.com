@@ -11,13 +11,32 @@ shots:
   - { src: /pictures/epping-forest-finds/screens/walk-film.webp, film: /pictures/epping-forest-finds/screens/walk.mp4, alt: "A walk in the app: five stops along a route on the map" }
   - { src: /pictures/epping-forest-finds/screens/plaque-film.webp, film: /pictures/epping-forest-finds/screens/plaque.mp4, alt: "A blue plaque in the app, with its story" }
   - { src: /pictures/epping-forest-finds/screens/town-film.webp, film: /pictures/epping-forest-finds/screens/town.mp4, alt: "The app’s page for Loughton" }
+scripts: [timeline, notes]
 ---
 
-I was going for a walk in Epping Forest, looking for the cows. We kept losing the signal, so we could not find them. Then we got talking about the numbered tags on the trees, what they meant, and whether I could get hold of the data.
 
-I asked the City of London for it, and once I had it I started putting this together: the cows and the trees on one map that still works deep in the forest. The result is [Epping Forest Finds](https://www.eppingforestfinds.uk/), a free map that shows what is around you: veteran trees, paths, pubs, cafés, plaques, stories and, when there is signal, the cows.
 
-**Stand anywhere in the forest and see what is around you.** A veteran oak a minute's walk away. The story behind a blue plaque. The nearest pub for afterwards. It is free, there is nothing to sign up for, and it keeps working when the signal goes.
+Back in March, we were walking in Epping Forest looking for the cows. We kept losing signal, and on the same walk we were wondering what all the numbered tags on the trees meant. I started wondering what an offline-first app for the forest might look like.
+
+Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/) is a fairly complex app with maps, walking routes, local history and native apps. I've made just one manual code change, to fix a CSS bug I was struggling to describe.
+
+I started the project sceptical about whether AI could maintain a complex codebase as it grew. What surprised me was how much my own role changed. I spent less time thinking about how to write the code and more time thinking about how to give agents the context, constraints and feedback they needed to work reliably.
+
+Here's what I learnt.
+
+<div class="post-photo-pair">
+<a class="note-card cow-photo-frame" href="/pictures/epping-forest-finds/epping-longhorns-960.webp" aria-label="Open the full-size photo of longhorn cattle in Epping Forest" style="--pen:var(--gold);max-width:330px;aspect-ratio:4/3;padding:0;background:transparent;margin-inline:auto">
+<img class="note-picture" src="/pictures/epping-forest-finds/epping-longhorns-960.webp" alt="Longhorn cattle in Epping Forest" width="960" height="720" loading="eager">
+<svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg>
+</a>
+<a class="note-card cow-photo-frame tree-tag-photo-frame" href="/pictures/epping-forest-finds/tree-tag-example.jpg" aria-label="Open the full-size photo of a numbered tree tag" style="--pen:var(--gold);aspect-ratio:1200/813;padding:0;background:transparent;margin-inline:auto">
+<img class="note-picture" src="/pictures/epping-forest-finds/tree-tag-example.jpg" alt="A numbered metal tree tag attached to the bark of an Epping Forest tree" width="1200" height="813" loading="eager">
+<svg class="pen" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg>
+</a>
+</div>
+
+
+I requested the tree data from the City of London and over the months added information from various other sources. The app is free, there's nothing to sign up for, and it keeps working when the signal goes. Stand anywhere in Epping Forest and you can see what is nearby: veteran trees, walking routes, blue plaques, pubs and, of course, the cows.
 
 <p class="try-it"><a href="https://www.eppingforestfinds.uk/">Open Epping Forest Finds</a></p>
 
@@ -32,187 +51,151 @@ I asked the City of London for it, and once I had it I started putting this toge
 
 *Each one is a whole screen from the app. Tap one to see it move.*
 
-## See it in action
 
-These are films of the real app, with a pretend location doing the walking. Hold your phone up and the map turns 3D, facing the way you are.
 
-<div class="films">
-<figure>
-<a class="recording video-card" style="--pen: #3c7d3e; --tilt: -0.6deg" href="/pictures/epping-forest-finds/films/oak.mp4" data-title="Finding a veteran oak by the number on its tag"><span class="cover"><img src="/pictures/epping-forest-finds/films/oak.webp" alt="Play the video: Finding a veteran oak by the number on its tag" width="480" height="1040"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span></a>
-<figcaption><strong>Find a tree.</strong> Type the number on its tag, follow the dotted line, and the app says you are there.</figcaption>
-</figure>
-<figure>
-<a class="recording video-card" style="--pen: #43307f; --tilt: 0.7deg" href="/pictures/epping-forest-finds/films/plaque.mp4" data-title="Walking to Thomas Willingale’s blue plaque"><span class="cover"><img src="/pictures/epping-forest-finds/films/plaque.webp" alt="Play the video: Walking to Thomas Willingale’s blue plaque" width="480" height="1040"><svg class="play" aria-hidden="true" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z"></path></svg></span></a>
-<figcaption><strong>Find a story.</strong> Walk up to the plaque for the man who fought to keep the forest open, and it remembers you came.</figcaption>
-</figure>
-</div>
+## <img class="post-title-doodle" src="/icons/doodles/post-complexity.svg" alt="" width="52" height="52"> Complexity 
 
-## Why you will want it in your pocket
 
-**It works when your phone does not.** The map is saved on your phone after your first visit, so deep among the trees you still have your paths, your trees and your way back.
+Early in the project, adding one feature often broke another. Tests helped, but what made the biggest difference was spec-driven development.
 
-**That little number on the trunk means something.** Look up any of 24,906 veteran trees from the City of London's register, many of them by the tag you can see on it. Some are hundreds of years old. Tap one for its species, its girth and, for the famous ones, the stories.
+I didn't write the specs myself. I asked the agents to maintain a written spec for each part of the app, tell me when they were changing it, and make sure the implementation matched the spec. Reviewers check changes against it, and tests check what a person would see, including screenshots on mobile and desktop.
 
-**The history is under your feet.** Blue plaques, folklore and the fight that saved the forest, placed on the map where it all happened, with sources.
+Keeping the intent and the reasoning close to the code also makes it much easier to switch between Claude and ChatGPT. The context belongs to the project, not the chat.
 
-**It points the way.** Pick a tree, a pond, a café or a car park and a route appears, with the distance counting down as you walk. Lift your phone and you see it in 3D, the path running out ahead of you.
 
-**Every town has its own page.** The forest is long and thin, with towns all down both sides, so each one has its story and what you can find there.
+## <img class="post-title-doodle" src="/icons/doodles/post-constraints.svg" alt="" width="52" height="52"> Constraints 
 
-<img src="/pictures/epping-forest-finds/desktop-places.webp" alt="A map of the towns around Epping Forest, from Epping in the north to Leytonstone in the south" width="1320" height="825">
 
-**And the cows.** Some of the longhorn cattle grazing the forest wear GPS collars, so when you have signal you can see where they are. Bus and train departures show at stops too.
+Generally I wanted to let the agents make the technical decisions, I only wanted to be involved in user facing questions. 
 
-**Nothing to install.** It opens in your browser. Add it to your home screen and it behaves like an app.
+That said, I found it necessary to put four architectural constraints in place throughout the project: 
 
-This project has also been about me learning how to build software with AI. At the start I was not sure AI could handle a complex application, or how well it would manage it. This has shown me that it can be done.
+###  No frameworks, no bundler<img class="post-subtitle-doodle" src="/icons/doodles/post-sub-plain-code.svg" alt="" width="40" height="40">
 
-## Walks, in beta
+The app is plain HTML, CSS and JavaScript.
 
-I am trying out walks with a small group. Each one has a route and a handful of stops, and tells you something at each. Some have coins to collect along the way.
 
-Part of the point of the coins and badges is to get children out, walking around the forest and playing. Yes, they are using a phone, but they are outside and looking around to see what is in nature, even if they glance down at a screen now and then.
+**One codebase runs it all.** The web app, the pages search engines read and the iPhone and Android apps use the same HTML, CSS and JavaScript. The search pages are built from the app's own page, so what you find on Google looks and works like the app. Only what a web page cannot do on a phone, such as the home screen widget, the lock screen card and the Apple Watch app, is written separately in Swift. The phone apps are made with [Capacitor](https://capacitorjs.com/), and are not in the stores yet.
 
-<div style="display:flex;gap:12px;align-items:flex-start">
-<img src="/pictures/epping-forest-finds/walks.webp" alt="The walks list, with every route drawn on a map of the forest" width="600" height="1299" style="flex:1;min-width:0;height:auto">
-<img src="/pictures/epping-forest-finds/walk.webp" alt="A walk called A royal hunting forest: five numbered stops, 2.4 kilometres, about 28 minutes" width="600" height="1299" style="flex:1;min-width:0;height:auto">
-</div>
 
-> **Draft note for Simon:** your favourite walk or tree goes well here.
 
-## Where the data comes from
-
-Almost everything in the app comes from data that other people have collected and published. Each source is credited in the app.
-
-**Trees**
-
-* **Veteran trees:** the Epping Forest Veteran Tree Register, provided by the City of London when I asked for it. It holds 24,906 trees, with species, girth, form and tag number.
-* **Street and park trees:** in Chingford, Woodford, Wanstead, Leytonstone, Walthamstow and Leyton, from the Greater London Authority's [public realm trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m), collated by Greenspace Information for Greater London. Under the Open Government Licence.
-* **Protected trees:** tree preservation order records for Waltham Forest, from [Planning Data](https://www.planning.data.gov.uk/dataset/tree). Under the Open Government Licence.
-
-**Places, paths and boundaries**
-
-* **Forest and buffer land:** the City of London's public mapping service.
-* **Paths, roads, pubs, cafés, shops, gates, car parks and water:** [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the Open Database Licence.
-* **Town borders:** OpenStreetMap, and Office for National Statistics ward boundaries for some towns, under the Open Government Licence.
-* **Walk routes:** the City of London's trail layer, OpenStreetMap routes, and start points from Visit Epping Forest and other local publishers.
-
-**Stories, folklore and plaques**
-
-* **About 270 records:** folklore, blue plaques, film and television references, and notable people. Each one has a confidence level, and each links to its sources, such as council lists, Loughton Town Council, Epping Town Council, Visit Epping Forest and the Epping Forest Heritage Trust. Blue plaques are also checked against [OpenPlaques](https://openplaques.org/) and [Blue Plaques](https://www.blueplaques.net/).
-* **Events:** the forest events and walks are listed by hand, each with its source.
-
-**Live information**
-
-* **Cows:** the open data feed from [Nofence](https://www.nofence.no/), who make the collars. It refreshes every five minutes.
-* **Departures and stops:** [Transport for London](https://api.tfl.gov.uk/).
-
-**The 3D map**
-
-* **Buildings:** OpenStreetMap footprints, with hand-made models of the real buildings. The models are drawn from listing descriptions, council drawings and published photographs, used only as references.
-* **Nature areas:** Environment Agency data and the Forestry Commission's national trees outside woodland map, both under the Open Government Licence.
-
-Public data has mistakes in it. A tree has fallen, a café has closed, a gate has moved. There is a button in the app to report what is wrong, and corrections are recorded with their source so that the next data refresh does not undo them.
-
-Epping Forest Finds is not associated with the City of London.
-
-## How it is set up
-
-The app is plain HTML, CSS and JavaScript. No framework and no bundler.
-
-**One codebase runs it all.** The web app, the pages search engines read and the iPhone and Android apps use the same HTML, CSS and JavaScript. The search pages are built from the app's own page, so what you find on Google looks and works like the app. Only what a web page cannot do on a phone, such as the home screen widget, the lock screen card and the Apple Watch app, is written separately in Swift.
+### Offline First <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-offline.svg" alt="" width="40" height="40">
 
 There are no map tiles. The map is drawn on a canvas, in the browser, from data files of paths, roads, water, buildings and boundaries. A service worker saves the app and its data to your phone, so after the first visit the map works with no signal at all, which is useful in a forest.
 
-It is hosted on [Netlify](https://www.netlify.com/). A few small functions fetch the cows and the departures, and take reports. Their answers are cached for a short while, so Nofence sees about one request a minute however many people are looking at the cows.
+### Use Progressive Enhancement <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-enhancement.svg" alt="" width="40" height="40">
 
-The pages for places, towns and categories are generated when the site is built, so they can be read without JavaScript.
 
-The phone apps are made with [Capacitor](https://capacitorjs.com/), and are not in the stores yet.
+I haven't achieved progressive enhancement everywhere, but the place, town and category pages contain useful HTML before JavaScript runs. Some components, including town panels and nearby-place tiles, use the same render functions at build time and in the browser.
 
-Alongside the map there is the [Epping Forest Ledger](https://www.eppingforestfinds.uk/reports/), a weekly round-up of what is happening around the forest, researched by Claude from public sources.
+The new 3D places map is another example. It defaults to the flat map on slower connections, in data-saving mode or on less capable devices. On suitable phones it can show 3D, which also works offline once it's saved.
 
-## A basic version that always works
 
-The app is built with progressive enhancement at its core. The basic version comes first, and the richer version is added on top of it.
+### Design system <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-design-system.svg" alt="" width="40" height="40">
+Agents often found it quicker to create a new component than reuse an existing one. As the app grew, that led to inconsistent screens. I introduced a [design system](https://www.eppingforestfinds.uk/design-system/) that renders the real components in their different states and made reusing or extending them a constraint. Tests stop new one-off colours and spacing values creeping in.
 
-The pages that describe the app, and the place and walk pages, are real HTML. All the words are there before any script runs, so they work on an old phone, on a slow connection, for someone who has turned JavaScript off, and for search engines. These pages are built ahead of time, and they use much of the same markup and styling as the live app, so nothing jumps when the app starts.
+<a href="/pictures/epping-forest-finds/design-system-nearby-states.webp"><img src="/pictures/epping-forest-finds/design-system-nearby-states.webp" alt="The same Nearby list item in six states: default, verified, reported, out of radius, no distance, and a tree with its tag, with source and CSS references" width="1320" height="1072" loading="lazy"></a>
 
-The live app then adds the map and the extras. On a phone that can draw it, and that isn't set to save data, you get the 3D map. Everywhere else you get the flat map. Either way, the basic version is still there underneath.
 
-## How I work with it
+## <img class="post-title-doodle" src="/icons/doodles/post-workflow.svg" alt="" width="52" height="52"> AI Workflow
 
-The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). Lately I have been using its projects heavily. I talk to a coordinator, mostly by voice, explaining what I want and describing what I see. It passes the work on, and I mostly only look at my phone, to test. I have barely touched a laptop.
 
-## Fast feedback
 
-The whole thing is set up to get something in front of me quickly. All the work happens in remote environments, so nothing waits on my laptop. As soon as there is something to try, it is deployed to a preview I can open on my phone, while the tests carry on running in CI. That way I can test and steer early, before a wrong idea has been built all the way out.
 
-## When CI became the problem
 
-Fast feedback only works if the tests keep up, and for a while they didn't. Every change ran a large browser test suite, and several agents were pushing changes at once. Between 9 and 22 December the project had 276 pull requests and more than 1,800 CI runs.
+### How I work with it <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-voice-work.svg" alt="" width="40" height="40">
 
-- The browser tests grew from under 800 in early November to about 3,600 by 23 December, not counting the screenshot tests.
-- The machine time for one full run went from about 3 hours on 10 December to about 7 hours on 22 December.
-- GitHub's free plan runs [20 jobs at once](https://docs.github.com/en/actions/reference/limits). CI filled 18 or more of them for 16 hours on 20 December and 18 hours on 21 December.
-- The typical wait from a push to a finished result went from 34 minutes on 18 December to 7 hours on 20 December.
-- From 19 to 22 December, 56% of the CI time on pull requests was spent after they had already been merged or closed.
+The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). I don't really manage individual agents. I talk to a single coordinator, mostly by voice, explaining what I want and giving feedback on what I see. Its job is to keep the threads short, spread independent work across multiple leads and batch related changes into pull requests to reduce the review overhead.
 
-The repository is public, so GitHub doesn't charge for those minutes. The cost was waiting, and changes being merged before the tests had reported, which broke things for everyone else's work.
+Much like working with engineers, I got the best results by giving the agents problems to solve rather than solutions to implement. I'd ask them to prototype several different approaches, then explain what I liked about each one. That gave them room to explore ideas I hadn't considered, while I could steer towards the experience I wanted.
 
-The fixes were not glamorous. Cancel the tests when a pull request is closed, split the suite into more parallel jobs, remove duplicate tests and combine changes into bigger batches. The first full run after the biggest of those changes took 19 minutes. Busy days still queue.
+I enabled Claude Code's [experimental agent teams](https://code.claude.com/docs/en/agent-teams) using `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in `.claude/settings.json`. This lets longer-running teammates communicate directly with each other when they need to coordinate. Smaller, self-contained tasks still use ordinary subagents.
 
-## The team
+### Fast feedback <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-fast-feedback.svg" alt="" width="40" height="40">
 
-I hand work to the coordinator. The coordinator hands each piece to a lead, and the lead has a team of implementers, with reviewers around them.
+All the work happens in remote environments, so nothing waits on my laptop and as much work as possible can run in parallel. An implementer pushes a draft pull request early, giving me a [Netlify](https://www.netlify.com/) preview I can test on my phone while the reviews and CI are running. I can steer the work before a wrong idea has been built all the way out. I've barely touched my laptop.
 
-<figure style="margin-inline:0;text-align:center;font-size:16px;line-height:1.4;display:flex;flex-direction:column;gap:8px">
-<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Me</strong><br>Say what I want, often by voice. Test on my phone.</div>
-<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
-<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Coordinator</strong><br>One chat for the whole project. Splits the work into threads.</div>
-<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
-<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Lead</strong><br>One in each thread, with several threads at once. Plans the work and checks it.</div>
-<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
-<div style="border:2px dashed currentColor;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px">
-<div><strong>Reviewers</strong>, who read but never edit</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">general</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">accessibility</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">design</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">user experience</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">performance</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">offline</span></div>
-<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Implementers</strong><br>Write the code and tests. A data curator fixes place facts.</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">security</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">history facts</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">search engines</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">screenshots</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">transitions</span><span style="border:1px solid currentColor;border-radius:999px;padding:2px 10px">works without JavaScript</span></div>
+
+
+### The team <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-team.svg" alt="" width="40" height="40">
+
+<figure class="workflow-diagram">
+<svg class="workflow-feedback-loop workflow-feedback-coordinator" aria-hidden="true" focusable="false"><path class="workflow-feedback-line"></path><path class="workflow-feedback-arrow"></path><text>Feedback to coordinator</text></svg>
+<svg class="workflow-feedback-loop workflow-feedback-specialist" aria-hidden="true" focusable="false"><path class="workflow-feedback-line"></path><path class="workflow-feedback-arrow"></path><text>Specialist feedback</text></svg>
+<div class="workflow-card workflow-me"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-me.svg" alt="" width="52" height="52"><div><strong>Me</strong><p>Say what I want, often by voice.</p></div></div>
+<svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-card workflow-coordinator"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path><path class="pen-b" d="M14 9C90 13 140 6 206 10S288 12 307 8C312 40 307 92 312 126S306 176 311 188C262 193 204 187 146 192S60 188 9 192C11 158 7 112 12 78S12 34 8 11"></path></svg><img src="/icons/doodles/workflow-coordinator.svg" alt="" width="52" height="52"><div><strong>Coordinator</strong><p>One chat for the whole project. Keeps threads short, batches related work into PRs to minimise review overhead, and spreads independent work across threads to run in parallel.</p></div></div>
+<div class="workflow-parallel-label workflow-lead-label">Parallel leads, one per thread</div>
+<svg class="workflow-lead-fork" aria-hidden="true" focusable="false" viewBox="0 0 540 44" preserveAspectRatio="none"><path d="M270 2Q267 11 270 17M270 17Q180 20 90 20Q87 20 90 39M270 17V39M270 17Q360 20 450 20Q447 20 450 39M82 31l8 8 8-8M262 31l8 8 8-8M442 31l8 8 8-8"></path></svg>
+<div class="workflow-lead-row" aria-label="Several leads work in parallel; the second is shown in detail below">
+<div class="workflow-lead-mini"><img src="/icons/doodles/workflow-lead.svg" width="38" height="38" alt=""><strong>Lead 1</strong></div>
+<div class="workflow-lead-mini workflow-lead-selected"><img src="/icons/doodles/workflow-lead.svg" width="38" height="38" alt=""><strong>Lead 2</strong><span>Shown below</span></div>
+<div class="workflow-lead-mini"><img src="/icons/doodles/workflow-lead.svg" width="38" height="38" alt=""><strong>More leads</strong></div>
 </div>
-<div aria-hidden="true" style="font-size:24px;line-height:1">↓</div>
-<div style="border:2px solid currentColor;border-radius:14px;padding:10px 14px"><strong>Draft pull request</strong><br>With a preview I can open. My feedback goes back to the coordinator.</div>
-<figcaption style="font-size:15px">Who hands work to whom</figcaption>
+<p class="workflow-lead-brief">Each lead plans and allocates the work, runs a general review and selects specialist reviewers for the risks in that change.</p>
+<svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-workers"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg>
+<strong>Implementers</strong>
+<p>One or more in parallel, as needed.</p>
+<div class="workflow-worker-row" aria-label="An expandable team of implementers">
+<div class="workflow-worker"><img src="/icons/doodles/workflow-implementers.svg" width="38" height="38" alt=""><span>Agent 1</span></div>
+<div class="workflow-worker"><img src="/icons/doodles/workflow-implementers.svg" width="38" height="38" alt=""><span>Agent 2</span></div>
+<div class="workflow-worker workflow-worker-more"><b aria-hidden="true">+</b><span>More if needed</span></div>
+</div>
+<p>Write the code and tests. A data curator fixes place facts.</p>
+</div>
+<div class="workflow-parallel-label">In parallel</div>
+<svg class="workflow-fork" aria-hidden="true" focusable="false" viewBox="0 0 540 44" preserveAspectRatio="none"><path d="M270 2Q267 13 270 17M270 17Q192 22 117 20Q112 20 112 29V39M270 17Q336 19 383 20Q385 20 385 28V39M104 31l8 8 8-8M377 31l8 8 8-8"></path></svg>
+<svg class="workflow-arrow workflow-fork-mobile" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-parallel">
+<div class="workflow-preview-lane">
+<div class="workflow-card workflow-draft"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path><path class="pen-b" d="M14 9C90 13 140 6 206 10S288 12 307 8C312 40 307 92 312 126S306 176 311 188C262 193 204 187 146 192S60 188 9 192C11 158 7 112 12 78S12 34 8 11"></path></svg><img src="/icons/doodles/workflow-draft.svg" alt="" width="52" height="52"><div><strong>Draft pull request (early)</strong><p>An implementer pushes a draft PR early, just to give me a live preview.</p></div></div>
+<svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-card workflow-preview"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-me.svg" alt="" width="52" height="52"><div><strong>My preview review</strong><p>I test the preview on my phone while the specialist reviews run. My feedback goes back to the coordinator, then through the lead to the implementers.</p></div></div>
+</div>
+<div class="workflow-team"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M14 9C90 13 140 6 206 10S288 12 307 8C312 40 307 92 312 126S306 176 311 188C262 193 204 187 146 192S60 188 9 192C11 158 7 112 12 78S12 34 8 11"></path><path class="pen-b" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path></svg>
+<div class="workflow-review-heading"><img src="/icons/doodles/workflow-reviewers.svg" alt="" width="40" height="40"><strong>Reviewers</strong></div>
+<p class="workflow-review-copy">Review the implementation directly, without a draft PR. Give feedback directly to implementers, but never edit.</p>
+<div class="workflow-general-review"><strong>General reviewer</strong><span>Always runs</span></div>
+<svg class="workflow-arrow workflow-review-handoff" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-specialist-heading"><strong>Specialist reviewers</strong><span>The lead selects these based on risk.</span></div>
+<div class="workflow-chips"><span>accessibility</span><span>design</span><span>design system</span><span>user experience</span><span>performance</span><span>offline</span><span>security</span><span>history facts</span><span>search engines</span><span>screenshots</span><span>transitions</span><span>works without JavaScript</span></div>
+</div>
+</div>
+<div class="workflow-parallel-label workflow-completion-label">When I’m happy and the reviews are complete</div>
+<svg class="workflow-fork workflow-join" aria-hidden="true" focusable="false" viewBox="0 0 540 44" preserveAspectRatio="none"><path d="M112 2V11Q111 21 130 21Q195 21 270 24M385 2V11Q386 21 366 21Q320 21 270 24M270 24Q269 31 270 39M262 31l8 8 8-8"></path></svg>
+<svg class="workflow-arrow workflow-fork-mobile" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-card workflow-ready"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-draft.svg" alt="" width="52" height="52"><div><strong>Mark PR as ready</strong><p>I approve the preview and mark the draft pull request ready.</p></div></div>
+<svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-card workflow-ci"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-ci.svg" alt="" width="52" height="52"><div><strong>Full CI and visual snapshots</strong><p>Run the tests and capture before-and-after snapshots to highlight visual changes.</p></div></div>
+<svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
+<div class="workflow-card workflow-merge"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-merge.svg" alt="" width="52" height="52"><div><strong>Review diffs and merge</strong><p>I check the visual changes and manually merge only when the checks are green.</p></div></div>
+<figcaption>From the idea to the merge</figcaption>
 </figure>
 
-The lead picks the reviewers each change needs, and a general reviewer looks at every one. The rules live in the repository, so every agent reads the same ones.
+I don't rely on an implementer to judge its own work. A general reviewer checks every change, and the lead picks specialist reviewers according to the risks involved. They feed findings directly back to the implementers. The rules live in the repository, so every agent reads the same ones.
 
-There is a [design system](https://www.eppingforestfinds.uk/design-system/) too. New screens are built from its colours, spacing and components, and a test stops new one-off values creeping in.
+We tried keeping visual snapshots of every screen state, but the overhead grew quickly as the app changed. The visual diffs are useful because they let me focus on what has changed before merging, rather than checking every screen again.
 
-<img src="/pictures/epping-forest-finds/design-system.webp" alt="The design system page, showing the spacing scale and a list of shared components" width="1320" height="825">
-
-## Two AIs, handing work across
+### Two AIs, handing work across <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-handoff.svg" alt="" width="40" height="40">
 
 The work isn't only done by Claude. ChatGPT and Claude often pick up different parts of the same job and pass it between them.
 
 For the 3D buildings on the map, ChatGPT researched the buildings. It then generated the 3D models and pushed them to a branch. Claude picked the branch up and built them into the app. ChatGPT then checked that work, proposed how to make it better, and often applied the fixes itself.
 
-It works because each one checks the other's work. Neither is trusted to finish a job alone, and the branch is the handover point where both can see what was done.
+The branch and the specs are the handover point. Both tools can see what has changed and check each other's work without having to pass the entire conversation across.
 
-## How trust grew
+## <img class="post-title-doodle" src="/icons/doodles/post-trust.svg" alt="" width="52" height="52"> Growing Trust
 
 At the start I checked everything myself. I looked at screenshots and tested each change by hand before I was willing to let it go.
 
-That changed over time. I would ask the coordinator to check that it had understood what I wanted, and then I let it get on with the work. Often it merged low-risk changes without me being involved at all. It even thought of new features and added them itself, with me only needing to look at the preview.
+That changed over time. I would ask the coordinator to check that it had understood what I wanted, and then I let it get on with the work. Often it merged low-risk changes without me being involved at all.
 
-## Specs stop it breaking
+The more relevant context the agents had about the project, the more useful they became. By the end they were suggesting new features I hadn't thought of, and some were genuinely valuable because the agents had developed a solid understanding of what we were trying to achieve.
 
-My requirements keep changing. What stopped the app constantly breaking as they did was working from specs.
+For me, that's been one of the biggest lessons from the project: invest in giving the agents a shared understanding of the purpose, constraints and decisions. Keep that context with the code so it is available to whichever agent picks up the next piece of work.
 
-The repository has a written spec for each part of the app: what it does, how the data loads, how the map is drawn and so on. A change to how the app behaves updates the matching spec at the same time, and reviewers check the work against it. Tests then check what a person would see, not how the code is written, and screens have screenshot tests on both mobile and desktop.
 
-> **Draft note for Simon:** what has not worked about building this way? This is the part other engineers will want.
-
-*****
 
 Next time you walk in Epping Forest, take it with you.
 

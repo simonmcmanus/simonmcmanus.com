@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#17382a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M48 10L48 16" fill="none"/><circle cx="48" cy="8" r="5" fill="#f58d55"/>
+<path d="M24 24Q27 16 38 17L60 17Q72 18 73 28L73 45Q73 52 64 54L33 54Q23 52 23 42Z" fill="#6848bf"/>
+<path d="M28 30Q28 24 36 24L61 24Q67 25 67 31L66 43Q66 47 59 47L37 47Q28 46 28 39Z" fill="#ffcf64"/>
+<path d="M20 30q-8 0-8 8q0 8 10 8M74 30q8 0 8 8q0 8-8 9" fill="#f58d55"/>
+<path d="M39 34l.2 1M57 34l.2 1" stroke-width="4.5"/><path d="M44 39q4 5 8 0" fill="none" stroke-width="2.7"/>
+<path d="M48 54V65M17 72V65Q17 61 22 61H74Q79 61 79 66V72" fill="none" stroke-width="3.4"/>
+<path d="M5 72Q5 68 9 68L25 68Q29 68 29 73L29 85Q29 90 25 90L9 90Q5 89 5 85Z" fill="#f58d55"/>
+<path d="M36 73Q36 68 41 68L55 68Q60 68 60 74L60 85Q60 90 55 90L40 90Q36 90 36 85Z" fill="#ffc24b"/>
+<path d="M67 73Q67 69 72 68L86 68Q91 68 91 73L91 85Q91 90 86 90L72 90Q67 90 67 86Z" fill="#91b96b"/>
+<path d="M11 78l11 0M11 83l7 0M42 78l11 0M42 83l7 0M73 78l11 0M73 83l7 0" stroke-width="1.8" fill="none"/></g></svg>
