@@ -48,6 +48,26 @@ test('every page opens without errors', async () => {
     assert.deepEqual(wrong, []);
 });
 
+test('the final post wave uses the same background as the following section on a phone and desktop', async (t) => {
+    for (const [width, colorScheme] of [[390, 'dark'], [1366, 'light']]) {
+        const { page, close } = await openTab(browser, site, { viewport: { width, height: 844 }, colorScheme, reducedMotion: 'reduce' });
+        t.after(close);
+        await page.goto(`${site.url}/posts/building-epping-forest-finds/`);
+        const colors = await page.locator('.wave.next-forest').evaluate((wave) => ({
+            following: getComputedStyle(document.querySelector('.more-on')).backgroundColor,
+            halves: [...wave.children].map((half) => {
+                const style = getComputedStyle(half);
+                return { color: style.backgroundColor, mask: style.maskImage };
+            }),
+        }));
+        assert.equal(colors.halves.length, 2);
+        for (const half of colors.halves) {
+            assert.equal(half.color, colors.following);
+            assert.match(half.mask, /data:image\/svg\+xml/);
+        }
+    }
+});
+
 test('searching the notes finds one by the words in its drawing', async (t) => {
     const { page, problems, close } = await openTab(browser, site);
     t.after(close);
