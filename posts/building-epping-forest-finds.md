@@ -1,7 +1,7 @@
 ---
 date: 2026-12-24
-title: "Epping Forest Finds"
-summary: "An offline map of Epping Forest's trees, paths, pubs, history and cows. What it does, where the data comes from and how it is built."
+title: "Building Epping Forest Finds with AI agents"
+summary: "What building an offline-first map of Epping Forest with AI agents taught me about managing complexity, setting constraints and growing trust."
 image: /pictures/epping-forest-finds/share.jpg
 tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
 # Shown under the title on the home page.
@@ -16,7 +16,7 @@ scripts: [timeline, notes]
 
 
 
-Back in March, we were walking in Epping Forest looking for the cows. We kept losing signal, and on the same walk we were wondering what all the numbered tags on the trees meant. I started wondering what an offline-first app for the forest might look like.
+Back in March, we were walking in Epping Forest looking for the cows. We kept losing signal, and I was curious about the numbered tags on the trees. That got me thinking about what an offline-first app for the forest might look like.
 
 Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/) is a fairly complex app with maps, walking routes, local history and native apps. I've made just one manual code change, to fix a CSS bug I was struggling to describe.
 
@@ -36,7 +36,7 @@ Here's what I learnt.
 </div>
 
 
-I requested the tree data from the City of London and over the months added information from various other sources. The app is free, there's nothing to sign up for, and it keeps working when the signal goes. Stand anywhere in Epping Forest and you can see what is nearby: veteran trees, walking routes, blue plaques, pubs and, of course, the cows.
+I requested the tree data from the City of London and over the months added information from various other sources. The core app is free to use without an account, and the map works offline once the data has been downloaded. Stand anywhere in Epping Forest and you can see what is nearby: veteran trees, walking routes, blue plaques, pubs and, of course, the cows.
 
 <p class="try-it"><a href="https://www.eppingforestfinds.uk/">Open Epping Forest Finds</a></p>
 
@@ -53,7 +53,7 @@ I requested the tree data from the City of London and over the months added info
 
 
 
-## <img class="post-title-doodle" src="/icons/doodles/post-complexity.svg" alt="" width="52" height="52"> Complexity 
+## <img class="post-title-doodle" src="/icons/doodles/post-complexity.svg" alt="" width="52" height="52"> Managing complexity
 
 
 Early in the project, adding one feature often broke another. Tests helped, but what made the biggest difference was spec-driven development.
@@ -66,24 +66,22 @@ Keeping the intent and the reasoning close to the code also makes it much easier
 ## <img class="post-title-doodle" src="/icons/doodles/post-constraints.svg" alt="" width="52" height="52"> Constraints 
 
 
-Generally I wanted to let the agents make the technical decisions, I only wanted to be involved in user facing questions. 
+I wanted to leave the technical decisions to the agents and spend my time on the user experience. I did, however, find it useful to set four architectural constraints:
 
-That said, I found it necessary to put four architectural constraints in place throughout the project: 
+### Plain HTML, CSS and JavaScript <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-plain-code.svg" alt="" width="40" height="40">
 
-###  No frameworks, no bundler<img class="post-subtitle-doodle" src="/icons/doodles/post-sub-plain-code.svg" alt="" width="40" height="40">
-
-The app is plain HTML, CSS and JavaScript.
+The main app uses plain HTML, CSS and JavaScript, without a framework or a bundler. The new 3D map renderer is an exception, using esbuild to bundle its own code.
 
 
-**One codebase runs it all.** The web app, the pages search engines read and the iPhone and Android apps use the same HTML, CSS and JavaScript. The search pages are built from the app's own page, so what you find on Google looks and works like the app. Only what a web page cannot do on a phone, such as the home screen widget, the lock screen card and the Apple Watch app, is written separately in Swift. The phone apps are made with [Capacitor](https://capacitorjs.com/), and are not in the stores yet.
+**A shared web codebase.** The web app, the pages search engines read and the iPhone and Android apps share the same HTML, CSS and JavaScript. The search pages are built from the app's own components, so what you find on Google looks and works like the app. [Capacitor](https://capacitorjs.com/) wraps the web app for iPhone and Android. Features that need native code, such as widgets, lock screen cards and the watch apps, are built separately in the appropriate platform languages (Swift on Apple platforms). The phone apps are not in the stores yet.
 
 
 
-### Offline First <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-offline.svg" alt="" width="40" height="40">
+### Offline first <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-offline.svg" alt="" width="40" height="40">
 
-There are no map tiles. The map is drawn on a canvas, in the browser, from data files of paths, roads, water, buildings and boundaries. A service worker saves the app and its data to your phone, so after the first visit the map works with no signal at all, which is useful in a forest.
+There are no map tiles. The map is drawn on a canvas, in the browser, from data files of paths, roads, water, buildings and boundaries. A service worker saves the app and its data to your phone. Once the necessary data has been downloaded, you can use the map and navigate with no signal. Live cow positions and train departures still need a connection.
 
-### Use Progressive Enhancement <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-enhancement.svg" alt="" width="40" height="40">
+### Progressive enhancement <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-enhancement.svg" alt="" width="40" height="40">
 
 
 I haven't achieved progressive enhancement everywhere, but the place, town and category pages contain useful HTML before JavaScript runs. Some components, including town panels and nearby-place tiles, use the same render functions at build time and in the browser.
@@ -97,23 +95,25 @@ Agents often found it quicker to create a new component than reuse an existing o
 <a href="/pictures/epping-forest-finds/design-system-nearby-states.webp"><img src="/pictures/epping-forest-finds/design-system-nearby-states.webp" alt="The same Nearby list item in six states: default, verified, reported, out of radius, no distance, and a tree with its tag, with source and CSS references" width="1320" height="1072" loading="lazy"></a>
 
 
-## <img class="post-title-doodle" src="/icons/doodles/post-workflow.svg" alt="" width="52" height="52"> AI Workflow
+## <img class="post-title-doodle" src="/icons/doodles/post-workflow.svg" alt="" width="52" height="52"> Working with agents
 
 
 
 
 
-### How I work with it <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-voice-work.svg" alt="" width="40" height="40">
+### How I work with them <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-voice-work.svg" alt="" width="40" height="40">
 
 The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). I don't really manage individual agents. I talk to a single coordinator, mostly by voice, explaining what I want and giving feedback on what I see. Its job is to keep the threads short, spread independent work across multiple leads and batch related changes into pull requests to reduce the review overhead.
 
 Much like working with engineers, I got the best results by giving the agents problems to solve rather than solutions to implement. I'd ask them to prototype several different approaches, then explain what I liked about each one. That gave them room to explore ideas I hadn't considered, while I could steer towards the experience I wanted.
 
+One example was the 3D forest map. The trees were obscuring paths and ponds, so I asked how we could keep the forest recognisable without hiding those features. The agents prototyped different ways to show woodland, including low groves of decorative trees that left the real veteran trees visible when you zoomed in. I could try the alternatives rather than prescribe a solution.
+
 I enabled Claude Code's [experimental agent teams](https://code.claude.com/docs/en/agent-teams) using `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in `.claude/settings.json`. This lets longer-running teammates communicate directly with each other when they need to coordinate. Smaller, self-contained tasks still use ordinary subagents.
 
 ### Fast feedback <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-fast-feedback.svg" alt="" width="40" height="40">
 
-All the work happens in remote environments, so nothing waits on my laptop and as much work as possible can run in parallel. An implementer pushes a draft pull request early, giving me a [Netlify](https://www.netlify.com/) preview I can test on my phone while the reviews and CI are running. I can steer the work before a wrong idea has been built all the way out. I've barely touched my laptop.
+All the work happens in remote environments, so nothing waits on my laptop and as much work as possible can run in parallel. An implementer pushes a draft pull request early, giving me a [Netlify](https://www.netlify.com/) preview I can test on my phone while the agents review the implementation and run their own tests. I can give feedback before a wrong idea has been built all the way out. When I'm happy and the reviews are complete, I mark the PR as ready to trigger the full CI run and generate visual snapshots. I've barely touched my laptop.
 
 
 
@@ -177,7 +177,7 @@ I don't rely on an implementer to judge its own work. A general reviewer checks 
 
 We tried keeping visual snapshots of every screen state, but the overhead grew quickly as the app changed. The visual diffs are useful because they let me focus on what has changed before merging, rather than checking every screen again.
 
-### Two AIs, handing work across <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-handoff.svg" alt="" width="40" height="40">
+### Handover between Claude and ChatGPT <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-handoff.svg" alt="" width="40" height="40">
 
 The work isn't only done by Claude. ChatGPT and Claude often pick up different parts of the same job and pass it between them.
 
@@ -185,15 +185,15 @@ For the 3D buildings on the map, ChatGPT researched the buildings. It then gener
 
 The branch and the specs are the handover point. Both tools can see what has changed and check each other's work without having to pass the entire conversation across.
 
-## <img class="post-title-doodle" src="/icons/doodles/post-trust.svg" alt="" width="52" height="52"> Growing Trust
+## <img class="post-title-doodle" src="/icons/doodles/post-trust.svg" alt="" width="52" height="52"> Growing trust
 
 At the start I checked everything myself. I looked at screenshots and tested each change by hand before I was willing to let it go.
 
-That changed over time. I would ask the coordinator to check that it had understood what I wanted, and then I let it get on with the work. Often it merged low-risk changes without me being involved at all.
+That changed over time. I asked the coordinator to check that it had understood what I wanted, then let it get on with the work. At one stage I even let it merge low-risk changes without my involvement. The workflow shown above now gives me a final review of the changes before merging.
 
-The more relevant context the agents had about the project, the more useful they became. By the end they were suggesting new features I hadn't thought of, and some were genuinely valuable because the agents had developed a solid understanding of what we were trying to achieve.
+The more relevant context the agents had, the more useful they became. By the end they were suggesting genuinely valuable features I hadn't thought of, because they had developed a solid understanding of what we were trying to achieve.
 
-For me, that's been one of the biggest lessons from the project: invest in giving the agents a shared understanding of the purpose, constraints and decisions. Keep that context with the code so it is available to whichever agent picks up the next piece of work.
+That's one of the biggest lessons I've taken from the project. Give the agents a shared understanding of the purpose, constraints and decisions, and keep it with the code so whichever agent picks up the next piece of work can build on it.
 
 
 
