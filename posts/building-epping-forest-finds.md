@@ -49,7 +49,7 @@ Stand anywhere in Epping Forest and the app shows you what's nearby: veteran tre
 
 *Each one is a whole screen from the app. Tap one to see it move.*
 
-There's a community side to the app too. People who [sign up for early access to the beta](https://www.eppingforestfinds.uk/#signup) can follow walking routes and earn coins by verifying trees, adding new finds and helping correct the map. As they explore, they unlock badges and move through the ranks, from Seedling to Master of the Forest.
+There's a community side to the app too. Beta members can follow walking routes and earn coins by verifying trees, adding new finds and helping correct the map. As they explore, they unlock badges and move through the ranks, from Seedling to Master of the Forest.
 
 <div class="community-showcase" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:center;margin:24px 0">
 <figure style="width:min(100%,310px);margin:0 auto"><a href="/pictures/epping-forest-finds/screens/community.webp"><img src="/pictures/epping-forest-finds/screens/community.webp" alt="The Community page with an example account showing 47 coins, Sapling rank, badges, progress and coins earned by verifying and adding trees." width="860" height="1864" loading="lazy"></a><figcaption style="font-size:16px;margin-top:6px">The Community page, showing coin balance, badges and finds (example account).</figcaption></figure>
@@ -59,6 +59,10 @@ There's a community side to the app too. People who [sign up for early access to
 <figure style="flex:0 1 190px;margin:0"><a href="/pictures/epping-forest-finds/coins/master-of-the-forest.webp"><img src="/pictures/epping-forest-finds/coins/master-of-the-forest.webp" alt="Master of the Forest gold coin with a crowned oak tree and deer" width="256" height="256" loading="lazy"></a><figcaption style="font-size:16px">Master of the Forest</figcaption></figure>
 </div>
 </div>
+
+If you'd like to try the community features and start earning coins, you can sign up for early access.
+
+<p class="try-it"><a href="https://www.eppingforestfinds.uk/#signup">Sign up for the beta</a></p>
 
 I started the project sceptical about whether AI could maintain a complex codebase as it grew. What surprised me was how much my own role changed. I spent less time thinking about how to write the code and more time thinking about how to give agents the context, constraints and feedback they needed to work reliably.
 
