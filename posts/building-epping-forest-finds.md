@@ -65,7 +65,7 @@ If you'd like to try the community features and start earning coins, you can sig
 
 <p class="try-it"><a href="https://www.eppingforestfinds.uk/#signup">Sign up for the beta</a></p>
 
-If you walk in Epping Forest, [try the app](https://www.eppingforestfinds.uk/places/) and tell me what's wrong or missing. You can find me on [Bluesky](https://bsky.app/profile/simonmcmanus.com).
+If you walk in Epping Forest, [try the app](https://www.eppingforestfinds.uk/places/) and tell me what's wrong or missing.
 
 Here's what I learnt.
 
