@@ -16,7 +16,7 @@ scripts: [timeline, notes]
 
 
 
-Back in March, we were walking in Epping Forest looking for the cows. We were relying on an app to find them, but it needed an internet connection and we kept losing signal. I was also curious about the numbered tags on the trees. That got me thinking about what an offline-first app for the forest might look like.
+Back in March, we were walking in Epping Forest looking for the cows. We were relying on the [Nofence grazing map](https://grazingmap.nofence.no) to find them, but it needed an internet connection and we kept losing signal. I was also curious about the numbered tags on the trees. That got me thinking about what an offline-first app for the forest might look like.
 
 
 <div class="post-photo-pair">
