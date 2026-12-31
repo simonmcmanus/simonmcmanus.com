@@ -104,7 +104,7 @@ Agents often created new components instead of reusing existing ones, so I made 
 
 ### How I work with them <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-voice-work.svg" alt="" width="40" height="40">
 
-The code is [public on GitHub](https://github.com/simonmcmanus/epping-forest-finds), and most of it is written by [Claude Code](https://claude.com/claude-code). I don't really manage individual agents. I talk to a single coordinator, mostly by voice, explaining what I want and giving feedback on what I see. Its job is to keep the threads short for efficiency, spread independent work across multiple leads and batch related changes into pull requests to reduce the review overhead.
+I work with [Claude Code](https://claude.com/claude-code) through a single coordinator, mostly by voice. I explain what I want and give feedback on what I see, rather than managing individual agents. The coordinator distributes independent work across separate threads and leads so as much as possible can run in parallel. It keeps threads short for efficiency and batches related changes into pull requests to minimise my review overhead.
 
 Much like working with engineers, I got the best results by giving the agents problems to solve rather than solutions to implement. I'd ask them to prototype several different approaches, then explain what I liked about each one. That gave them room to explore ideas I hadn't considered, while I could steer towards the experience I wanted.
 
@@ -176,7 +176,7 @@ Most of the work happens in remote environments, so it can run in parallel witho
 <figcaption>From the idea to the merge</figcaption>
 </figure>
 
-I don't rely on an implementer to judge its own work. A general reviewer checks every change, and the lead picks specialist reviewers according to the risks involved. They feed findings directly back to the implementers. The rules live in the repository, so every agent reads the same ones.
+I don't rely on an implementer to judge its own work. A general reviewer checks every change, and the lead picks specialist reviewers according to the risks involved. They feed findings directly back to the implementers. The rules live in the [public GitHub repository](https://github.com/simonmcmanus/epping-forest-finds), so every agent reads the same ones.
 
 We tried keeping visual snapshots of every screen state, but the overhead grew quickly as the app changed. The visual diffs are useful because they let me focus on what has changed before merging, rather than checking every screen again.
 
