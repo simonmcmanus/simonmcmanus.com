@@ -49,7 +49,7 @@ Stand anywhere in Epping Forest and the app shows you what's nearby: veteran tre
 
 *Each one is a whole screen from the app. Tap one to see it move.*
 
-There's a community side to the app too. Beta members can follow walking routes and earn coins by verifying trees, adding new finds and helping correct the map. It's a way of rewarding people for improving the data as they explore. Collect enough coins and you unlock the next rank, each with its own illustrated coin.
+There's a community side to the app too. Looking across the data, the agents suggested themed walks, including a veteran tree walk near High Beach, a trail following the legends of Dick Turpin and a route exploring the forest's wartime remains. Beta members can follow these walks and earn coins by verifying trees, adding new finds and helping correct the map. It's a way of rewarding people for improving the data as they explore. Collect enough coins and you unlock the next rank, each with its own illustrated coin.
 
 <div class="community-showcase" role="group" aria-label="The seven coin ranks, in order" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px 8px;margin:24px 0;text-align:center">
 <figure style="flex:0 1 calc((100% - 48px)/7);min-width:70px;max-width:100px;margin:0"><a class="rank-coin" href="/pictures/epping-forest-finds/coins/seedling.webp"><img src="/pictures/epping-forest-finds/coins/seedling.webp" alt="Seedling coin with a sprouting acorn" width="256" height="256" loading="lazy"></a><figcaption style="font-size:clamp(12px,3vw,14px);line-height:1.2;margin-top:5px">Seedling<span style="display:block;font-size:12px;margin-top:4px">0 coins</span></figcaption></figure>
