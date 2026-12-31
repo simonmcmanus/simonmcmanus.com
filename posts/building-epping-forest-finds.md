@@ -194,7 +194,7 @@ Most of the work happens in remote environments, so it can run in parallel witho
 
 I don't rely on an implementer to judge its own work. A general reviewer checks every change, and the lead picks specialist reviewers according to the risks involved. They feed findings directly back to the implementers. The rules live in the [public GitHub repository](https://github.com/simonmcmanus/epping-forest-finds), so every agent reads the same ones.
 
-We tried keeping visual snapshots of every screen state, but the overhead grew quickly as the app changed. The visual diffs are useful because they let me focus on what has changed before merging, rather than checking every screen again.
+I tried keeping visual snapshots of every screen state, but the overhead grew quickly as the app changed. The visual diffs are useful because they let me focus on what has changed before merging, rather than checking every screen again.
 
 ### Handover between Claude and ChatGPT <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-handoff.svg" alt="" width="40" height="40">
 
