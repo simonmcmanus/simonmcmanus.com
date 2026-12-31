@@ -34,9 +34,9 @@ Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/places
 
 <a href="/pictures/epping-forest-finds/screens/tree.webp" style="display:block;width:min(100%,450px);margin-inline:auto"><img src="/pictures/epping-forest-finds/monarch-tree-panel.webp" alt="English oak tree detail: estimated age about 212 years, girth 5.29 metres. Probably took root in George III’s reign and was already growing when Queen Victoria came to the throne in 1837. A portrait of George III appears alongside the text." width="450" height="265"></a>
 
-Stand anywhere in Epping Forest and the app shows you what's nearby: veteran trees, blue plaques, pubs and, of course, the cows. Pick a place that interests you and the app helps you navigate to it. It brings together tree data from the City of London Corporation and information from other sources. The map is free to explore without an account, even offline once the data has been downloaded.
+I started the project sceptical about whether AI could maintain a complex codebase as it grew. What surprised me was how much my own role changed. I spent less time thinking about how to write the code and more time thinking about how to give agents the context, constraints and feedback they needed to work reliably.
 
-<p class="try-it"><a href="https://www.eppingforestfinds.uk/places/">Open Epping Forest Finds</a></p>
+Stand anywhere in Epping Forest and the app shows you what's nearby: veteran trees, blue plaques, pubs and, of course, the cows. Pick a place that interests you and the app helps you navigate to it. It brings together tree data from the City of London Corporation and information from other sources. The map is free to explore without an account and works offline.
 
 <div class="screen-fan">
 <ul aria-label="Four screens from the app, each with a short film">
@@ -65,7 +65,7 @@ If you'd like to try the community features and start earning coins, you can sig
 
 <p class="try-it"><a href="https://www.eppingforestfinds.uk/#signup">Sign up for the beta</a></p>
 
-I started the project sceptical about whether AI could maintain a complex codebase as it grew. What surprised me was how much my own role changed. I spent less time thinking about how to write the code and more time thinking about how to give agents the context, constraints and feedback they needed to work reliably.
+If you walk in Epping Forest, [try the app](https://www.eppingforestfinds.uk/places/) and tell me what's wrong or missing. You can find me on [Bluesky](https://bsky.app/profile/simonmcmanus.com).
 
 Here's what I learnt.
 
@@ -79,9 +79,6 @@ I'd never seen a rate of change like this on a personal project. At times I had 
 Early in the project, adding one feature often broke another. Tests helped, but what made the biggest difference was spec-driven development.
 
 I didn't write the specs myself. I asked the agents to maintain a written spec for each part of the app, tell me when they were changing it, and make sure the implementation matched the spec. Reviewers check changes against it, and tests check what a person would see, including screenshots on mobile and desktop.
-
-Keeping the intent and the reasoning close to the code also makes it much easier to switch between Claude and ChatGPT. The context belongs to the project, not the chat.
-
 
 ## <img class="post-title-doodle" src="/icons/doodles/post-constraints.svg" alt="" width="52" height="52"> Constraints 
 
@@ -132,7 +129,7 @@ I enabled Claude Code's [experimental agent teams](https://code.claude.com/docs/
 
 As execution time shrinks, getting the intent right becomes even more important. Agents can go a long way in the wrong direction before I've seen anything. I think of this as shifting left beyond testing, towards validating intent. Sharing context, explaining the problem and exploring prototypes all help me establish that the agents understand what I'm trying to achieve before they commit to an implementation.
 
-Most of the work happens in remote environments, so it can run in parallel without waiting on my laptop. An implementer pushes a draft pull request early, giving me a [Netlify](https://www.netlify.com/) preview I can test on my phone while the agents review the implementation and run their own tests. When I'm happy and the reviews are complete, I mark the PR as ready to trigger the full CI run and generate visual snapshots.
+Most of the work happens in remote environments, so it can run in parallel without waiting on my laptop. An implementer pushes a draft pull request early, giving me a [Netlify](https://www.netlify.com/) preview I can test on my phone while the agents review the implementation and run their own tests. For changes that need my input, I mark the PR as ready once I'm happy and the reviews are complete to trigger the full CI run and generate visual snapshots.
 
 
 
@@ -181,18 +178,18 @@ Most of the work happens in remote environments, so it can run in parallel witho
 <div class="workflow-chips"><span>accessibility</span><span>design</span><span>design system</span><span>user experience</span><span>performance</span><span>offline</span><span>security</span><span>history facts</span><span>search engines</span><span>screenshots</span><span>transitions</span><span>works without JavaScript</span></div>
 </div>
 </div>
-<div class="workflow-parallel-label workflow-completion-label">When I’m happy and the reviews are complete</div>
+<div class="workflow-parallel-label workflow-completion-label">When reviews are complete and feedback is resolved</div>
 <svg class="workflow-fork workflow-join" aria-hidden="true" focusable="false" viewBox="0 0 540 44" preserveAspectRatio="none"><path d="M112 2V11Q111 21 130 21Q195 21 270 24M385 2V11Q386 21 366 21Q320 21 270 24M270 24Q269 31 270 39M262 31l8 8 8-8"></path></svg>
 <svg class="workflow-arrow workflow-fork-mobile" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
-<div class="workflow-card workflow-ready"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-draft.svg" alt="" width="52" height="52"><div><strong>Mark PR as ready</strong><p>I approve the preview and mark the draft pull request ready.</p></div></div>
+<div class="workflow-card workflow-ready"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-draft.svg" alt="" width="52" height="52"><div><strong>Mark PR as ready</strong><p>For changes that need my input, I approve the preview and mark the PR ready.</p></div></div>
 <svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
 <div class="workflow-card workflow-ci"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-ci.svg" alt="" width="52" height="52"><div><strong>Full CI and visual snapshots</strong><p>Run the tests and capture before-and-after snapshots to highlight visual changes.</p></div></div>
 <svg class="workflow-arrow" aria-hidden="true" focusable="false" viewBox="0 0 42 34"><path d="M20 3Q16 14 21 29M11 20Q16 25 21 30L30 20"></path></svg>
-<div class="workflow-card workflow-merge"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-merge.svg" alt="" width="52" height="52"><div><strong>Review diffs and merge</strong><p>I check the visual changes and manually merge only when the checks are green.</p></div></div>
+<div class="workflow-card workflow-merge"><svg class="workflow-ink" aria-hidden="true" focusable="false" viewBox="0 0 320 200" preserveAspectRatio="none"><path class="pen-a" d="M12 11C70 7 150 13 214 8S292 9 309 12C313 50 306 96 311 134S310 178 307 189C240 194 176 186 118 191S38 187 10 190C6 150 13 108 9 70S9 26 13 8"></path><path class="pen-b" d="M9 13C62 9 120 8 182 12S280 6 311 10C308 48 313 88 308 128S313 172 310 192C250 187 190 193 130 189S50 194 12 188C14 146 7 110 11 74S7 30 10 9"></path></svg><img src="/icons/doodles/workflow-merge.svg" alt="" width="52" height="52"><div><strong>Review diffs and merge</strong><p>Merge only once the checks are green. I review visual changes where needed; agents can merge low-risk changes.</p></div></div>
 <figcaption>From the idea to the merge</figcaption>
 </figure>
 
-I don't rely on an implementer to judge its own work. A general reviewer checks every change, and the lead picks specialist reviewers according to the risks involved. They feed findings directly back to the implementers. The rules live in the [public GitHub repository](https://github.com/simonmcmanus/epping-forest-finds), so every agent reads the same ones.
+I don't rely on an implementer to judge its own work. The review rules live in the [public GitHub repository](https://github.com/simonmcmanus/epping-forest-finds), so every agent reads the same ones.
 
 I tried keeping visual snapshots of every screen state, but the overhead grew quickly as the app changed. The visual diffs are useful because they let me focus on what has changed before merging, rather than checking every screen again.
 
@@ -202,7 +199,7 @@ Much like working with people, I try to pick the best agent for the job. I've fo
 
 For the new 3D map, ChatGPT researched the buildings. It then generated the 3D models and pushed them to a branch. Claude picked the branch up and built them into the app. ChatGPT then checked that work, proposed how to make it better, and often applied the fixes itself.
 
-The branch and the specs are the handover point. Both tools can see what has changed and check each other's work without having to pass the entire conversation across.
+The branch and the specs are the handover point. Both tools can see what has changed without having to pass the entire conversation across. The context belongs to the project, not the chat.
 
 ## <img class="post-title-doodle" src="/icons/doodles/post-trust.svg" alt="" width="52" height="52"> Growing trust
 
@@ -217,11 +214,3 @@ The more relevant context the agents had, the more useful they became. By the en
 The way we work as engineers seems to have changed more in 2026 than in any other year of my career. Yet we still need to design, test and maintain software well. Even the team structure is familiar, and the lessons I've learnt from leading engineers still apply: give them problems rather than solutions, provide context, set clear constraints and trust them to work out the rest. Those principles worked remarkably well with agents too.
 
 Good engineering matters more than ever.
-
-
-
-Next time you walk in Epping Forest, take it with you.
-
-<p class="try-it"><a href="https://www.eppingforestfinds.uk/places/">Open Epping Forest Finds</a></p>
-
-Then tell me what is wrong or missing. You can find me on [Bluesky](https://bsky.app/profile/simonmcmanus.com).
