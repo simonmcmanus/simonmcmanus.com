@@ -74,7 +74,7 @@ Here's what I learnt.
 ## <img class="post-title-doodle" src="/icons/doodles/post-complexity.svg" alt="" width="52" height="52"> Managing complexity
 
 
-I'd never seen a rate of change like this on a personal project. At times I had 20 pull requests waiting for me to review. We repeatedly hit [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits) that stopped CI running, despite usage of standard runners being [free and unlimited for public repositories](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
+I'd never seen a rate of change like this on a personal project. At times I had 20 pull requests waiting for me to review. I repeatedly hit [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits) that stopped CI running, despite usage of standard runners being [free and unlimited for public repositories](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
 Early in the project, adding one feature often broke another. Tests helped, but what made the biggest difference was spec-driven development.
 
