@@ -58,3 +58,29 @@
 }
 @media (prefers-reduced-motion: no-preference) { .page-home .portrait { animation: sunrise 1.6s cubic-bezier(.2, .7, .2, 1); } }
 @keyframes sunrise { from { transform: translateY(110px); } }
+
+// The phone's ridge does not move. Paint its two curves as backgrounds rather
+// than SVG fills: dark-mode browser transformations can lighten a decorative
+// SVG fill independently of the surrounding dark green panel. Keep the exact
+// same curves and join as parts/ridge.html, and the original SVG fallback.
+@media (max-width: 820px) {
+    @supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+        .page-home .ridge {
+            .wave-shade, .wave-fill { display: none; }
+            &::before, &::after {
+                content: ''; display: block; min-width: 0;
+                -webkit-mask: var(--ridge-mask) 0 0/100% 100% no-repeat;
+                mask: var(--ridge-mask) 0 0/100% 100% no-repeat;
+            }
+            &::before {
+                width: 900%; margin-left: -800%;
+                background: var(--first-shade);
+                --ridge-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 34C110 8 240 20 400 60V500H0Z'/%3E%3C/svg%3E");
+            }
+            &::after {
+                background: var(--first-bg);
+                --ridge-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C170 104 340 104 540 72S880 24 1080 46V500H0Z'/%3E%3C/svg%3E");
+            }
+        }
+    }
+}

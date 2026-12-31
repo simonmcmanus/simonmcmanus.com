@@ -44,3 +44,40 @@ for (const [name, [engine, options]] of Object.entries(BROWSERS)) {
         assert.deepEqual(problems, []);
     });
 }
+
+// A dark-mode extension can recolour decorative SVG fills as foreground ink,
+// even though the ridge is the top of the dark green opening panel. Check the
+// actual painted pixels, not merely the computed value of the CSS variable.
+for (const engine of ['chromium', 'webkit']) {
+    const skip = !process.env.CI && !installed(engine) && 'this computer does not have its engine';
+    test(`the home ridge joins the opening on a narrow ${engine} screen`, { skip }, async (t) => {
+        const browser = await launch(engine);
+        t.after(() => browser.close());
+        const { page, close } = await openTab(browser, site, {
+            viewport: { width: 390, height: 844 },
+            deviceScaleFactor: 1,
+            colorScheme: 'dark',
+            reducedMotion: 'reduce',
+        });
+        t.after(close);
+        await page.goto(site.url + '/?sky=night');
+        await page.locator('.ridge').waitFor();
+        const { default: sharp } = await import('sharp');
+        const pixels = async () => {
+            const { y, height } = await page.locator('.ridge').boundingBox();
+            const clip = { x: 0, y: Math.floor(y), width: 390, height: Math.floor(height) + 12 };
+            const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+            const at = (x, row) => Array.from(data.subarray((row * info.width + x) * 3, (row * info.width + x) * 3 + 3));
+            const inside = Math.floor(height) - 7;
+            const below = Math.floor(height) + 4;
+            // The last part of the curved ridge is fully filled, on either side
+            // of the timeline. Sample several positions away from the seam.
+            return [6, 8, 120, 200, 300, 375].map((x) => [at(x, inside), at(x, below)]);
+        };
+        const before = await pixels();
+        await page.addStyleTag({ content: '.ridge svg, .ridge svg path { fill: rgb(213, 241, 237) !important; }' });
+        const after = await pixels();
+        assert.deepEqual(after, before, 'changing SVG ink must not change the decorative ridge');
+        assert.ok(after.every(([ridge, opening]) => ridge.every((v, i) => v === opening[i])), 'ridge matches its panel on both sides');
+    });
+}
