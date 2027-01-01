@@ -4,6 +4,12 @@ title: "Building Epping Forest Finds with AI agents"
 summary: "What building an offline-first map of Epping Forest with AI agents taught me about the changing role of engineers, and why good engineering matters more than ever."
 image: /pictures/epping-forest-finds/share.jpg
 tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
+# Post-specific art and description for its generated sharing card.
+socialDescription: "What building an offline-first map with AI agents taught me about engineering, trust and fast feedback."
+socialScreenshot:
+  src: /pictures/epping-forest-finds/3d-loughton-historic-social.webp
+  caption: "Loughton · Blue plaques and historic sites"
+  alt: "3D screenshot of Loughton showing St John the Baptist Church, Lopping Hall and blue plaque and historic-site pointers."
 # Shown beneath this post on the home page (the films stay in the post).
 homeScreenshot:
   src: /pictures/epping-forest-finds/3d-map-forest-loughton-home.webp

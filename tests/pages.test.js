@@ -101,6 +101,28 @@ test('Forest Finds has a compact still on the home page without removing the fil
     }
 });
 
+test('the Forest Finds post has its own generated 3D social card', async (t) => {
+    const { page, problems, close } = await openTab(browser, site);
+    t.after(close);
+    await page.goto(site.url + '/posts/building-epping-forest-finds/');
+    const meta = (property) => page.locator(`meta[property="${property}"]`).getAttribute('content');
+    assert.equal(await meta('og:title'), 'Building Epping Forest Finds with AI agents');
+    assert.equal(await meta('og:description'), 'What building an offline-first map with AI agents taught me about engineering, trust and fast feedback.');
+    assert.match(await meta('og:image:alt'), /Loughton.*St John the Baptist Church.*Lopping Hall.*blue plaque/);
+    const image = new URL(await meta('og:image'));
+    assert.equal(image.pathname, '/cards/posts/building-epping-forest-finds.jpg');
+    assert.equal(await meta('og:image:width'), '1200');
+    assert.equal(await meta('og:image:height'), '630');
+    const size = await page.evaluate(async (path) => {
+        const img = new Image();
+        img.src = path;
+        await img.decode();
+        return [img.naturalWidth, img.naturalHeight];
+    }, image.pathname);
+    assert.deepEqual(size, [1200, 630]);
+    assert.deepEqual(problems, []);
+});
+
 test('the Forest Finds coins glint on interaction but respect reduced motion', async (t) => {
     for (const reducedMotion of ['no-preference', 'reduce']) {
         const { page, close } = await openTab(browser, site, { viewport: { width: 1366, height: 900 }, reducedMotion });
