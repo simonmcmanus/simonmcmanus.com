@@ -29,7 +29,7 @@ Back in March, we were walking in Epping Forest looking for the cows. We were re
 </a>
 </div>
 
-Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/places/) is a complex app with maps, walking routes, local history and native apps. It can even tell you which monarch was on the throne when a nearby veteran tree took root, based on its estimated age. I've built it largely from my phone, often while walking through the forest or sitting on a train. I've made just one manual code change, to fix a CSS bug I was struggling to describe.
+Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/) is a complex app with maps, walking routes, local history and native apps. It can even tell you which monarch was on the throne when a nearby veteran tree took root, based on its estimated age. I've built it largely from my phone, often while walking through the forest or sitting on a train. I've made just one manual code change, to fix a CSS bug I was struggling to describe.
 
 <a href="/pictures/epping-forest-finds/screens/tree.webp" style="display:block;width:min(100%,450px);margin-inline:auto"><img style="display:block;clip-path:inset(2.26% 1.33% round 3.1% / 5.3%)" src="/pictures/epping-forest-finds/monarch-tree-panel.webp" alt="English oak tree detail: estimated age about 212 years, girth 5.29 metres. Probably took root in George III’s reign and was already growing when Queen Victoria came to the throne in 1837. A portrait of George III appears alongside the text." width="450" height="265"></a>
 
