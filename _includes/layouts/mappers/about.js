@@ -13,7 +13,7 @@ const rays = Array.from({ length: RAYS }, (_, i) => {
 }).join('')
 
 const about = (data) => ({
-    '.rays': rays,
+    '.rays': { innerHTML: rays },
     '.tile-notes strong': String(allNotes.length),
     '.tile-posts strong': String(data.collections.blog.length),
     '.tile-links strong': allLinks.length.toLocaleString('en-GB'),
@@ -23,7 +23,7 @@ const about = (data) => ({
         selectors: {
             '.entry-icon': { 'data-icon': icon, selectors: { img: { src: doodle(icon) } } },
             'dt .bubble': { innerText: question },
-            '.answer': answer,
+            '.answer': { innerHTML: answer },
         },
     })),
     '.wave:not(.ridge)': wave(2, 'sky'),

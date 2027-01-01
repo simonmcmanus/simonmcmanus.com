@@ -42,7 +42,7 @@ const entry = (item, picture) => ({
         } : false,
         '.entry-shots': item.shots ? { href: item.url, selectors: { '.entry-shot': item.shots.map((shot, i) => ({ 'data-film': shot.film, style: `--tilt: ${turn(SHOT_TILT, i)}deg`, selectors: { img: { src: shot.src, alt: shot.alt } } })) } } : false,
         '.entry-screenshot': item.screenshot ? { href: item.url, 'aria-label': `Read ${item.title}`, selectors: { img: item.screenshot } } : false,
-        '.entry-video': item.video ? videoCard(item.video) : false,
+        '.entry-video': item.video ? { innerHTML: videoCard(item.video) } : false,
         '.entry-picture': picture ? {} : false,
     },
 })

@@ -69,6 +69,7 @@ function partsOf(content) {
 }
 
 const NUMBERED = 3
+const htmlOr = (html) => (html ? { innerHTML: html } : false)
 
 function post(data) {
     const parts = partsOf(data.content)
@@ -82,7 +83,7 @@ function post(data) {
         '.post-date time': { datetime: date, innerText: dayOf(date) },
         h1: { innerText: data.title },
         '.post-index': numbered ? { selectors: { li: parts.sections.map((section, i) => ({ selectors: { a: { href: `#part-${i + 1}`, innerText: section.text } } })) } } : false,
-        '.post-opening': parts.opening.trim() || false,
+        '.post-opening': htmlOr(parts.opening.trim()),
         '.post-sections': parts.sections.length ? {
             selectors: {
                 '.entry': parts.sections.map((section, i) => ({
@@ -90,14 +91,14 @@ function post(data) {
                     selectors: {
                         b: String(i + 1),
                         '.entry-icon': numbered ? {} : false,
-                        'h2 span': section.heading,
+                        'h2 span': { innerHTML: section.heading },
                         '.under path': { d: turn(UNDERLINES, i) },
-                        '.post-body': section.body || false,
+                        '.post-body': htmlOr(section.body),
                     },
                 })),
             },
         } : false,
-        '.post-ending': parts.ending.trim() || false,
+        '.post-ending': htmlOr(parts.ending.trim()),
         '.post-tags': tags.length ? { selectors: { li: tags.map((tag) => ({ selectors: { a: tagLink(tag) } })) } } : false,
         '.more-on': moreOn(data.page.url),
         '.previous': beside(all[at + 1]),
