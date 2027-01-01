@@ -106,7 +106,7 @@ function post(data) {
 }
 
 // A talk shows Simon giving it. Any other post gets the colours and the doodle of its year on the timeline.
-function postCard({ collections, page, title, years }) {
+function postCard({ collections, page, title, years, socialScreenshot }) {
     const { templateContent } = collections.blog.find((item) => item.url === page.url)
     const date = page.date.toISOString().slice(0, 10)
     const video = videoIn(templateContent)
@@ -129,7 +129,8 @@ function postCard({ collections, page, title, years }) {
         above: dayOf(date),
         below: 'Simon McManus',
         icon,
-        alt: `${title}, a post from ${dayOf(date)}`,
+        ...(socialScreenshot ? { screenshot: socialScreenshot } : {}),
+        alt: socialScreenshot ? `${title}. ${socialScreenshot.alt}` : `${title}, a post from ${dayOf(date)}`,
     })
 }
 
@@ -140,7 +141,7 @@ function postHead(data) {
     const hasVideo = data.content.includes('video-card')
     const hasFan = data.content.includes('screen-fan')
     const article = data.content.slice(data.content.indexOf('<article'), data.content.indexOf('</article>'))
-    const description = data.summary && data.summary.length <= 160 ? data.summary : opening(data.summary || article.replace(/<b>\d+<\/b>/g, ''))
+    const description = data.socialDescription || (data.summary && data.summary.length <= 160 ? data.summary : opening(data.summary || article.replace(/<b>\d+<\/b>/g, '')))
     return {
         description,
         ...card,
