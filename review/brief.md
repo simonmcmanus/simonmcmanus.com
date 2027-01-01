@@ -6,7 +6,7 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 
 - The "golden hour" direction: warm landscape colours, big friendly type, hand-drawn touches. Modern and slick.
 - The home page is a timeline with one dotted line. Each year has its own colours, running from gold in 2026 to a night sky in 2007. A sun travels down the line and becomes a moon.
-- Left of the line is a darker shade of that year's colour. Each year's edge has a different curve, and curves bend exactly at the line. Square edges must not meet curves.
+- Left of the line is a darker shade of that year's colour. Each year's edge has a different curve, and curves bend exactly at the line. Square edges must not meet curves. The home page’s first curve must join the dark green opening seamlessly on phones as well as desktop.
 - Note extracts sit in hand-drawn ink frames and open the whole note. Nothing may cover the drawing. The talk and speaker sit under the frame, on phones too.
 - A note opens on its own page, with no pop-up (Simon's choice, 2026-12-23).
 - The hand-drawn icons, scenery for each year, hills that shift as you scroll, and the menu sliding back in on scroll up are all wanted. The menu itself has no icons: a pen stroke marks the current page.
@@ -44,6 +44,8 @@ What Simon has decided about the redesign. Reviewers judge against this, not the
 - Choosing an event on Notes is a staged move: the new event rolls over the old one with a curved edge. Never a fade.
 - In blog posts, each item of a list reacts once as the sun draws level with it: its bullet hops, fills in and throws sparks.
 - A video never sits bare on the page. It shows one still cover in the hand-drawn paper frame, and the player only loads when someone presses play. A talk with a video shows it on the home timeline too.
+- A post about something with screens shows a few of them under its title on the home page, not just the title (24 Dec 2026). They come from `shots` in the post, and each plays while it is in view. A picture of the app always shows its map as well as its panel.
+- App screens in a post are fanned like the notes, with their feet behind a hill. Each shows a whole panel from its title down, never mostly map (two by two on phones). Pressing one pops it out as a phone and plays its film (24 Dec 2026). With reduced motion it pops out without moving, and the reader starts the film.
 - On a phone the menu spreads across the full width of the page.
 - When the words in a header name another part of the site, they link to it.
 - A title that runs over two lines has room for its underline: the line sits close under its own words, clear of the next ones.

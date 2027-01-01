@@ -1,7 +1,7 @@
 const pluginRss = require('@11ty/eleventy-plugin-rss')
 const htmlmin = require('html-minifier')
-const { drawCards } = require('./lib/cards')
-const { allLinks, allNotes, byYear, describePost, subjectPages } = require('./lib/catalogue')
+const { cardFor, drawCards } = require('./lib/cards')
+const { allLinks, allNotes, byYear, describePost, spellings, subjectPages } = require('./lib/catalogue')
 
 const posts = (collection) => collection.getFilteredByGlob('posts/*.md').sort((a, b) => b.date - a.date)
 
@@ -28,6 +28,12 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addCollection('linkYears', () => byYear(allLinks))
     eleventyConfig.addCollection('subjects', (collection) => subjectPages(posts(collection).map(describePost)))
 
+    eleventyConfig.addCollection('spellings', () => [...spellings])
+
+    // The CV is a plain file with no mapper to ask for its picture.
+    cardFor('/cv', {
+        theme: 'about', heading: 'Simon McManus', above: 'CV', below: 'simonmcmanus.com', person: true, alt: 'The CV of Simon McManus',
+    })
     eleventyConfig.on('eleventy.after', () => drawCards('_site'))
 
     eleventyConfig.addTransform('htmlmin', function (content, outputPath) {

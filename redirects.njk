@@ -1,0 +1,13 @@
+---json
+{
+  "permalink": "_redirects",
+  "eleventyExcludeFromCollections": true
+}
+---
+# Tag pages that are now part of another. Netlify reads this as well as netlify.toml.
+{%- for spelling in collections.spellings %}
+/tags/{{ spelling[0] }}/ /tags/{{ spelling[1] }}/ 301
+{%- endfor %}
+/tags/simonmcmanus/ /about/ 301
+/tags/simon-mcmanus/ /about/ 301
+/tags/simonmcmanusf/ /about/ 301
