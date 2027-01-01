@@ -36,7 +36,7 @@ Nine months later, [Epping Forest Finds](https://www.eppingforestfinds.uk/places
 
 I started the project sceptical about whether AI could maintain a complex codebase as it grew. What surprised me was how much my own role changed. I spent less time thinking about how to write the code and more time thinking about how to give agents the context, constraints and feedback they needed to work reliably.
 
-Stand anywhere in Epping Forest and the app shows you what's nearby: veteran trees, blue plaques, pubs and, of course, the cows. Pick a place that interests you and the app helps you navigate to it. It brings together tree data from the City of London Corporation and information from other sources. The map is free to explore without an account and works offline.
+Stand anywhere in Epping Forest and the app shows you what's nearby: veteran trees, blue plaques, pubs and, of course, the cows. Pick a place that interests you and the app helps you navigate to it. It brings together tree data from the City of London Corporation and information from other sources. The map is free to explore without an account and works offline once the data is cached.
 
 <div class="screen-fan">
 <ul aria-label="Four screens from the app, each with a short film">
@@ -95,11 +95,11 @@ The map is drawn from downloaded data rather than map tiles, so it works without
 
 ### Progressive enhancement <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-enhancement.svg" alt="" width="40" height="40">
 
-Place, town and category pages contain useful HTML before JavaScript runs, with some render functions reused in the browser. That gave us lots of search-engine-friendly pages almost for free. When I search for 'pubs in Epping Forest', [our pubs page](https://www.eppingforestfinds.uk/nearby/pubs) already appears in the results, without any dedicated SEO work for that search. The new 3D map I'm working on also falls back to 2D on slower connections, in data-saving mode or on less capable devices.
+Place, town and category pages contain useful HTML before JavaScript runs, with some render functions reused in the browser. That gave us lots of search-engine-friendly pages almost for free. When I search for 'pubs in Epping Forest', [our pubs page](https://www.eppingforestfinds.uk/nearby/pubs) already appears in the results, without any dedicated SEO work for that search. The new 3D map also falls back to 2D on slower connections, in data-saving mode or on less capable devices.
 
 <div class="post-map-comparison" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
 <figure style="margin:0;min-width:0"><a href="/pictures/epping-forest-finds/2d-map-chingford-preview.webp"><img src="/pictures/epping-forest-finds/2d-map-chingford-preview.webp" alt="Chingford in 2D data-saving mode, showing café location pins alongside the Nearby list" width="1420" height="900" loading="lazy"></a><figcaption style="font-size:16px;margin-top:6px">2D map (cafés, data-saving fallback)</figcaption></figure>
-<figure style="margin:0;min-width:0"><a href="/pictures/epping-forest-finds/3d-map-chingford-preview.webp"><img src="/pictures/epping-forest-finds/3d-map-chingford-preview.webp" alt="The 3D Chingford map showing the same café filter and Nearby list, with woodland, buildings and railway" width="1420" height="900" loading="lazy"></a><figcaption style="font-size:16px;margin-top:6px">3D map (same café filter, work in progress)</figcaption></figure>
+<figure style="margin:0;min-width:0"><a href="/pictures/epping-forest-finds/3d-map-chingford-preview.webp"><img src="/pictures/epping-forest-finds/3d-map-chingford-preview.webp" alt="The 3D Chingford map showing the same café filter and Nearby list, with woodland, buildings and railway" width="1420" height="900" loading="lazy"></a><figcaption style="font-size:16px;margin-top:6px">3D map (same café filter)</figcaption></figure>
 </div>
 
 ### Design system <img class="post-subtitle-doodle" src="/icons/doodles/post-sub-design-system.svg" alt="" width="40" height="40">
