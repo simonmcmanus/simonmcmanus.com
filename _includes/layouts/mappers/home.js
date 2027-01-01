@@ -25,7 +25,7 @@ function entriesFor(year, data) {
     const chosen = year.posts || {}
     const posts = data.collections.blog.map((item) => ({ ...describePost(item), item }))
         .filter((post) => post.date.startsWith(year.year) && (!year.posts || chosen[lastPart(post.url)]))
-        .map((post) => ({ kind: post.tags.includes('talks') ? 'talk' : 'post', date: post.date, title: post.title, note: chosen[lastPart(post.url)] || post.summary, url: post.url, video: videoIn(post.item.templateContent), shots: post.item.data.shots }))
+        .map((post) => ({ kind: post.tags.includes('talks') ? 'talk' : 'post', date: post.date, title: post.title, note: chosen[lastPart(post.url)] || post.summary, url: post.url, video: videoIn(post.item.templateContent), shots: post.item.data.shots, screenshot: post.item.data.homeScreenshot }))
     return [...drawn, ...links, ...posts].sort((a, b) => (a.date < b.date ? 1 : -1))
 }
 
@@ -41,6 +41,7 @@ const entry = (item, picture) => ({
             selectors: { '.extract': item.extracts.map((extract, i) => extractCard(extract, noteById.get(extract.note), i)) },
         } : false,
         '.entry-shots': item.shots ? { href: item.url, selectors: { '.entry-shot': item.shots.map((shot, i) => ({ 'data-film': shot.film, style: `--tilt: ${turn(SHOT_TILT, i)}deg`, selectors: { img: { src: shot.src, alt: shot.alt } } })) } } : false,
+        '.entry-screenshot': item.screenshot ? { href: item.url, 'aria-label': `Read ${item.title}`, selectors: { img: item.screenshot } } : false,
         '.entry-video': item.video ? videoCard(item.video) : false,
         '.entry-picture': picture ? {} : false,
     },

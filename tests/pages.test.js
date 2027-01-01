@@ -68,6 +68,39 @@ test('the final post wave uses the same background as the following section on a
     }
 });
 
+test('Forest Finds has a compact still on the home page without removing the films from its post', async (t) => {
+    const path = '/posts/building-epping-forest-finds/';
+    for (const width of [390, 1366]) {
+        const { page, problems, close } = await openTab(browser, site, { viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+        t.after(close);
+        await page.goto(site.url + '/');
+        const entry = page.locator('.entry').filter({ has: page.locator(`.entry-link[href="${path}"]`) });
+        assert.equal(await entry.count(), 1);
+        const screenshot = entry.locator('.entry-screenshot');
+        assert.equal(await screenshot.count(), 1);
+        assert.equal(await screenshot.getAttribute('href'), path);
+        assert.equal(await entry.locator('.entry-shots, .entry-shot, video').count(), 0);
+        await screenshot.scrollIntoViewIfNeeded();
+        const image = screenshot.locator('img');
+        await image.evaluate((img) => img.decode());
+        const size = await image.evaluate((img) => ({
+            natural: [img.naturalWidth, img.naturalHeight],
+            rendered: [img.width, img.height],
+            documentWidth: document.documentElement.scrollWidth,
+            alt: img.alt,
+        }));
+        assert.deepEqual(size.natural, [1060, 668]);
+        assert.ok(size.rendered[0] <= 380 && size.rendered[0] > 0);
+        assert.ok(size.rendered[1] <= 242 && size.rendered[1] > 0);
+        assert.ok(size.documentWidth <= width);
+        assert.match(size.alt, /3D overview of Epping Forest.*Loughton/);
+        await screenshot.click();
+        await page.waitForURL(site.url + path);
+        assert.equal(await page.locator('.screen-fan .screen[data-poster]').count(), 4);
+        assert.deepEqual(problems, []);
+    }
+});
+
 test('the Forest Finds coins glint on interaction but respect reduced motion', async (t) => {
     for (const reducedMotion of ['no-preference', 'reduce']) {
         const { page, close } = await openTab(browser, site, { viewport: { width: 1366, height: 900 }, reducedMotion });

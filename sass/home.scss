@@ -38,6 +38,13 @@
     .entry-shot.is-playing { transform: rotate(0) scale(1.03); }
     .entry-shots .entry-shot:hover { transform: translateY(-10px) scale(1.08); z-index: 1; }
 }
+// A single, quiet illustration when a post has a homepage screenshot.
+.entry-screenshot {
+    display: block; align-self: flex-start; width: min(100%, 380px); overflow: hidden;
+    border: 3px solid #fff; border-radius: 10px; background: #fff;
+    box-shadow: 0 2px 4px rgba(10, 14, 30, .18), 0 10px 20px -10px rgba(10, 14, 30, .42);
+    img { display: block; width: 100%; height: auto; }
+}
 .entry-picture { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 10px; }
 .all-posts { --button: var(--gold); --button-ink: var(--forest); padding-top: 44px; }
 

@@ -4,13 +4,12 @@ title: "Building Epping Forest Finds with AI agents"
 summary: "What building an offline-first map of Epping Forest with AI agents taught me about the changing role of engineers, and why good engineering matters more than ever."
 image: /pictures/epping-forest-finds/share.jpg
 tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
-# Shown under the title on the home page.
-shots:
-  - { src: /pictures/epping-forest-finds/screens/nearby-film.webp, film: /pictures/epping-forest-finds/screens/nearby.mp4, alt: "The app showing what is nearby on a map and in a list" }
-  - { src: /pictures/epping-forest-finds/screens/tree-film.webp, film: /pictures/epping-forest-finds/screens/tree.mp4, alt: "An old oak in the app, with the route to it and its age" }
-  - { src: /pictures/epping-forest-finds/screens/walk-film.webp, film: /pictures/epping-forest-finds/screens/walk.mp4, alt: "A walk in the app: five stops along a route on the map" }
-  - { src: /pictures/epping-forest-finds/screens/plaque-film.webp, film: /pictures/epping-forest-finds/screens/plaque.mp4, alt: "A blue plaque in the app, with its story" }
-  - { src: /pictures/epping-forest-finds/screens/town-film.webp, film: /pictures/epping-forest-finds/screens/town.mp4, alt: "The app’s page for Loughton" }
+# Shown beneath this post on the home page (the films stay in the post).
+homeScreenshot:
+  src: /pictures/epping-forest-finds/3d-map-forest-loughton-home.webp
+  alt: "3D overview of Epping Forest, with Loughton raised and highlighted"
+  width: 1060
+  height: 668
 scripts: [timeline, notes]
 ---
 
