@@ -6,10 +6,10 @@ image: /pictures/epping-forest-finds/share.jpg
 tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", "simonmcmanus", "post"]
 # Shown beneath this post on the home page (the films stay in the post).
 homeScreenshot:
-  src: /pictures/epping-forest-finds/3d-map-chingford-preview.webp
-  alt: "3D map of Chingford with woodland, buildings and café location pins"
-  width: 1420
-  height: 900
+  src: /pictures/epping-forest-finds/3d-map-forest-loughton-home.webp
+  alt: "3D overview of Epping Forest, with Loughton raised and highlighted"
+  width: 1060
+  height: 668
 scripts: [timeline, notes]
 ---
 

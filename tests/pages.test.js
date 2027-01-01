@@ -89,11 +89,11 @@ test('Forest Finds has a compact still on the home page without removing the fil
             documentWidth: document.documentElement.scrollWidth,
             alt: img.alt,
         }));
-        assert.deepEqual(size.natural, [1420, 900]);
+        assert.deepEqual(size.natural, [1060, 668]);
         assert.ok(size.rendered[0] <= 380 && size.rendered[0] > 0);
         assert.ok(size.rendered[1] <= 242 && size.rendered[1] > 0);
         assert.ok(size.documentWidth <= width);
-        assert.match(size.alt, /3D map of Chingford/);
+        assert.match(size.alt, /3D overview of Epping Forest.*Loughton/);
         await screenshot.click();
         await page.waitForURL(site.url + path);
         assert.equal(await page.locator('.screen-fan .screen[data-poster]').count(), 4);
