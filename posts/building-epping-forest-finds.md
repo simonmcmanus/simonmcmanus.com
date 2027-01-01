@@ -8,8 +8,8 @@ tags: ["epping-forest", "pwa", "offline", "maps", "claude", "ai", "javascript", 
 socialDescription: "What building an offline-first map with AI agents taught me about engineering, trust and fast feedback."
 socialScreenshot:
   src: /pictures/epping-forest-finds/3d-loughton-historic-social.webp
-  caption: "Loughton · St John’s Church and Lopping Hall"
-  alt: "3D screenshot of Loughton showing St John the Baptist Church, Lopping Hall and the surrounding forest."
+  caption: "Loughton · Blue plaques and historic sites"
+  alt: "3D screenshot of Loughton showing St John the Baptist Church, Lopping Hall and blue plaque and historic-site pointers."
 # Shown beneath this post on the home page (the films stay in the post).
 homeScreenshot:
   src: /pictures/epping-forest-finds/3d-map-forest-loughton-home.webp

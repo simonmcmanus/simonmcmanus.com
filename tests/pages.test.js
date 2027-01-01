@@ -108,7 +108,7 @@ test('the Forest Finds post has its own generated 3D social card', async (t) => 
     const meta = (property) => page.locator(`meta[property="${property}"]`).getAttribute('content');
     assert.equal(await meta('og:title'), 'Building Epping Forest Finds with AI agents');
     assert.equal(await meta('og:description'), 'What building an offline-first map with AI agents taught me about engineering, trust and fast feedback.');
-    assert.match(await meta('og:image:alt'), /Loughton.*St John the Baptist Church.*Lopping Hall/);
+    assert.match(await meta('og:image:alt'), /Loughton.*St John the Baptist Church.*Lopping Hall.*blue plaque/);
     const image = new URL(await meta('og:image'));
     assert.equal(image.pathname, '/cards/posts/building-epping-forest-finds.jpg');
     assert.equal(await meta('og:image:width'), '1200');
