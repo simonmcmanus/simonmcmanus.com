@@ -11,6 +11,17 @@ const waves = all('.timeline .wave');
 const arts = all('.band-art[data-icon]');
 const indexLinks = all('.post-index a');
 const listItems = all('.page-post .entries :is(.post-opening, .post-body, .post-ending) li');
+const subheadings = all('.page-post .entries :is(.post-opening, .post-body, .post-ending) > h3');
+// Use actual SVG paths, as on the numbered headings, rather than clipping a CSS pseudo-element.
+const subheadingInk = subheadings.map((heading) => {
+    const ink = make('<svg class="subheading-ink" viewBox="0 0 112 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 7 Q12 3 24 6"/><path class="subheading-drawn" d="M2 5.5 Q26 1 53 4.5 T110 3"/></svg>');
+    heading.append(ink);
+    heading.classList.add('has-subheading-ink');
+    const path = ink.querySelector('.subheading-drawn');
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = `${length} ${length}`;
+    return { path, length, doodle: heading.querySelector('.post-subtitle-doodle') };
+});
 const NARROW = 820;
 
 const line = document.querySelector('.line');
@@ -150,15 +161,16 @@ function measure() {
         // The middle of its first line, where the bullet goes.
         return from(item) + 16;
     });
+    const subheads = subheadings.map((heading) => from(heading) + 16);
     const iconRadius = (entries[0] ? entries[0].querySelector('.entry-icon').offsetWidth : 54) * .56;
     const sunRadius = sun.offsetWidth / 2;
     const start = line.offsetTop;
     places = {
-        icons, items, iconRadius, sunRadius, start, visible,
+        icons, items, subheads, iconRadius, sunRadius, start, visible,
         bands: visible.map(from),
         waves: waves.map(from),
-        // The sun comes to rest just past the last icon, or the last item of a list.
-        end: Math.max(0, ...icons, ...items) + sunRadius + iconRadius + 16,
+        // The sun comes to rest just past the last icon, list item or subheading.
+        end: Math.max(0, ...icons, ...items, ...subheads) + sunRadius + iconRadius + 16,
         narrow: innerWidth <= NARROW,
         year: document.querySelector('.garden-picture img'),
     };
@@ -214,7 +226,7 @@ function draw() {
     const top = timeline.getBoundingClientRect().top;
     const artBoxes = arts.map((art) => art.getBoundingClientRect());
     const gardenTop = places.year ? places.year.parentElement.getBoundingClientRect().top : 0;
-    const { icons, items, iconRadius, sunRadius, start, end } = places;
+    const { icons, items, subheads, iconRadius, sunRadius, start, end } = places;
 
     const wanted = innerHeight * .64 - top;
     const target = Math.min(end, Math.max(start, wanted));
@@ -244,6 +256,13 @@ function draw() {
         listItems[i].classList.add('is-reached');
         // Not for the ones that were already above the sun when the page opened, or are off the screen.
         if (before !== null && top + y > 0) meetItem(listItems[i], turn++);
+    });
+    // Draw and erase the pen stroke in step with the sun, rather than playing it only once.
+    subheads.forEach((y, i) => {
+        const ink = subheadingInk[i];
+        const remaining = Math.max(0, Math.min(1, (y + 60 - at) / 170));
+        set(ink.path, 'strokeDashoffset', (ink.length * remaining).toFixed(2));
+        if (ink.doodle) subheadings[i].classList.toggle('is-doodle-near', Math.abs(at - y) < 100);
     });
     before = at;
 

@@ -48,6 +48,52 @@ test('every page opens without errors', async () => {
     assert.deepEqual(wrong, []);
 });
 
+test('the final post wave uses the same background as the following section on a phone and desktop', async (t) => {
+    for (const [width, colorScheme] of [[390, 'dark'], [1366, 'light']]) {
+        const { page, close } = await openTab(browser, site, { viewport: { width, height: 844 }, colorScheme, reducedMotion: 'reduce' });
+        t.after(close);
+        await page.goto(`${site.url}/posts/building-epping-forest-finds/`);
+        const colors = await page.locator('.wave.next-forest').evaluate((wave) => ({
+            following: getComputedStyle(document.querySelector('.more-on')).backgroundColor,
+            halves: [...wave.children].map((half) => {
+                const style = getComputedStyle(half);
+                return { color: style.backgroundColor, mask: style.maskImage };
+            }),
+        }));
+        assert.equal(colors.halves.length, 2);
+        for (const half of colors.halves) {
+            assert.equal(half.color, colors.following);
+            assert.match(half.mask, /data:image\/svg\+xml/);
+        }
+    }
+});
+
+test('the Forest Finds coins glint on interaction but respect reduced motion', async (t) => {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+        const { page, close } = await openTab(browser, site, { viewport: { width: 1366, height: 900 }, reducedMotion });
+        t.after(close);
+        await page.goto(`${site.url}/posts/building-epping-forest-finds/`);
+        const coins = page.locator('.community-showcase .rank-coin');
+        assert.equal(await coins.count(), 7);
+        const coin = coins.first();
+        await coin.scrollIntoViewIfNeeded();
+        await coin.hover();
+        const effect = await coin.evaluate((el) => ({
+            pulse: getComputedStyle(el).animationName,
+            glint: getComputedStyle(el, '::after').animationName,
+            brightness: getComputedStyle(el.querySelector('img')).filter,
+        }));
+        if (reducedMotion === 'reduce') {
+            assert.equal(effect.pulse, 'none');
+            assert.equal(effect.glint, 'none');
+            assert.match(effect.brightness, /brightness/);
+        } else {
+            assert.equal(effect.pulse, 'rank-coin-pulse');
+            assert.equal(effect.glint, 'rank-coin-glint');
+        }
+    }
+});
+
 test('searching the notes finds one by the words in its drawing', async (t) => {
     const { page, problems, close } = await openTab(browser, site);
     t.after(close);
