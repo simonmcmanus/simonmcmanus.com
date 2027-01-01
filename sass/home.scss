@@ -77,28 +77,48 @@
 @media (prefers-reduced-motion: no-preference) { .page-home .portrait { animation: sunrise 1.6s cubic-bezier(.2, .7, .2, 1); } }
 @keyframes sunrise { from { transform: translateY(110px); } }
 
-// The phone's ridge does not move. Paint its two curves as backgrounds rather
-// than SVG fills: dark-mode browser transformations can lighten a decorative
-// SVG fill independently of the surrounding dark green panel. Keep the exact
-// same curves and join as parts/ridge.html, and the original SVG fallback.
-@media (max-width: 820px) {
-    @supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
-        .page-home .ridge {
-            .wave-shade, .wave-fill { display: none; }
-            &::before, &::after {
-                content: ''; display: block; min-width: 0;
-                -webkit-mask: var(--ridge-mask) 0 0/100% 100% no-repeat;
-                mask: var(--ridge-mask) 0 0/100% 100% no-repeat;
-            }
-            &::before {
-                width: 900%; margin-left: -800%;
-                background: var(--first-shade);
-                --ridge-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 34C110 8 240 20 400 60V500H0Z'/%3E%3C/svg%3E");
-            }
-            &::after {
-                background: var(--first-bg);
-                --ridge-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C170 104 340 104 540 72S880 24 1080 46V500H0Z'/%3E%3C/svg%3E");
-            }
-        }
-    }
+// On phones the first curve is the top of the opening itself, not a separate
+// decorative SVG or masked layer. Browsers which recolour SVG ink or skip a
+// mask must not paint a different colour at the seam. Moving the section up
+// and adding the same amount of padding preserves the title and timeline.
+// The polygon samples the two existing ridge Bezier paths; desktop keeps the
+// original animated SVG. The opening's own background paints both the curve
+// and the content, including the left band shade.
+@media (max-width:820px) {
+  .page-home .timeline { display: flow-root; }
+  .page-home .ridge { display: none; }
+  .page-home .opening {
+    position: relative;
+    margin-top: calc(4px - var(--ridge));
+    clip-path: polygon(
+      0 calc(var(--ridge)*.41205), calc(var(--line-x)*.25) calc(var(--ridge)*.43313),
+      calc(var(--line-x)*.5) calc(var(--ridge)*.45483), calc(var(--line-x)*.75) calc(var(--ridge)*.47713),
+      var(--line-x) calc(var(--ridge)*.5),
+      calc(3.94% + var(--line-x)*.9606) calc(var(--ridge)*.5841),
+      calc(7.88% + var(--line-x)*.9212) calc(var(--ridge)*.6532),
+      calc(11.85% + var(--line-x)*.8815) calc(var(--ridge)*.7078),
+      calc(15.84% + var(--line-x)*.8416) calc(var(--ridge)*.7481),
+      calc(19.88% + var(--line-x)*.8012) calc(var(--ridge)*.7746),
+      calc(23.96% + var(--line-x)*.7604) calc(var(--ridge)*.7875),
+      calc(28.1% + var(--line-x)*.719) calc(var(--ridge)*.7872),
+      calc(32.3% + var(--line-x)*.677) calc(var(--ridge)*.7741),
+      calc(36.59% + var(--line-x)*.6341) calc(var(--ridge)*.7484),
+      calc(40.96% + var(--line-x)*.5904) calc(var(--ridge)*.7106),
+      calc(45.43% + var(--line-x)*.5457) calc(var(--ridge)*.6611),
+      calc(50% + var(--line-x)*.5) calc(var(--ridge)*.6),
+      calc(54.52% + var(--line-x)*.4548) calc(var(--ridge)*.5362),
+      calc(58.85% + var(--line-x)*.4115) calc(var(--ridge)*.4786),
+      calc(63.02% + var(--line-x)*.3698) calc(var(--ridge)*.4279),
+      calc(67.08% + var(--line-x)*.3292) calc(var(--ridge)*.3846),
+      calc(71.06% + var(--line-x)*.2894) calc(var(--ridge)*.3494),
+      calc(75% + var(--line-x)*.25) calc(var(--ridge)*.3229),
+      calc(78.94% + var(--line-x)*.2106) calc(var(--ridge)*.3058),
+      calc(82.92% + var(--line-x)*.1708) calc(var(--ridge)*.2988),
+      calc(86.98% + var(--line-x)*.1302) calc(var(--ridge)*.3023),
+      calc(91.15% + var(--line-x)*.0885) calc(var(--ridge)*.3172),
+      calc(95.48% + var(--line-x)*.0452) calc(var(--ridge)*.344),
+      100% calc(var(--ridge)*.3833),100% 100%,0 100%
+    );
+  }
+  .page-home .opening .band-top { padding-top: calc(var(--ridge) - 4px); }
 }
